@@ -1,0 +1,308 @@
+---
+/*
+  First-visit device language prompt -- Shattered Realms frosted pill.
+  Mounted empty and hidden in static HTML so crawlers and single-locale pages
+  never carry visible foreign copy. Only the four prompt strings are forwarded
+  to the client so the full i18n dictionary stays server-only.
+*/
+import { ui } from "@/i18n/ui";
+import { HTML_LANG, LOCALES, localizedPath, type Locale } from "@/i18n/utils";
+import { globalLanguageForLocale } from "@/lib/preferences";
+
+interface Props {
+  locale: Locale;
+  path: string;
+  enabled?: boolean;
+}
+
+const { locale, path, enabled = true } = Astro.props;
+const currentLanguage = globalLanguageForLocale(locale);
+const targets = Object.fromEntries(
+  LOCALES.map((candidate) => [
+    globalLanguageForLocale(candidate),
+    {
+      htmlLang: HTML_LANG[candidate],
+      href: localizedPath(candidate, path),
+      label: ui[candidate]["langPrompt.label"],
+      message: ui[candidate]["langPrompt.message"],
+      switchLabel: ui[candidate]["langPrompt.switch"],
+      dismissLabel: ui[candidate]["langPrompt.dismiss"],
+    },
+  ]),
+);
+---
+
+{
+  enabled && (
+    <aside
+      class="sr-lang-prompt"
+      data-lang-prompt
+      data-current={currentLanguage}
+      data-targets={JSON.stringify(targets)}
+      hidden
+    />
+  )
+}
+
+<style>
+  .sr-lang-prompt {
+    position: fixed;
+    top: calc(62px + 0.75rem);
+    right: max(var(--sr-gutter), calc((100% - var(--sr-maxw)) / 2 + var(--sr-gutter)));
+    z-index: calc(var(--sr-z-header) - 10);
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    max-width: min(26rem, calc(100% - 2 * var(--sr-gutter)));
+    padding: 0.45rem 0.5rem 0.45rem 0.9rem;
+    border: 1px solid color-mix(in srgb, var(--sr-accent) 48%, var(--sr-border));
+    border-radius: var(--sr-radius-pill);
+    background: color-mix(in srgb, var(--sr-surface-2) 92%, transparent);
+    -webkit-backdrop-filter: var(--sr-blur);
+    backdrop-filter: var(--sr-blur);
+    box-shadow: var(--sr-shadow-2);
+    color: var(--sr-text-bright);
+    font-family: var(--sr-font-sans);
+    font-size: var(--sr-text-xs);
+    line-height: 1.4;
+    animation: sr-lang-prompt-in var(--sr-dur) var(--sr-ease-out);
+  }
+  .sr-lang-prompt[hidden] {
+    display: none;
+  }
+  .sr-lang-prompt:lang(ja) {
+    font-family: var(--sr-font-sans-ja);
+  }
+  .sr-lang-prompt:lang(zh-CN) {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC",
+      "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .sr-lang-prompt :global(.sr-lang-prompt__icon) {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    color: var(--sr-accent-ice);
+  }
+  .sr-lang-prompt :global(.sr-lang-prompt__text) {
+    margin: 0;
+    color: var(--sr-text-bright);
+    min-width: 0;
+  }
+  .sr-lang-prompt :global(.sr-lang-prompt__actions) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+    flex: none;
+  }
+  .sr-lang-prompt :global(.sr-lang-prompt__switch) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.85rem;
+    padding: 0.25rem 0.8rem;
+    border-radius: var(--sr-radius-pill);
+    background: var(--sr-accent-grad);
+    color: #0a0c12;
+    font-size: var(--sr-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    transition:
+      box-shadow var(--sr-dur-fast) var(--sr-ease-out),
+      transform var(--sr-dur-fast) var(--sr-ease-out);
+  }
+  .sr-lang-prompt :global(.sr-lang-prompt__switch:hover) {
+    box-shadow: var(--sr-glow-accent);
+    transform: translateY(-1px);
+  }
+  .sr-lang-prompt :global(.sr-lang-prompt__dismiss) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    border: 1px solid transparent;
+    border-radius: var(--sr-radius-pill);
+    color: var(--sr-text-muted);
+    background: transparent;
+    cursor: pointer;
+    transition:
+      color var(--sr-dur-fast) var(--sr-ease-out),
+      border-color var(--sr-dur-fast) var(--sr-ease-out),
+      background-color var(--sr-dur-fast) var(--sr-ease-out);
+  }
+  .sr-lang-prompt :global(.sr-lang-prompt__dismiss:hover) {
+    color: var(--sr-text-bright);
+    border-color: var(--sr-border-strong);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .sr-lang-prompt :global(.sr-lang-prompt__dismiss svg) {
+    width: 13px;
+    height: 13px;
+  }
+
+  @keyframes sr-lang-prompt-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sr-lang-prompt {
+      left: var(--sr-gutter);
+      right: var(--sr-gutter);
+      max-width: none;
+      border-radius: var(--sr-radius);
+      padding: 0.5rem 0.55rem 0.5rem 0.8rem;
+      gap: 0.55rem;
+    }
+    .sr-lang-prompt :global(.sr-lang-prompt__switch) {
+      min-height: 2rem;
+      padding: 0.3rem 0.8rem;
+    }
+    .sr-lang-prompt :global(.sr-lang-prompt__dismiss) {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sr-lang-prompt {
+      animation: none;
+    }
+    .sr-lang-prompt :global(.sr-lang-prompt__switch:hover) {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import {
+    detectBrowserLanguage,
+    dismissLanguagePrompt,
+    hasSavedLanguagePreference,
+    isLanguagePromptDismissed,
+    normalizeGlobalLanguage,
+    rememberLanguage,
+    suggestedDeviceLanguage,
+    type GlobalLanguage,
+  } from "@/lib/preferences";
+
+  interface TargetEntry {
+    htmlLang: string;
+    href: string;
+    label: string;
+    message: string;
+    switchLabel: string;
+    dismissLabel: string;
+  }
+
+  const prompt = document.querySelector<HTMLElement>("[data-lang-prompt]");
+  if (prompt) {
+    const current = normalizeGlobalLanguage(prompt.dataset.current ?? null);
+    let targets: Partial<Record<GlobalLanguage, TargetEntry>> = {};
+    try {
+      targets = JSON.parse(prompt.dataset.targets ?? "{}") as Partial<
+        Record<GlobalLanguage, TargetEntry>
+      >;
+    } catch {
+      targets = {};
+    }
+
+    const target = current
+      ? suggestedDeviceLanguage({
+          currentLanguage: current,
+          browserLanguage: detectBrowserLanguage(),
+          hasSavedPreference: hasSavedLanguagePreference(),
+          dismissed: isLanguagePromptDismissed(),
+        })
+      : null;
+
+    const entry = target ? targets[target] : undefined;
+    if (target && entry) {
+      const targetUrl = new URL(entry.href, location.href);
+      const href = targetUrl.pathname + location.search + location.hash;
+
+      prompt.lang = entry.htmlLang;
+      prompt.setAttribute("aria-label", entry.label);
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const globe = document.createElementNS(svgNS, "svg");
+      globe.setAttribute("class", "sr-lang-prompt__icon");
+      globe.setAttribute("viewBox", "0 0 24 24");
+      globe.setAttribute("fill", "none");
+      globe.setAttribute("stroke", "currentColor");
+      globe.setAttribute("stroke-width", "1.7");
+      globe.setAttribute("stroke-linecap", "round");
+      globe.setAttribute("stroke-linejoin", "round");
+      globe.setAttribute("aria-hidden", "true");
+      const circle = document.createElementNS(svgNS, "circle");
+      circle.setAttribute("cx", "12");
+      circle.setAttribute("cy", "12");
+      circle.setAttribute("r", "9");
+      const lines = document.createElementNS(svgNS, "path");
+      lines.setAttribute(
+        "d",
+        "M3 12h18M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9M12 3c-2.3 2.5-3.5 5.5-3.5 9s1.2 6.5 3.5 9",
+      );
+      globe.append(circle, lines);
+
+      const text = document.createElement("p");
+      text.className = "sr-lang-prompt__text";
+      text.textContent = entry.message;
+
+      const actions = document.createElement("div");
+      actions.className = "sr-lang-prompt__actions";
+
+      const switchLink = document.createElement("a");
+      switchLink.className = "sr-lang-prompt__switch";
+      switchLink.href = href;
+      switchLink.hreflang = entry.htmlLang;
+      switchLink.dataset.hoshiLanguage = target;
+      switchLink.dataset.langPromptSwitch = target;
+      switchLink.textContent = entry.switchLabel;
+      switchLink.addEventListener("click", () => {
+        rememberLanguage(target);
+      });
+
+      const dismissBtn = document.createElement("button");
+      dismissBtn.type = "button";
+      dismissBtn.className = "sr-lang-prompt__dismiss";
+      dismissBtn.dataset.langPromptDismiss = "";
+      dismissBtn.setAttribute("aria-label", entry.dismissLabel);
+      dismissBtn.title = entry.dismissLabel;
+
+      const closeIcon = document.createElementNS(svgNS, "svg");
+      closeIcon.setAttribute("viewBox", "0 0 16 16");
+      closeIcon.setAttribute("fill", "none");
+      closeIcon.setAttribute("stroke", "currentColor");
+      closeIcon.setAttribute("stroke-width", "1.7");
+      closeIcon.setAttribute("stroke-linecap", "round");
+      closeIcon.setAttribute("aria-hidden", "true");
+      const xPath = document.createElementNS(svgNS, "path");
+      xPath.setAttribute("d", "M4 4l8 8M12 4l-8 8");
+      closeIcon.append(xPath);
+      dismissBtn.append(closeIcon);
+
+      const hide = () => {
+        dismissLanguagePrompt();
+        prompt.hidden = true;
+        prompt.replaceChildren();
+      };
+      dismissBtn.addEventListener("click", hide);
+      prompt.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") hide();
+      });
+
+      actions.append(switchLink, dismissBtn);
+      prompt.replaceChildren(globe, text, actions);
+      prompt.hidden = false;
+    }
+  }
+</script>
