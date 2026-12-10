@@ -125,7 +125,6 @@ const language = globalLanguageForLocale(locale);
   import {
     acceptPreferences,
     globalLanguageForLocale,
-    readConsent,
     rememberLanguage,
     useEssentialCookies,
   } from "@/lib/preferences";
@@ -133,7 +132,7 @@ const language = globalLanguageForLocale(locale);
   const panel = document.querySelector<HTMLDetailsElement>("[data-cookie-panel]");
   if (panel) {
     panel.hidden = false;
-    panel.open = readConsent() === null;
+    panel.open = false;
     const current = globalLanguageForLocale(panel.dataset.language ?? "zh-TW");
     panel.querySelector("[data-cookie-accept]")?.addEventListener("click", () => {
       acceptPreferences(current);

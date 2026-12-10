@@ -128,6 +128,10 @@ const zhHant = {
     "偏好 Cookie 會在 Hoshivel 各網站間記住你的語言，並在支援的頁面套用外觀設定，不用於分析或追蹤。登入與安全所需的 Cookie 一律啟用。",
   "cookie.essential": "只使用必要 Cookie",
   "cookie.remember": "記住偏好",
+  "langPrompt.label": "語言建議",
+  "langPrompt.message": "要切換為正體中文嗎？",
+  "langPrompt.switch": "切換",
+  "langPrompt.dismiss": "保持目前語言",
 
   "hero.badge": "正式上線",
 
@@ -299,6 +303,10 @@ const zhCN: Record<UIKey, string> = {
     "偏好 Cookie 会在 Hoshivel 各网站间记住你的语言，并在支持的页面应用外观设置，不用于分析或跟踪。登录与安全所需的 Cookie 始终启用。",
   "cookie.essential": "仅使用必要 Cookie",
   "cookie.remember": "记住偏好",
+  "langPrompt.label": "语言建议",
+  "langPrompt.message": "要切换为简体中文吗？",
+  "langPrompt.switch": "切换",
+  "langPrompt.dismiss": "保持当前语言",
 
   "hero.badge": "正式上线",
 
@@ -457,6 +465,10 @@ const en: Record<UIKey, string> = {
     "Preference cookies remember your language across Hoshivel sites and your appearance settings on supported pages. We do not use them for analytics or tracking. Cookies needed for sign-in and security are always enabled.",
   "cookie.essential": "Essential only",
   "cookie.remember": "Remember preferences",
+  "langPrompt.label": "Language suggestion",
+  "langPrompt.message": "Switch to English?",
+  "langPrompt.switch": "Switch",
+  "langPrompt.dismiss": "Stay in current language",
 
   "hero.badge": "Now live",
 
@@ -625,6 +637,10 @@ const ja: Record<UIKey, string> = {
     "設定 Cookie は、Hoshivel の各サイトで言語を記憶し、対応ページで外観の設定を反映するために使います。分析や追跡には使用しません。ログインとセキュリティに必要な Cookie は常に有効です。",
   "cookie.essential": "必須 Cookie のみ",
   "cookie.remember": "設定を保存",
+  "langPrompt.label": "言語の切り替え",
+  "langPrompt.message": "日本語に切り替えますか？",
+  "langPrompt.switch": "切り替える",
+  "langPrompt.dismiss": "このままにする",
 
   "hero.badge": "正式サービス中",
 

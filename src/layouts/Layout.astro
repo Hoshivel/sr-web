@@ -4,6 +4,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import PreferenceBootstrap from "@/components/PreferenceBootstrap.astro";
 import CookiePreferences from "@/components/CookiePreferences.astro";
+import LanguagePrompt from "@/components/LanguagePrompt.astro";
 import {
   useTranslations,
   localizedPath,
@@ -190,6 +191,11 @@ const pageStructuredData = pageGraph.length
   </head>
   <body>
     <Header locale={locale} path={chromePath} isHome={isHomePage} />
+    <LanguagePrompt
+      locale={locale}
+      path={logicalPath}
+      enabled={!noindex && navigationPath === undefined}
+    />
     <slot />
     <Footer locale={locale} path={chromePath} isHome={isHomePage} />
     <CookiePreferences locale={locale} />
