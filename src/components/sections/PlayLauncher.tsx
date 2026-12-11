@@ -289,17 +289,14 @@ export default function PlayLauncher({ locale }: { locale: Locale }) {
   const chooseSize = (mode: SizeMode) => {
     setDragH(null);
     // The native request is sent here -- **synchronously**, inside the gesture's
-    // own event handler.
+    // own event handler, never from a React passive effect.
     //
-    // It used to be sent from the `size` effect, but React schedules a passive
-    // effect in a separate task after paint, and WebKit only grants fullscreen
-    // while it is still handling that gesture, so the request was always too
-    // late. Every browser on iPadOS is WebKit, so native fullscreen had in fact
-    // never taken effect in any of those three -- the site's own layout simply
-    // covered the viewport, which still looked like fullscreen.
-    // This is unrelated to the iPad Firefox report; see SR#148 section 13.A.
-    // Exiting is not here: leaving fullscreen is not only the button, so that
-    // half belongs to the effect above.
+    // WebKit (every browser engine on iPadOS) only grants fullscreen while it is
+    // still processing the user gesture; a passive useEffect runs in a later
+    // task and is always too late. Regressing this is silent: `.is-fullscreen`
+    // still covers the viewport, leaving only the browser chrome behind.
+    // Exiting stays in the effect above because the browser can also dismiss
+    // fullscreen on its own.
     const target = NATIVE_FULLSCREEN_TARGET();
     if (mode === "fullscreen" && fullscreenElement() !== target) {
       requestFullscreen(target).done.catch(() => {
@@ -325,9 +322,11 @@ export default function PlayLauncher({ locale }: { locale: Locale }) {
   };
   const onFrameLoad = () => {
     const attempt = frameAttemptRef.current;
-    // `load` fires after the document and its eager resources are ready. Two
-    // paint frames let the cross-origin page draw once before we fade it in,
-    // so the browser's initial white canvas never leaks through the launcher.
+    // `load` fires after the document and its eager resources are ready, while
+    // the iframe is still kept at opacity 0 under the `frameLoading` cover.
+    // Waiting two animation frames lets the cross-origin page commit its first
+    // paint before `.is-ready` fades it in, preventing a white flash through
+    // the dark launcher surface.
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         if (frameAttemptRef.current === attempt) setFrameReady(true);
