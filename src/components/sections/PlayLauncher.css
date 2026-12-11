@@ -364,10 +364,12 @@
   background: #000;
 }
 /*
-  There is deliberately no `.play-view:fullscreen` here. Native fullscreen is
-  requested on `<html>` (see NATIVE_FULLSCREEN_TARGET in PlayLauncher.tsx), so
-  `.play-view` is never the `:fullscreen` element; the rule above already fills
-  the layout in both cases.
+  There is deliberately no `.play-view:fullscreen` here. WebKit requires native
+  fullscreen to be requested synchronously in the user gesture handler on
+  `<html>` (see `chooseSize` and `NATIVE_FULLSCREEN_TARGET` in PlayLauncher.tsx)
+  because moving `.play-view` into a portal remounts it; `.play-view` is never
+  the `:fullscreen` element, and `.play-view.is-fullscreen` owns the viewport
+  layout whether native fullscreen succeeds or is refused.
 */
 
 /* Exit button: inside .play-view. While covering the viewport this layer sits

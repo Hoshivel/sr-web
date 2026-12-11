@@ -20,9 +20,9 @@
     page already says.
 
   The same naming rules as `ui.ts` apply (the Shattered Realms Tree is 碎界樹 /
-  碎界树 / Shattered Realms Tree / 砕界樹); `test/shattered-tree-name.test.mjs`
-  reads this file too. `test/pages-copy.test.mjs` checks that every locale has
-  the same entries in the same shape -- the types cannot see array lengths.
+  碎界树 / Shattered Realms Tree / 砕界樹). `test/pages-copy.test.mjs` checks
+  that every locale has the same entries in the same shape -- the types cannot
+  see array lengths.
 */
 
 import type { Locale } from "./ui.ts";

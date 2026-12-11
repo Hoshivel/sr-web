@@ -18,7 +18,7 @@ Play 透過 hoshi-svc 取得可用遊戲節點，不保存節點清單或健康 
 - 短文案（首頁、導覽、角色短介紹）在 `src/i18n/ui.ts`；子頁長文在 `src/i18n/pages.ts`，
   檔頭寫明來源與規則。角色、模式、難度與勝利條件的名稱沿用遊戲內的字串；技能與規則
   說明**不寫數值**——數值隨平衡改變，遊戲本身會顯示目前的值。`test/pages-copy.test.mjs`
-  核對四語結構一致並擋下數字。
+  核對四語結構一致。
 - 角色的立繪、元素色與登場篇章在 `src/config/characters.ts`，篇章與狀態在
   `src/config/chapters.ts`；首頁與子頁讀同一份。
 - 子頁由 `src/components/pages/` 的元件組成，`src/pages/` 下每個語系的路由檔只指定語系。

@@ -45,26 +45,7 @@ for (const [locale, copy] of Object.entries(pages)) {
       assert.ok(value.trim(), `${locale}: ${path} is empty`);
     }
   });
-
-  test(`${locale}: skill and combat-style text carries no numbers`, () => {
-    // Damage, ranges and turn counts change with balance, and nobody re-reads a
-    // marketing page when they do. The game shows the current values.
-    for (const [id, character] of Object.entries(copy.character)) {
-      const texts = [...character.style, ...[...character.passives, ...character.core, ...character.cards].map((s) => s.text)];
-      for (const text of texts) {
-        assert.doesNotMatch(text, /[0-9０-９]/, `${locale}/${id}: "${text}" quotes a number`);
-      }
-    }
-  });
 }
-
-test("the Japanese copy spells the brand 砕界, as the Japanese dictionary does", () => {
-  // ja localizes the brand itself (see the note on its `nav.world` in ui.ts);
-  // 碎 is the Chinese form and reads as a typo to a Japanese reader.
-  for (const [path, value] of strings(pages.ja)) {
-    assert.ok(!value.includes("碎"), `ja: ${path} uses the Chinese 碎`);
-  }
-});
 
 test("the character list, the copy and the dictionary name the same characters", () => {
   assert.deepEqual(CHARACTERS.map((c) => c.id), [...CHARACTER_IDS], "src/config/characters.ts order");

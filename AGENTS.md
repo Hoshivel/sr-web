@@ -36,6 +36,6 @@ hoshi dev -open
 - 直接使用 `RouteDecision`，不保留 `/api/play.json` 相容層。
 - 全倉庫禁用容器產物，包括 Dockerfile 與 compose.yaml。
 - 子頁的角色、模式、難度與勝利條件名稱沿用遊戲內的字串；技能與規則說明不得寫數值
-  （傷害、射程、回合數、計時），由 `test/pages-copy.test.mjs` 擋下。未上線篇章不得寫出
+  （傷害、射程、回合數、計時）。未上線篇章不得寫出
   首頁以外的劇情。
 - 文件用正體中文，程式碼註解用英文。
