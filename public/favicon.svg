@@ -6,7 +6,6 @@
       <stop offset="1" stop-color="#b89bff" />
     </linearGradient>
   </defs>
-  <rect width="32" height="32" rx="7" fill="#06070b" />
   <!-- ◈ 主標記：外框菱形 + 內填菱形 -->
   <path d="M16 3 L29 16 L16 29 L3 16 Z" fill="none" stroke="url(#sr-mark)" stroke-width="1.5" opacity="0.75" />
   <path d="M16 8.5 L23.5 16 L16 23.5 L8.5 16 Z" fill="url(#sr-mark)" />
