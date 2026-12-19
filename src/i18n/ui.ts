@@ -125,7 +125,7 @@ const zhHant = {
   "cookie.settings": "Cookie 設定",
   "cookie.title": "記住你的顯示偏好",
   "cookie.body":
-    "偏好 Cookie 會在 Hoshivel 各網站間記住你的語言，並在支援的頁面套用外觀設定，不用於分析或追蹤。登入與安全所需的 Cookie 一律啟用。",
+    "偏好 Cookie 在 Hoshivel 各站記住語言與外觀，不用於分析或追蹤；必要 Cookie 一律啟用。",
   "cookie.essential": "只使用必要 Cookie",
   "cookie.remember": "記住偏好",
   "langPrompt.label": "語言建議",
@@ -216,8 +216,6 @@ const zhHant = {
   "chapters.eyebrow": "篇章",
   "chapters.titleA": "沿著碎界之樹，",
   "chapters.titleB": "看見旅途交會",
-  "chapters.lead":
-    "每一片碎界都承載一段旅途。當道路交錯，失落的大地也逐漸拼回原貌。",
   "chapters.hint": "拖曳瀏覽 · 點選查看篇章",
   "chapters.status.root": "世界之根",
   "chapters.status.live": "已上線",
@@ -300,7 +298,7 @@ const zhCN: Record<UIKey, string> = {
   "cookie.settings": "Cookie 设置",
   "cookie.title": "记住你的显示偏好",
   "cookie.body":
-    "偏好 Cookie 会在 Hoshivel 各网站间记住你的语言，并在支持的页面应用外观设置，不用于分析或跟踪。登录与安全所需的 Cookie 始终启用。",
+    "偏好 Cookie 在 Hoshivel 各站记住语言与外观，不用于分析或跟踪；必要 Cookie 始终启用。",
   "cookie.essential": "仅使用必要 Cookie",
   "cookie.remember": "记住偏好",
   "langPrompt.label": "语言建议",
@@ -381,8 +379,6 @@ const zhCN: Record<UIKey, string> = {
   "chapters.eyebrow": "篇章",
   "chapters.titleA": "沿着碎界之树，",
   "chapters.titleB": "看见旅途交会",
-  "chapters.lead":
-    "每一片碎界都承载一段旅途。当道路交错，失落的大地也逐渐拼回原貌。",
   "chapters.hint": "拖动浏览 · 点击查看篇章",
   "chapters.status.root": "世界之根",
   "chapters.status.live": "已上线",
@@ -462,7 +458,7 @@ const en: Record<UIKey, string> = {
   "cookie.settings": "Cookie settings",
   "cookie.title": "Remember your display preferences",
   "cookie.body":
-    "Preference cookies remember your language across Hoshivel sites and your appearance settings on supported pages. We do not use them for analytics or tracking. Cookies needed for sign-in and security are always enabled.",
+    "Preference cookies remember your language and appearance across Hoshivel sites. No analytics or tracking. Essential cookies are always on.",
   "cookie.essential": "Essential only",
   "cookie.remember": "Remember preferences",
   "langPrompt.label": "Language suggestion",
@@ -549,8 +545,6 @@ const en: Record<UIKey, string> = {
   "chapters.eyebrow": "Chapters",
   "chapters.titleA": "Follow the Shattered Realms Tree, ",
   "chapters.titleB": "see where journeys cross",
-  "chapters.lead":
-    "Every realm-fragment holds a journey. As the roads cross, the lost world begins to take shape again.",
   "chapters.hint": "Drag to explore · Select a chapter",
   "chapters.status.root": "World Root",
   "chapters.status.live": "Live",
@@ -634,7 +628,7 @@ const ja: Record<UIKey, string> = {
   "cookie.settings": "Cookie 設定",
   "cookie.title": "表示設定を保存",
   "cookie.body":
-    "設定 Cookie は、Hoshivel の各サイトで言語を記憶し、対応ページで外観の設定を反映するために使います。分析や追跡には使用しません。ログインとセキュリティに必要な Cookie は常に有効です。",
+    "設定 Cookie は Hoshivel の各サイトで言語と外観を記憶します。分析や追跡には使いません。必須 Cookie は常に有効です。",
   "cookie.essential": "必須 Cookie のみ",
   "cookie.remember": "設定を保存",
   "langPrompt.label": "言語の切り替え",
@@ -717,8 +711,6 @@ const ja: Record<UIKey, string> = {
   "chapters.eyebrow": "章",
   "chapters.titleA": "砕界の樹をたどり、",
   "chapters.titleB": "旅路の交わる場所を見る",
-  "chapters.lead":
-    "砕界の欠片は、それぞれがひとつの旅路を宿している。道が交わるとき、失われた大地は少しずつ元の姿を取り戻す。",
   "chapters.hint": "ドラッグで移動 · 章を選択して詳細を見る",
   "chapters.status.root": "世界の根",
   "chapters.status.live": "公開中",

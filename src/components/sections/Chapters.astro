@@ -25,7 +25,6 @@ const t = useTranslations(locale);
       <span class="chapters__title-a">{t("chapters.titleA")}</span>
       <span class="chapters__title-b sr-gradient-text">{t("chapters.titleB")}</span>
     </h2>
-    <p class="chapters__lead" data-reveal>{t("chapters.lead")}</p>
   </div>
 
   <div class="sr-container chapters__stage" data-reveal>
@@ -73,12 +72,6 @@ const t = useTranslations(locale);
   }
   .chapters__title-a {
     color: var(--sr-text-bright);
-  }
-  .chapters__lead {
-    margin: var(--sr-space-6) auto 0;
-    max-width: 52ch;
-    font-size: var(--sr-text-lg);
-    color: var(--sr-text-muted);
   }
   .chapters__stage {
     margin-top: var(--sr-space-12);
