@@ -57,7 +57,7 @@ export const OG_LOCALE: Record<Locale, string> = {
  * `site.summary` carries them.
  */
 export const META_DESCRIPTION: Partial<Record<Locale, string>> = {
-  en: "Shattered Realms (碎界) is a 2D hex-grid turn-based strategy game by Hoshivel. Click to play in your browser — build your hand and position your cast.",
+  en: "Shattered Realms (碎界) is a 2D hex-grid turn-based strategy game by Hoshivel. Click to play in your browser — play your hand and position your cast.",
 };
 
 /** Display name in the language switcher (each written in its own language). */
@@ -88,7 +88,7 @@ const zhHant = {
   // All three names (碎界 / Shattered Realms / Hoshivel) are deliberately put in one sentence:
   // The same introduction appears in metadata and below the playable area.
   "site.summary":
-    "《碎界》（Shattered Realms）是由 Hoshivel 開發的 2D 六角格回合制策略遊戲。點擊即玩，構築手牌、調度角色，在交錯的旅途中拼回破碎的世界。",
+    "《碎界》（Shattered Realms）是由 Hoshivel 開發的 2D 六角格回合制策略遊戲。點擊即玩，運用手牌、調度角色，在交錯的旅途中拼回破碎的世界。",
   "site.title": "碎界（Shattered Realms）｜Hoshivel",
 
   "nav.world": "碎裂",
@@ -133,8 +133,6 @@ const zhHant = {
   "langPrompt.switch": "切換",
   "langPrompt.dismiss": "保持目前語言",
 
-  "hero.badge": "正式上線",
-
   // Teaser (#teaser) -- only an eyebrow and the player, with no explanatory text
   "teaser.eyebrow": "預覽",
   "teaser.videoLabel": "碎界預覽片段",
@@ -152,7 +150,7 @@ const zhHant = {
   // The Shattering (#world)
   "world.eyebrow": "世界觀",
   "world.titleA": "碎裂不是天罰，",
-  "world.titleB": "是天地最後一次自救。",
+  "world.titleB": "是天地最後一次自救",
   "world.lead": "當星痕斷裂，大地失去固定的形狀，世界碎成漂浮於虛空的殘片。",
   // The work's central claim: with no protagonist there is no center. The whole site's narrative grows out of this sentence.
   "world.claim": "沒有誰站在世界的中心。",
@@ -163,7 +161,7 @@ const zhHant = {
   "gameplay.eyebrow": "核心玩法",
   "gameplay.titleA": "手牌、走位與技能，",
   "gameplay.titleB": "每一回合都能改寫戰場",
-  "gameplay.cards.name": "牌組構築",
+  "gameplay.cards.name": "手牌調度",
   "gameplay.cards.claim": "帶著戰術入場，臨場取捨每一張牌",
   "gameplay.board.name": "六角走位",
   "gameplay.board.claim": "搶位置、卡路線，讓站位改變攻防",
@@ -175,8 +173,8 @@ const zhHant = {
   // Characters (#characters)
   // The information order is deliberately "who they are first, what they can do second": role and seeking lead, while fantasy is stepped down to secondary.
   "char.eyebrow": "角色",
-  "char.titleA": "交錯的旅途，",
-  "char.titleB": "各自走向不同的答案",
+  "char.titleA": "各自前行，",
+  "char.titleB": "終在碎界相逢",
   "char.lead":
     "有人尋找失去的人，有人追逐仍有光的碎片；每一次相遇，都會在彼此的旅途中留下痕跡。",
   "char.combat": "戰鬥",
@@ -239,8 +237,8 @@ const zhHant = {
 
   // Play (#play)
   "play.eyebrow": "開始遊戲",
-  "play.titleA": "備妥戰術，",
-  "play.titleB": "踏入戰場",
+  "play.titleA": "星圖已展，",
+  "play.titleB": "此刻啟程",
   "play.serversTitle": "連線地區",
   "play.recommended": "建議地區",
   "play.enter": "進入戰場",
@@ -267,7 +265,7 @@ const zhCN: Record<UIKey, string> = {
   "site.nameLatin": "Shattered Realms",
   "site.tagline": "破碎星空之下，启程未竟之旅",
   "site.summary":
-    "《碎界》（Shattered Realms）是由 Hoshivel 开发的 2D 六角格回合制策略游戏。点击即玩，构筑手牌、调度角色，在交错的旅途中拼回破碎的世界。",
+    "《碎界》（Shattered Realms）是由 Hoshivel 开发的 2D 六角格回合制策略游戏。点击即玩，运用手牌、调度角色，在交错的旅途中拼回破碎的世界。",
   "site.title": "碎界（Shattered Realms）｜Hoshivel",
 
   "nav.world": "碎裂",
@@ -306,8 +304,6 @@ const zhCN: Record<UIKey, string> = {
   "langPrompt.switch": "切换",
   "langPrompt.dismiss": "保持当前语言",
 
-  "hero.badge": "正式上线",
-
   "teaser.eyebrow": "预览",
   "teaser.videoLabel": "碎界预览片段",
   "teaser.prev": "上一段",
@@ -323,7 +319,7 @@ const zhCN: Record<UIKey, string> = {
 
   "world.eyebrow": "世界观",
   "world.titleA": "碎裂不是天罚，",
-  "world.titleB": "是天地最后一次自救。",
+  "world.titleB": "是天地最后一次自救",
   "world.lead": "当星痕断裂，大地失去固定的形状，世界碎成漂浮于虚空的残片。",
   "world.claim": "没有谁站在世界的中心。",
   "world.ensemble":
@@ -332,7 +328,7 @@ const zhCN: Record<UIKey, string> = {
   "gameplay.eyebrow": "核心玩法",
   "gameplay.titleA": "手牌、走位与技能，",
   "gameplay.titleB": "每一回合都能改写战场",
-  "gameplay.cards.name": "牌组构筑",
+  "gameplay.cards.name": "手牌调度",
   "gameplay.cards.claim": "带着战术入场，临场取舍每一张牌",
   "gameplay.board.name": "六角走位",
   "gameplay.board.claim": "抢位置、卡路线，让站位改变攻防",
@@ -342,8 +338,8 @@ const zhCN: Record<UIKey, string> = {
   "gameplay.srpg.claim": "读懂地形、射程与行动顺序",
 
   "char.eyebrow": "角色",
-  "char.titleA": "交错的旅途，",
-  "char.titleB": "各自走向不同的答案",
+  "char.titleA": "各自前行，",
+  "char.titleB": "终在碎界相逢",
   "char.lead":
     "有人寻找失去的人，有人追逐仍有光的碎片；每一次相遇，都会在彼此的旅途中留下痕迹。",
   "char.combat": "战斗",
@@ -401,8 +397,8 @@ const zhCN: Record<UIKey, string> = {
     "星痕曾把河流、山脉、森林与命运刻在天空。当它碎裂，观星者踏上重塑世界法则的旅程。",
 
   "play.eyebrow": "开始游戏",
-  "play.titleA": "备妥战术，",
-  "play.titleB": "踏入战场",
+  "play.titleA": "星图已展，",
+  "play.titleB": "此刻启程",
   "play.serversTitle": "连接地区",
   "play.recommended": "推荐地区",
   "play.enter": "进入战场",
@@ -425,9 +421,9 @@ const zhCN: Record<UIKey, string> = {
 const en: Record<UIKey, string> = {
   "site.name": "Shattered Realms",
   "site.nameLatin": "Shattered Realms",
-  "site.tagline": "Beneath a shattered sky, the journey begins",
+  "site.tagline": "Beneath a shattered sky, an unfinished journey awaits",
   "site.summary":
-    "Shattered Realms (碎界) is a 2D turn-based strategy game on a hex grid, developed by Hoshivel. Click to play — build your hand, position your cast, and piece together a broken world through intersecting journeys.",
+    "Shattered Realms (碎界) is a 2D turn-based strategy game on a hex grid, developed by Hoshivel. Click to play — play your hand, position your cast, and piece together a broken world through intersecting journeys.",
   "site.title": "Shattered Realms | Hoshivel",
 
   "nav.world": "The Shattering",
@@ -450,7 +446,7 @@ const en: Record<UIKey, string> = {
   "notFound.body": "The page you are looking for may have moved, or may never have existed.",
 
   "footer.langLabel": "Language",
-  "footer.summary": "Beneath a shattered sky, the journey begins",
+  "footer.summary": "Beneath a shattered sky, an unfinished journey awaits",
   "footer.rights": "Shattered Realms",
   "footer.usagePolicy": "Usage Policy",
   "footer.privacyPolicy": "Privacy Policy",
@@ -466,8 +462,6 @@ const en: Record<UIKey, string> = {
   "langPrompt.switch": "Switch",
   "langPrompt.dismiss": "Stay in current language",
 
-  "hero.badge": "Now live",
-
   "teaser.eyebrow": "Preview",
   "teaser.videoLabel": "Shattered Realms preview clip",
   "teaser.prev": "Previous clip",
@@ -482,8 +476,8 @@ const en: Record<UIKey, string> = {
   "teaser.exitFullscreen": "Exit fullscreen",
 
   "world.eyebrow": "The World",
-  "world.titleA": "The Shattering was not a punishment —",
-  "world.titleB": "it was the world's final attempt to save itself.",
+  "world.titleA": "The Shattering was not a punishment — ",
+  "world.titleB": "it was the world's final attempt to save itself",
   "world.lead":
     "When the starmarks broke, the land lost its fixed shape and the world scattered into fragments adrift in the void.",
   "world.claim": "Nobody stands at the center of this world.",
@@ -493,7 +487,7 @@ const en: Record<UIKey, string> = {
   "gameplay.eyebrow": "Core Gameplay",
   "gameplay.titleA": "Cards, position and skills — ",
   "gameplay.titleB": "every turn can reshape the field",
-  "gameplay.cards.name": "Deckbuilding",
+  "gameplay.cards.name": "Hand Tactics",
   "gameplay.cards.claim": "Build your plan, then adapt card by card",
   "gameplay.board.name": "Hex Positioning",
   "gameplay.board.claim": "Claim space, block routes and turn position into advantage",
@@ -503,8 +497,8 @@ const en: Record<UIKey, string> = {
   "gameplay.srpg.claim": "Read the terrain, range and action order",
 
   "char.eyebrow": "Cast",
-  "char.titleA": "Journeys that cross, ",
-  "char.titleB": "each walking toward a different answer",
+  "char.titleA": "Each walks their own road, ",
+  "char.titleB": "bound to meet in the Realms",
   "char.lead":
     "Some search for people they lost; others chase fragments that still hold light. Every meeting leaves a mark on the journeys that follow.",
   "char.combat": "In combat",
@@ -568,8 +562,8 @@ const en: Record<UIKey, string> = {
     "Starmarks once inscribed rivers, mountains, forests and fate across the sky. When they shatter, a Stargazer sets out to reshape the world's laws.",
 
   "play.eyebrow": "Play",
-  "play.titleA": "Ready your tactics, ",
-  "play.titleB": "step onto the battlefield",
+  "play.titleA": "The chart is open, ",
+  "play.titleB": "step into the realm",
   "play.serversTitle": "Connection regions",
   "play.recommended": "Recommended",
   "play.enter": "Enter the battlefield",
@@ -594,7 +588,7 @@ const ja: Record<UIKey, string> = {
   "site.nameLatin": "Shattered Realms",
   "site.tagline": "砕けた星空の下、未完の旅へ",
   "site.summary":
-    "『砕界』（Shattered Realms）は Hoshivel が開発する 2D ヘックス制ターンベース・ストラテジー。クリックしてすぐ遊べます。手札を組み、仲間を配し、交わる旅路の果てに砕けた世界を繋ぎ直す。",
+    "『砕界』（Shattered Realms）は Hoshivel が開発する 2D ヘックスのターン制ストラテジー。クリックしてすぐ遊べます。手札を活かし、仲間を配し、交わる旅路の果てに砕けた世界を繋ぎ直す。",
   "site.title": "砕界（Shattered Realms）｜Hoshivel",
 
   // The event (zh 「碎裂」 / en "The Shattering"). It is a different word from the
@@ -636,8 +630,6 @@ const ja: Record<UIKey, string> = {
   "langPrompt.switch": "切り替える",
   "langPrompt.dismiss": "このままにする",
 
-  "hero.badge": "正式サービス中",
-
   "teaser.eyebrow": "プレビュー",
   "teaser.videoLabel": "砕界プレビュー映像",
   "teaser.prev": "前のクリップ",
@@ -653,7 +645,7 @@ const ja: Record<UIKey, string> = {
 
   "world.eyebrow": "世界観",
   "world.titleA": "砕けたのは天罰ではなく、",
-  "world.titleB": "天地が自らを救う最後の手だった。",
+  "world.titleB": "天地が自らを救う最後の手だった",
   "world.lead":
     "星痕が断たれ、大地は定まった形を失い、世界は虚空に漂う欠片へと砕けた。",
   "world.claim": "この世界の中心に立つ者は、誰もいない。",
@@ -663,7 +655,7 @@ const ja: Record<UIKey, string> = {
   "gameplay.eyebrow": "コアゲームプレイ",
   "gameplay.titleA": "手札、立ち回り、そして技能。",
   "gameplay.titleB": "一手ごとに戦場は書き換わる",
-  "gameplay.cards.name": "デッキ構築",
+  "gameplay.cards.name": "手札運用",
   "gameplay.cards.claim": "戦術を携えて挑み、一枚ごとにその場で選び取る",
   "gameplay.board.name": "ヘックスの立ち回り",
   "gameplay.board.claim": "位置を奪い、道を塞ぎ、立ち位置で攻防を変える",
@@ -673,8 +665,8 @@ const ja: Record<UIKey, string> = {
   "gameplay.srpg.claim": "地形と射程、そして行動順を読み解く",
 
   "char.eyebrow": "キャラクター",
-  "char.titleA": "交わる旅路の先で、",
-  "char.titleB": "それぞれが違う答えへ向かう",
+  "char.titleA": "それぞれの道を往き、",
+  "char.titleB": "やがて砕界で出会う",
   "char.lead":
     "失った人を探す者、まだ光の残る欠片を追う者。出会いのひとつひとつが、互いの旅路に痕を残していく。",
   "char.combat": "戦闘では",
@@ -734,8 +726,8 @@ const ja: Record<UIKey, string> = {
     "星痕はかつて、河も山も森も運命も、すべて空に刻んでいた。それが砕けたとき、観星者は世界の理を編み直す旅に出る。",
 
   "play.eyebrow": "ゲームを始める",
-  "play.titleA": "戦術を整え、",
-  "play.titleB": "戦場へ踏み出す",
+  "play.titleA": "星図は開かれた、",
+  "play.titleB": "いざ砕界へ",
   "play.serversTitle": "接続地域",
   "play.recommended": "おすすめ",
   "play.enter": "戦場へ入る",
