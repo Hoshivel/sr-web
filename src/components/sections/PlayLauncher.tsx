@@ -354,6 +354,19 @@ export default function PlayLauncher({ locale }: { locale: Locale }) {
     window.addEventListener("pointerup", onUp);
   };
 
+  // Entering starts the game inside the view, but the enter button sits in the
+  // view's middle: on a 1440x900 laptop the lower half of the view -- where the
+  // game's own first prompt is -- was below the fold, and on a phone the view
+  // grows to a portrait stage the moment it connects. Bring the whole stage on
+  // screen once, at the moment of entering; later scrolling is the player's.
+  useEffect(() => {
+    if (!connected || size === "fullscreen") return;
+    const reduced =
+      typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    viewRef.current?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+    // Keyed on `connected` alone: a later size change must not move the page.
+  }, [connected]);
+
   const viewStyle = dragH != null && size !== "fullscreen" ? { height: `${dragH}px`, aspectRatio: "auto" as const } : undefined;
 
   return (

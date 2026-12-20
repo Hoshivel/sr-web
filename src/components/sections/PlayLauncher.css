@@ -198,6 +198,31 @@
 .play-view.is-connected {
   border-color: color-mix(in srgb, var(--sr-success) 45%, var(--sr-border));
   box-shadow: 0 0 42px color-mix(in srgb, var(--sr-accent) 16%, transparent);
+  /* Room above for the fixed header when entering scrolls the stage into view. */
+  scroll-margin-top: 5rem;
+}
+/* On a short laptop (1366x768) a 16:10 stage plus the header already fills the
+   screen, leaving the control bar a scroll away; the game lays itself out to
+   any height, so cap the stage to what leaves the controls in view. */
+.play-launcher.size-normal .play-view.is-connected {
+  max-height: calc(100svh - 10rem);
+}
+/*
+  Portrait screens: a 16:10 box on a 390px phone is 348x217, which leaves the
+  game -- and the Hoshi ID sign-in a new player meets inside it -- a strip in
+  which the email field is not even on screen. Once the game is loaded, give it
+  a portrait stage that still leaves the header, resize handle and controls on
+  the same screen -- and the controls above the fixed Cookie toggle in the
+  bottom corner (CookiePreferences: 1rem inset + 2.4rem), which otherwise
+  covers the fullscreen and new-tab buttons. Before entering, the 16:10 box
+  stays: it holds only the enter button, which should sit right under the
+  region cards.
+*/
+@media (orientation: portrait) and (max-width: 1024px) {
+  .play-launcher.size-normal .play-view.is-connected {
+    aspect-ratio: auto;
+    height: min(calc(100svh - 14rem), 60rem);
+  }
 }
 .play-frame {
   position: absolute;
