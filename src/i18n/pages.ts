@@ -338,7 +338,7 @@ const zhHant: PagesCopy = {
         id: "turns",
         heading: "回合與行動點",
         body: [
-          "每一輪依角色的敏捷由高到低輪流行動。輪到你時，用行動點（AP）移動、普通攻擊、打出卡牌、施放技能、與地形互動或建造；用完或主動結束，就換下一位。",
+          "每一輪隨機決定行動順序，敏捷越高越容易先動。輪到你時，用行動點（AP）移動、普通攻擊、打出卡牌、施放技能、與地形互動或建造；用完或主動結束，就換下一位。",
           "所有人都行動完之後進入事件階段：野怪與召喚物行動，地形與持續效果結算，角色也會自然獲得經驗與星幣。",
         ],
       },
@@ -719,7 +719,7 @@ const zhCN: PagesCopy = {
         id: "turns",
         heading: "回合与行动点",
         body: [
-          "每一轮按角色的敏捷由高到低轮流行动。轮到你时，用行动点（AP）移动、普通攻击、打出卡牌、施放技能、与地形互动或建造；用完或主动结束，就换下一位。",
+          "每一轮随机决定行动顺序，敏捷越高越容易先动。轮到你时，用行动点（AP）移动、普通攻击、打出卡牌、施放技能、与地形互动或建造；用完或主动结束，就换下一位。",
           "所有人都行动完之后进入事件阶段：野怪与召唤物行动，地形与持续效果结算，角色也会自然获得经验与星币。",
         ],
       },
@@ -1100,7 +1100,7 @@ const en: PagesCopy = {
         id: "turns",
         heading: "Turns and action points",
         body: [
-          "Each round, characters act in order of Agility, highest first. On your turn you spend action points (AP) to move, make basic attacks, play cards, cast skills, interact with terrain or build; when they run out or you end your turn, the next character goes.",
+          "Turn order is random each round, and higher Agility makes going first more likely. On your turn you spend action points (AP) to move, make basic attacks, play cards, cast skills, interact with terrain or build; when they run out or you end your turn, the next character goes.",
           "Once everyone has acted comes the event phase: wild monsters and summons act, terrain and ongoing effects resolve, and characters earn experience and Star Coins.",
         ],
       },
@@ -1481,7 +1481,7 @@ const ja: PagesCopy = {
         id: "turns",
         heading: "ターンと行動力",
         body: [
-          "各ラウンドは、キャラクターの敏捷が高い順に行動する。自分の番では行動力（AP）を使って移動・通常攻撃・カードの使用・スキル・地形への働きかけ・建築を行い、使い切るか自分で終了すると次のキャラクターへ移る。",
+          "行動順はラウンドごとにランダムで決まり、敏捷が高いほど先に動きやすい。自分の番では行動力（AP）を使って移動・通常攻撃・カードの使用・スキル・地形への働きかけ・建築を行い、使い切るか自分で終了すると次のキャラクターへ移る。",
           "全員が行動を終えるとイベントフェーズに入る。野良モンスターと召喚物が動き、地形と継続効果が処理され、キャラクターは経験値と星幣を得る。",
         ],
       },
