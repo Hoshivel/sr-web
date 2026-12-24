@@ -26,6 +26,7 @@ type LoadState = "loading" | "ready" | "unavailable";
 const MIN_H = 260;
 const MAX_H = 1000;
 const IDENTITY_ORIGIN = "https://id.hoshivel.com";
+const HELP_ORIGIN = "https://help.hoshivel.com";
 // The frame starts on the selected game origin and may navigate to Hoshi ID.
 // Naming both through 'src' + the exact identity origin keeps WebAuthn usable
 // after that navigation without delegating credential access to arbitrary
@@ -251,7 +252,7 @@ export default function PlayLauncher({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (!frameURL) return;
     const gameOrigin = new URL(frameURL).origin;
-    const openPolicy = (event: MessageEvent<unknown>) => {
+    const onFrameMessage = (event: MessageEvent<unknown>) => {
       // The current frame can show the game or its Hoshi ID sign-in. Both
       // origins use fixed policy destinations outside the sandbox.
       const gameWindow = gameFrameRef.current?.contentWindow;
@@ -263,15 +264,23 @@ export default function PlayLauncher({ locale }: { locale: Locale }) {
         gameWindow.postMessage({ type: "hoshivel:policy-bridge-ready" }, IDENTITY_ORIGIN);
         return;
       }
-      if (message.type !== "hoshivel:open-policy" || !navigator.userActivation?.isActive) return;
+      if (!navigator.userActivation?.isActive) return;
+      // The sandbox has no allow-popups, so the frame names one of our pages
+      // and this page opens it; it never supplies an address.
+      if (message.type === "hoshivel:open-help" && "page" in message) {
+        const { page } = message;
+        if (page === "support" || page === "faq") window.open(`${HELP_ORIGIN}/${page}`, "_blank", "noopener,noreferrer");
+        return;
+      }
+      if (message.type !== "hoshivel:open-policy") return;
       if (!("policy" in message) || !("locale" in message)) return;
       const { policy, locale } = message;
       if (policy !== "usage-policy" && policy !== "privacy-policy") return;
       if (locale !== "zh-TW" && locale !== "zh-CN" && locale !== "en" && locale !== "ja") return;
       window.open(policyHref(locale === "zh-TW" ? "zh-Hant" : locale, policy), "_blank", "noopener,noreferrer");
     };
-    window.addEventListener("message", openPolicy);
-    return () => window.removeEventListener("message", openPolicy);
+    window.addEventListener("message", onFrameMessage);
+    return () => window.removeEventListener("message", onFrameMessage);
   }, [frameURL]);
 
   const pick = (id: string) => {
