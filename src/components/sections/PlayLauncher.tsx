@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPoi
 import { createPortal } from "react-dom";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import type { UIKey } from "@/i18n/ui";
+import { allowedFrameLink, frameLinks } from "@/lib/frame-links";
 import { fetchPlay, pickEntryId, type PlayRegion, type PlayResponse } from "@/lib/play";
 import { policyHref } from "@/lib/policies";
 import {
@@ -252,6 +253,7 @@ export default function PlayLauncher({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (!frameURL) return;
     const gameOrigin = new URL(frameURL).origin;
+    const links = frameLinks(gameOrigin);
     const onFrameMessage = (event: MessageEvent<unknown>) => {
       // The current frame can show the game or its Hoshi ID sign-in. Both
       // origins use fixed policy destinations outside the sandbox.
@@ -264,9 +266,20 @@ export default function PlayLauncher({ locale }: { locale: Locale }) {
         gameWindow.postMessage({ type: "hoshivel:policy-bridge-ready" }, IDENTITY_ORIGIN);
         return;
       }
+      if (event.origin === gameOrigin && message.type === "hoshivel:link-bridge-request") {
+        gameWindow.postMessage({ type: "hoshivel:link-bridge-ready", links }, gameOrigin);
+        return;
+      }
       if (!navigator.userActivation?.isActive) return;
-      // The sandbox has no allow-popups, so the frame names one of our pages
-      // and this page opens it; it never supplies an address.
+      if (event.origin === gameOrigin && message.type === "hoshivel:open-link" && "url" in message) {
+        const href = allowedFrameLink(message.url, links);
+        if (!href) return;
+        // A new tab would stay behind empty once the mail program took over.
+        if (href.startsWith("mailto:")) window.location.assign(href);
+        else window.open(href, "_blank", "noopener,noreferrer");
+        return;
+      }
+      // Game releases from before the link bridge name a page instead.
       if (message.type === "hoshivel:open-help" && "page" in message) {
         const { page } = message;
         if (page === "support" || page === "faq") window.open(`${HELP_ORIGIN}/${page}`, "_blank", "noopener,noreferrer");
