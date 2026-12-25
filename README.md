@@ -29,7 +29,7 @@ Play 透過 hoshi-svc 取得可用遊戲節點，不保存節點清單或健康 
 sr-web Play
   → GET <hoshi-svc>/v1/services/sr-game/route?endpoint=web
   → RouteDecision
-  → 使用者選擇 iframe 或新分頁
+  → 使用者在本分頁前往或另開新分頁
   → 載入選定節點的 web endpoint
 ```
 
@@ -110,11 +110,6 @@ Cloudflare 建置：`npm run build` → `npx wrangler deploy`。建置設定在 
 
 - hoshi-svc CORS 允許 `https://sr.hoshivel.com`、GET 與
   `X-Hoshi-Routing-Key`。
-- ShatteredRealms `allowedOrigins` 包含 `https://sr.hoshivel.com`，否則 iframe
-  WebSocket 回 403。
-- 遊戲與 Hoshi ID 不得以 `X-Frame-Options: DENY` 阻擋嵌入。
-- Hoshi ID `frame-ancestors` 精確允許 SR 官網與 Play origin。
-- iframe sandbox 保留 form submit，WebAuthn delegation 只授權遊戲 origin 與
-  `id.hoshivel.com`。
-- iframe sandbox 不含 `allow-popups`；遊戲內的外部連結經 `postMessage` 交由本頁開啟，
-  只開 `src/lib/frame-links.ts` 列出的位址。遊戲新增外部網站時先在此加入。
+- 本站不再以 `<iframe>` 嵌入遊戲或 Hoshi ID；點「進入戰場」於本分頁前往選定節點，
+  旁附「在新分頁遊玩」，兩者皆直接使用 `RouteDecision` 回傳的原始 URL。
+  （舊版 `frame-ancestors` 與 `allowedOrigins` 視跨站遷移需求另行收斂。）

@@ -15,7 +15,7 @@ export interface PlayRegion {
   country: string;
   /** Display hostname, safely derived from the web endpoint URL. */
   host: string;
-  /** The raw web endpoint used by the iframe or a new tab; query parameters must not be appended. */
+  /** The raw web endpoint used by direct navigation or a new tab; query parameters must not be appended. */
   url: string;
   healthy: boolean;
   degraded: boolean;

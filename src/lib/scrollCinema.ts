@@ -24,24 +24,53 @@ export interface ScrollCinema extends ScrollTriggerBundle {
 let booted: Promise<ScrollCinema | null> | null = null;
 
 /**
- * Smooth scrolling for in-page anchors: intercept clicks on `a[href^="#"]` and
- * let Lenis glide to the target instead.
- * When the target does not exist (a section that has not been built yet), the
- * click is not intercepted and native behavior applies.
+ * Resolve an anchor element to its same-page hash (e.g. "#play") when the link
+ * stays on the current document. Returns null for cross-page links, bare "#",
+ * and skip links so native focus/navigation behavior stays intact.
+ */
+export function samePageHash(anchor: HTMLAnchorElement): string | null {
+  if (anchor.classList.contains("sr-skip")) return null;
+  const raw = anchor.getAttribute("href");
+  if (!raw || !raw.includes("#") || raw === "#") return null;
+  let url: URL;
+  try {
+    url = new URL(raw, window.location.href);
+  } catch {
+    return null;
+  }
+  if (!url.hash || url.hash === "#") return null;
+  const norm = (path: string) => path.replace(/\/+$/, "") || "/";
+  if (url.origin !== window.location.origin) return null;
+  if (norm(url.pathname) !== norm(window.location.pathname)) return null;
+  return url.hash;
+}
+
+/**
+ * Smooth scrolling for in-page anchors: intercept unmodified primary clicks on
+ * same-page hash links and let Lenis glide to the target instead.
+ * When the target does not exist, the click is not intercepted and native
+ * behavior applies.
  */
 function wireAnchorScroll(lenis: Lenis): void {
   document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return;
+    }
     const anchor = (e.target as HTMLElement | null)?.closest?.(
-      'a[href^="#"]',
+      'a[href*="#"]',
     ) as HTMLAnchorElement | null;
     if (!anchor) return;
-    const hash = anchor.getAttribute("href");
-    if (!hash || hash === "#") return;
-    const target = document.querySelector(hash);
+    const hash = samePageHash(anchor);
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+    const target = document.getElementById(id);
     if (!target) return;
     e.preventDefault();
-    lenis.scrollTo(target as HTMLElement);
-    history.pushState(null, "", hash);
+    lenis.dimensions.resize();
+    lenis.scrollTo(target, { force: true });
+    if (window.location.hash !== hash) {
+      history.pushState(null, "", hash);
+    }
   });
 }
 
@@ -55,10 +84,18 @@ export function bootScrollCinema(): Promise<ScrollCinema | null> {
   if (booted) return booted;
   booted = (async () => {
     if (typeof window === "undefined" || prefersReducedMotion()) return null;
-    const { lenis } = await initSmoothScroll();
-    const { gsap, ScrollTrigger } = await registerScrollTrigger(lenis);
+    // Fetch all three chunks concurrently instead of paying a serial waterfall
+    // while visitors on cold cache may already be clicking header CTAs.
+    const [{ default: LenisCtor }, { gsap }, { ScrollTrigger }] =
+      await Promise.all([
+        import("lenis"),
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
+    const { lenis } = await initSmoothScroll(LenisCtor);
+    const bundle = await registerScrollTrigger(lenis, { gsap, ScrollTrigger });
     if (lenis) wireAnchorScroll(lenis);
-    return { gsap, ScrollTrigger, lenis };
+    return { ...bundle, lenis };
   })();
   return booted;
 }

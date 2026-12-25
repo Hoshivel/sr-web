@@ -1,15 +1,13 @@
 /*
   Play launcher styles (play- prefix, loaded with the island chunk).
   Top to bottom: the horizontally scrollable node cards (.play-nodes-bar), the
-  embed viewport (.play-view, which also holds the enter button until the game is
-  connected), the drag handle (.play-resize), and the control bar
-  (.play-controls: leave / size mode / new tab).
+  direct-launch stage card (.play-launch), and any stale-route notice.
 */
 
 .play-launcher {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.95rem;
 }
 
 /* ---- Nodes: horizontally scrollable cards ---- */
@@ -184,350 +182,95 @@
   box-shadow: var(--sr-glow-accent);
 }
 
-/* ---- Embed viewport (iframe) ---- */
-.play-view {
+/* ---- Direct-launch stage card ---- */
+.play-launch {
   position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.35rem;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  min-height: clamp(13rem, 24vh, 17rem);
+  padding: 2rem 1.5rem;
   border: 1px solid var(--sr-border);
   border-radius: var(--sr-radius-lg);
-  overflow: hidden;
-  background: var(--sr-bg-deep);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(122, 162, 255, 0.14), transparent 46%),
+    repeating-linear-gradient(60deg, transparent 0 39px, rgba(122, 162, 255, 0.035) 40px),
+    repeating-linear-gradient(-60deg, transparent 0 39px, rgba(122, 162, 255, 0.035) 40px),
+    var(--sr-bg-deep);
+  text-align: center;
   transition: border-color var(--sr-dur) var(--sr-ease-out), box-shadow var(--sr-dur) var(--sr-ease-out);
 }
-.play-view.is-connected {
-  border-color: color-mix(in srgb, var(--sr-success) 45%, var(--sr-border));
-  box-shadow: 0 0 42px color-mix(in srgb, var(--sr-accent) 16%, transparent);
-  /* Room above for the fixed header when entering scrolls the stage into view. */
-  scroll-margin-top: 5rem;
+.play-launch.is-ready {
+  border-color: color-mix(in srgb, var(--sr-accent) 34%, var(--sr-border));
+  box-shadow: 0 0 42px color-mix(in srgb, var(--sr-accent) 10%, transparent);
 }
-/* On a short laptop (1366x768) a 16:10 stage plus the header already fills the
-   screen, leaving the control bar a scroll away; the game lays itself out to
-   any height, so cap the stage to what leaves the controls in view. */
-.play-launcher.size-normal .play-view.is-connected {
-  max-height: calc(100svh - 10rem);
-}
-/*
-  Portrait screens: a 16:10 box on a 390px phone is 348x217, which leaves the
-  game -- and the Hoshi ID sign-in a new player meets inside it -- a strip in
-  which the email field is not even on screen. Once the game is loaded, give it
-  a portrait stage that still leaves the header, resize handle and controls on
-  the same screen -- and the controls above the fixed Cookie toggle in the
-  bottom corner (CookiePreferences: 1rem inset + 2.4rem), which otherwise
-  covers the fullscreen and new-tab buttons. Before entering, the 16:10 box
-  stays: it holds only the enter button, which should sit right under the
-  region cards.
-*/
-@media (orientation: portrait) and (max-width: 1024px) {
-  .play-launcher.size-normal .play-view.is-connected {
-    aspect-ratio: auto;
-    height: min(calc(100svh - 14rem), 60rem);
-  }
-}
-.play-frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-}
-.play-frame--game {
-  opacity: 0;
-  background: var(--sr-bg-deep);
-  pointer-events: none;
-  transition: opacity 220ms var(--sr-ease-out);
-}
-.play-frame--game.is-ready {
-  opacity: 1;
-  pointer-events: auto;
-}
-.play-frame--empty {
-  background:
-    radial-gradient(circle at 50% 50%, rgba(122, 162, 255, 0.12), transparent 34%),
-    repeating-linear-gradient(60deg, transparent 0 39px, rgba(122, 162, 255, 0.035) 40px),
-    repeating-linear-gradient(-60deg, transparent 0 39px, rgba(122, 162, 255, 0.035) 40px),
-    var(--sr-bg-deep);
-}
-.play-view__loading {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 1rem;
-  color: var(--sr-text-muted);
-  background:
-    radial-gradient(circle at 50% 50%, rgba(122, 162, 255, 0.12), transparent 34%),
-    repeating-linear-gradient(60deg, transparent 0 39px, rgba(122, 162, 255, 0.035) 40px),
-    repeating-linear-gradient(-60deg, transparent 0 39px, rgba(122, 162, 255, 0.035) 40px),
-    var(--sr-bg-deep);
-  pointer-events: none;
-}
-.play-view__loading svg {
-  width: clamp(3.75rem, 9vw, 5.5rem);
+.play-launch__mark {
+  width: clamp(3.5rem, 7vw, 4.75rem);
   overflow: visible;
   fill: none;
   stroke: var(--sr-accent);
   stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
+  opacity: 0.72;
   filter: drop-shadow(0 0 14px color-mix(in srgb, var(--sr-accent) 50%, transparent));
+  animation: play-ready-pulse 3.2s var(--sr-ease-in-out) infinite;
+}
+.play-launch.is-loading .play-launch__mark {
   animation: play-loading-turn 2.4s linear infinite;
 }
-.play-view__loading circle {
+.play-launch:not(.is-loading):not(.is-ready) .play-launch__mark {
+  opacity: 0.35;
+  animation: none;
+}
+.play-launch__mark circle {
   fill: var(--sr-accent);
   stroke: none;
-  animation: play-loading-pulse 1.2s var(--sr-ease-in-out) infinite;
-}
-.play-view__loading span {
-  font-size: var(--sr-text-sm);
-  letter-spacing: 0.08em;
-  animation: play-loading-appear 180ms 120ms both;
 }
 @keyframes play-loading-turn {
   to { transform: rotate(360deg); }
 }
-@keyframes play-loading-pulse {
-  0%, 100% { opacity: 0.45; }
-  50% { opacity: 1; }
-}
-@keyframes play-loading-appear {
-  from { opacity: 0; }
-}
-.play-view__ready {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: grid;
-  /* Keep the established CTA position while removing the duplicate region
-     label below it. The last track has no rendered or announced content. */
-  grid-template-rows: auto auto calc(var(--sr-text-xs) * var(--sr-leading));
-  place-content: center;
-  justify-items: center;
-  gap: 1rem;
-  padding: 1rem;
-  text-align: center;
-  pointer-events: none;
-}
-.play-view__ready .play-enter {
-  pointer-events: auto;
-}
-.play-view__ready svg {
-  width: clamp(3.5rem, 8vw, 5.5rem);
-  overflow: visible;
-  fill: none;
-  stroke: var(--sr-accent);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.7;
-  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--sr-accent) 50%, transparent));
-  animation: play-ready-pulse 3.2s var(--sr-ease-in-out) infinite;
-}
-.play-view__ready circle {
-  fill: var(--sr-accent);
-  stroke: none;
-}
 @keyframes play-ready-pulse {
-  0%, 100% { opacity: 0.45; transform: scale(0.96); }
-  50% { opacity: 0.85; transform: scale(1); }
+  0%, 100% { opacity: 0.48; transform: scale(0.96); }
+  50% { opacity: 0.88; transform: scale(1); }
 }
 
-/*
-  Theater mode: a **full-bleed** immersive stage -- it breaks out of
-  `.sr-container`'s max-width and reaches to both viewport edges (the YouTube
-  theater-mode convention), then uses padding to keep a safe margin so the rounded
-  corners do not touch the edge.
-  `--play-bleed-w` is set by the island from `documentElement.clientWidth` (which
-  already excludes the scrollbar); before JS runs, or if it fails, this falls back
-  to `100vw` (body's overflow-x: hidden absorbs the scrollbar discrepancy).
-*/
-.play-launcher.size-theater {
-  width: var(--play-bleed-w, 100vw);
-  max-width: var(--play-bleed-w, 100vw);
-  margin-inline: calc(50% - var(--play-bleed-w, 100vw) / 2);
-  padding-inline: clamp(0.9rem, 3vw, 3rem);
-}
-/* The stage height leaves room for the node row and the control bar, so the whole launcher fits on one screen and nobody has to scroll to find a button. */
-.play-launcher.size-theater .play-view {
-  aspect-ratio: auto;
-  height: min(72svh, 860px);
-}
-/*
-  Fullscreen mode: the layout is this site's own and does not depend on whether
-  the native Fullscreen API took effect.
-  When the API succeeds the browser chrome is hidden too, which is a bonus; when
-  it fails or is not honored, the view still fills the screen.
-
-  This used to be written only as `.play-view:fullscreen`, which made "the native
-  layer was never painted" equivalent to the whole area vanishing from the page --
-  exactly what Firefox on iPad did (Chrome on the same machine was fine).
-  100dvh keeps a mobile browser's floating chrome from cutting off the bottom, and
-  100vh is the fallback for older browsers.
-
-  **The selector hangs off `.play-view` itself rather than under
-  `.play-launcher.size-fullscreen`**: while covering the viewport this element is
-  moved by a portal under `<body>`, where no `.play-launcher` ancestor exists. The
-  reason for the move is in `renderView` in PlayLauncher.tsx -- the short version
-  is that `position: fixed` inside a `transform`ed ancestor is not relative to the
-  viewport, and `.play__stage` (the entrance animation layer) is exactly such an
-  ancestor.
-*/
-.play-view.is-fullscreen {
-  position: fixed;
-  inset: 0;
-  z-index: var(--sr-z-overlay);
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  max-width: none;
-  aspect-ratio: auto;
-  border: 0;
-  border-radius: 0;
-  background: #000;
-}
-/*
-  There is deliberately no `.play-view:fullscreen` here. WebKit requires native
-  fullscreen to be requested synchronously in the user gesture handler on
-  `<html>` (see `chooseSize` and `NATIVE_FULLSCREEN_TARGET` in PlayLauncher.tsx)
-  because moving `.play-view` into a portal remounts it; `.play-view` is never
-  the `:fullscreen` element, and `.play-view.is-fullscreen` owns the viewport
-  layout whether native fullscreen succeeds or is refused.
-*/
-
-/* Exit button: inside .play-view. While covering the viewport this layer sits
-   over the whole window with the control bar left back at the launcher --
-   buried underneath, it might as well not exist, and a tablet has no Esc key. */
-.play-view__exit {
-  position: absolute;
-  top: max(0.75rem, env(safe-area-inset-top));
-  right: max(0.75rem, env(safe-area-inset-right));
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 1px solid var(--sr-border);
-  border-radius: var(--sr-radius);
-  background: rgba(6, 7, 11, 0.72);
-  backdrop-filter: blur(6px);
-  color: var(--sr-text);
-  cursor: pointer;
-}
-.play-view__exit svg {
-  width: 1.15rem;
-  height: 1.15rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.play-view__exit:hover,
-.play-view__exit:focus-visible {
-  border-color: var(--sr-accent);
-}
-
-/* ---- Drag handle: resizes the viewport height ---- */
-.play-resize {
+.play-launch__actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  height: 16px;
-  margin-top: -0.35rem;
-  cursor: ns-resize;
-  touch-action: none;
-}
-.play-resize__grip {
-  width: 46px;
-  height: 4px;
-  border-radius: var(--sr-radius-pill);
-  background: var(--sr-border-strong);
-  transition: background var(--sr-dur-fast) var(--sr-ease-out), width var(--sr-dur-fast) var(--sr-ease-out);
-}
-.play-resize:hover .play-resize__grip {
-  background: var(--sr-accent);
-  width: 62px;
-}
-/* Shield the iframe from pointer events while dragging, so it cannot swallow pointermove */
-.play-launcher.is-dragging {
-  user-select: none;
-}
-.play-launcher.is-dragging .play-frame {
-  pointer-events: none;
-}
-
-/* ---- Control bar ---- */
-.play-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
-.play-controls__spacer {
-  flex: 1 1 auto;
+  gap: 0.85rem;
 }
 .play-enter {
   padding: 0.8rem 2rem;
   font-size: var(--sr-text-base);
 }
-.play-enter:disabled,
-.play-newtab:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  filter: grayscale(0.3);
-}
-
-/* Segmented buttons for the size mode */
-.play-sizes {
+.play-newtab {
   display: inline-flex;
-  border: 1px solid var(--sr-border);
-  border-radius: var(--sr-radius-pill);
-  overflow: hidden;
-  background: var(--sr-surface-2);
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1.35rem;
+  font-size: var(--sr-text-sm);
 }
-.play-size-btn {
-  display: grid;
-  place-items: center;
-  width: 2.7rem;
-  height: 2.25rem;
-  padding: 0;
-  color: var(--sr-text-muted);
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  transition: color var(--sr-dur-fast) var(--sr-ease-out), background var(--sr-dur-fast) var(--sr-ease-out);
-}
-.play-size-btn + .play-size-btn {
-  border-left: 1px solid var(--sr-border);
-}
-.play-size-btn:hover {
-  color: var(--sr-text-bright);
-}
-.play-size-btn.is-active {
-  color: #0a0c12;
-  background: var(--sr-accent-grad);
-  font-weight: 600;
-}
-.play-size-btn svg,
 .play-newtab svg {
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.play-newtab {
-  display: grid;
-  place-items: center;
-  width: 2.7rem;
-  height: 2.25rem;
-  padding: 0;
+.play-enter:disabled,
+.play-newtab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.3);
 }
 
 .play-route-stale {
@@ -560,19 +303,24 @@
   .play-route-state > button {
     margin-left: 2rem;
   }
-  .play-controls {
-    gap: 0.5rem;
+  .play-launch {
+    padding: 1.75rem 1rem;
+  }
+  .play-launch__actions {
+    width: 100%;
+    flex-direction: column;
+  }
+  .play-enter,
+  .play-newtab {
+    width: 100%;
+    max-width: 18rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .play-ncard,
   .play-ncard--skeleton,
-  .play-resize__grip,
-  .play-view__loading svg,
-  .play-view__loading circle,
-  .play-view__loading span,
-  .play-view__ready svg {
+  .play-launch__mark {
     transition: none;
     animation: none;
   }

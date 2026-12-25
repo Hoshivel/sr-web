@@ -1,6 +1,6 @@
 ---
 /*
-  Play (#play) -- the game entry point and the embedded play area.
+  Play (#play) -- the game entry point and direct-launch stage.
   The "play" links in the header and footer and the hero's Play CTA all anchor
   here.
   The launcher's interaction logic lives in the `PlayLauncher` island
@@ -58,5 +58,10 @@ const t = useTranslations(locale);
   }
   .play__stage {
     margin-top: var(--sr-space-12);
+  }
+  @media (max-width: 640px) {
+    .play {
+      scroll-margin-top: 4rem;
+    }
   }
 </style>
