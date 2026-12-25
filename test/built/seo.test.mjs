@@ -288,3 +288,21 @@ test("the FAQ pages describe their questions as an FAQPage", () => {
     }
   }
 });
+
+test("every indexable built page warms Hoshi ID via credentialed dns-prefetch and preconnect", () => {
+  for (const { url, html } of indexable) {
+    for (const rel of ["dns-prefetch", "preconnect"]) {
+      const matching = links(html, rel).filter((l) => attr(l, "href") === "https://id.hoshivel.com");
+      assert.equal(matching.length, 1, `${url}: expected one ${rel} link for https://id.hoshivel.com`);
+      assert.equal(
+        attr(matching[0], "crossorigin"),
+        undefined,
+        `${url}: ${rel} must omit crossorigin so navigation can reuse the credentialed socket pool`,
+      );
+    }
+  }
+  for (const rel of ["dns-prefetch", "preconnect"]) {
+    const matching = links(notFound, rel).filter((l) => attr(l, "href") === "https://id.hoshivel.com");
+    assert.equal(matching.length, 0, `404: expected no ${rel} link for https://id.hoshivel.com`);
+  }
+});

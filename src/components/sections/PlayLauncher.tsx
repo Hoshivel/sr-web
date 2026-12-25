@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import { fetchPlay, pickEntryId, type PlayRegion, type PlayResponse } from "@/lib/play";
+import { prewarmIdentity } from "@/lib/prewarm-identity";
 import "./PlayLauncher.css";
 
 /*
@@ -75,6 +76,11 @@ export default function PlayLauncher({ locale }: { locale: Locale }) {
     };
   }, [refresh]);
 
+  // Refresh the keep-alive socket if the visitor lingered before reaching Play.
+  useEffect(() => {
+    if (loadState === "ready") prewarmIdentity();
+  }, [loadState]);
+
   const selected = regions?.find((region) => region.id === selId) ?? null;
   const selectedAvailable = selected !== null && (selected.healthy || selected.degraded === true);
   const regionLabel = (region: PlayRegion) => {
@@ -148,7 +154,13 @@ export default function PlayLauncher({ locale }: { locale: Locale }) {
         <div className="play-launch__actions">
           {selectedAvailable && selected ? (
             <>
-              <a className="sr-btn sr-btn--primary play-enter" href={selected.url}>
+              <a
+                className="sr-btn sr-btn--primary play-enter"
+                href={selected.url}
+                onClick={() => {
+                  prewarmIdentity({ force: true });
+                }}
+              >
                 {t("play.enter")}
               </a>
               <a
@@ -156,6 +168,9 @@ export default function PlayLauncher({ locale }: { locale: Locale }) {
                 href={selected.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  prewarmIdentity({ force: true });
+                }}
               >
                 <ExternalTabIcon />
                 <span>{t("play.newTab")}</span>
