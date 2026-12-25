@@ -23,6 +23,10 @@ test("normalizes the locale vocabularies used by the public sites", () => {
   assert.equal(normalizeGlobalLanguage("zh-Hans"), "zh-CN");
   assert.equal(normalizeGlobalLanguage("en"), "en");
   assert.equal(normalizeGlobalLanguage("de"), null);
+  for (const key of ["constructor", "toString", "__proto__", "valueOf", "hasOwnProperty"]) {
+    assert.equal(normalizeGlobalLanguage(key), null);
+    assert.equal(globalLanguageForLocale(key), "zh-TW");
+  }
 });
 
 test("parses preference cookies and rejects malformed encoding", () => {
@@ -67,6 +71,10 @@ test("detects whether a visitor already saved a language preference", () => {
   );
   assert.equal(
     hasSavedLanguagePreference(`hoshi_cookie_consent=${CONSENT_PREFERENCES}; hoshi_lang=fr`),
+    false,
+  );
+  assert.equal(
+    hasSavedLanguagePreference(`hoshi_cookie_consent=${CONSENT_PREFERENCES}; hoshi_lang=constructor`),
     false,
   );
 });

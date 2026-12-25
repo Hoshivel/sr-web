@@ -177,7 +177,7 @@ const pageStructuredData = pageGraph.length
       <script
         type="application/ld+json"
         is:inline
-        set:html={JSON.stringify(structuredData)}
+        set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
       />
     )}
     <!-- Structured data (subpages): BreadcrumbList, plus whatever the page adds -->
@@ -185,7 +185,7 @@ const pageStructuredData = pageGraph.length
       <script
         type="application/ld+json"
         is:inline
-        set:html={JSON.stringify(pageStructuredData)}
+        set:html={JSON.stringify(pageStructuredData).replace(/</g, "\\u003c")}
       />
     )}
   </head>
