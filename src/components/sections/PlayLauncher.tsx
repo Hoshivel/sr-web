@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import type { UIKey } from "@/i18n/ui";
 import { allowedFrameLink, frameLinks } from "@/lib/frame-links";
+import { IDENTITY_ORIGIN, prewarmIdentity } from "@/lib/prewarm-identity";
 import { fetchPlay, pickEntryId, type PlayRegion, type PlayResponse } from "@/lib/play";
 import { policyHref } from "@/lib/policies";
 import {
@@ -26,7 +27,6 @@ type SizeMode = "normal" | "theater" | "fullscreen";
 type LoadState = "loading" | "ready" | "unavailable";
 const MIN_H = 260;
 const MAX_H = 1000;
-const IDENTITY_ORIGIN = "https://id.hoshivel.com";
 const HELP_ORIGIN = "https://help.hoshivel.com";
 // The frame starts on the selected game origin and may navigate to Hoshi ID.
 // Naming both through 'src' + the exact identity origin keeps WebAuthn usable
@@ -168,6 +168,11 @@ export default function PlayLauncher({ locale }: { locale: Locale }) {
       frameAttemptRef.current += 1;
     };
   }, [refresh]);
+
+  // Refresh the keep-alive socket if the visitor lingered before reaching Play.
+  useEffect(() => {
+    if (loadState === "ready") prewarmIdentity();
+  }, [loadState]);
 
   // Theater mode full bleed: correct 100vw with documentElement.clientWidth (which already excludes the scrollbar).
   useEffect(() => {
@@ -334,7 +339,10 @@ export default function PlayLauncher({ locale }: { locale: Locale }) {
     setSize(mode);
   };
   const openNewTab = () => {
-    if (selectedAvailable && selected) window.open(selected.url, "_blank", "noopener,noreferrer");
+    if (selectedAvailable && selected) {
+      prewarmIdentity({ force: true });
+      window.open(selected.url, "_blank", "noopener,noreferrer");
+    }
   };
   const connect = () => {
     frameAttemptRef.current += 1;

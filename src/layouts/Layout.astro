@@ -138,6 +138,9 @@ const pageStructuredData = pageGraph.length
     </script>
     <PreferenceBootstrap locale={locale} path={logicalPath} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Preconnect without `crossorigin` so the warmed socket lands in the credentialed pool used by navigation. -->
+    {!noindex && <link rel="dns-prefetch" href="https://id.hoshivel.com" />}
+    {!noindex && <link rel="preconnect" href="https://id.hoshivel.com" />}
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <title>{pageTitle}</title>
@@ -206,9 +209,11 @@ const pageStructuredData = pageGraph.length
       // Both are plain vanilla and reduced-motion aware, and neither pulls in
       // Lenis, GSAP or Pixi (those boot in their own islands or in Phase 3).
       import { initScrollReveal, initMagnetic, initPillarSpotlight } from "@/lib/motion";
+      import { scheduleIdentityPrewarm } from "@/lib/prewarm-identity";
       initScrollReveal();
       initMagnetic();
       initPillarSpotlight();
+      scheduleIdentityPrewarm();
     </script>
   </body>
 </html>
