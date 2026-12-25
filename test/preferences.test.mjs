@@ -20,7 +20,11 @@ import {
 
 test("normalizes the locale vocabularies used by the public sites", () => {
   assert.equal(globalLanguageForLocale("zh-Hant"), "zh-TW");
+  assert.equal(globalLanguageForLocale("__proto__"), "zh-TW");
+  assert.equal(globalLanguageForLocale("constructor"), "zh-TW");
   assert.equal(normalizeGlobalLanguage("zh-Hans"), "zh-CN");
+  assert.equal(normalizeGlobalLanguage("__proto__"), null);
+  assert.equal(normalizeGlobalLanguage("constructor"), null);
   assert.equal(normalizeGlobalLanguage("en"), "en");
   assert.equal(normalizeGlobalLanguage("de"), null);
 });
@@ -40,12 +44,15 @@ test("shares preferences only within the Hoshivel parent domain", () => {
 
 test("matches browser BCP-47 languages following Hoshi ID rules", () => {
   assert.equal(matchBrowserLanguage(["zh-CN", "en-US"]), "zh-CN");
+  assert.equal(matchBrowserLanguage(["zh_CN"]), "zh-CN");
   assert.equal(matchBrowserLanguage(["zh-Hans-CN"]), "zh-CN");
   assert.equal(matchBrowserLanguage(["zh-SG"]), "zh-CN");
   assert.equal(matchBrowserLanguage(["zh-MY"]), "zh-CN");
   assert.equal(matchBrowserLanguage(["zh-HK"]), "zh-TW");
   assert.equal(matchBrowserLanguage(["zh-Hant-TW"]), "zh-TW");
-  assert.equal(matchBrowserLanguage(["zh"]), "zh-TW");
+  assert.equal(matchBrowserLanguage(["zh", "zh-TW"]), "zh-TW");
+  assert.equal(matchBrowserLanguage(["zh", "zh-CN"]), "zh-CN");
+  assert.equal(matchBrowserLanguage(["zh"]), "zh-CN");
   assert.equal(matchBrowserLanguage(["fr-FR", "ja-JP"]), "ja");
   assert.equal(matchBrowserLanguage(["de-DE", "en-GB"]), "en");
   assert.equal(matchBrowserLanguage(["fr-FR", "ko-KR"]), null);
@@ -60,7 +67,7 @@ test("detects whether a visitor already saved a language preference", () => {
     hasSavedLanguagePreference(`hoshi_cookie_consent=${CONSENT_PREFERENCES}; hoshi_lang=ja`),
     true,
   );
-  assert.equal(hasSavedLanguagePreference("hoshi_lang=en"), true);
+  assert.equal(hasSavedLanguagePreference("hoshi_lang=en"), false);
   assert.equal(
     hasSavedLanguagePreference(`hoshi_cookie_consent=${CONSENT_ESSENTIAL}; hoshi_lang=en`),
     false,

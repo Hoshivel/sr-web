@@ -123,8 +123,11 @@ const language = globalLanguageForLocale(locale);
 
 <script>
   import {
+    acceptConsentOnly,
     acceptPreferences,
+    detectBrowserLanguage,
     globalLanguageForLocale,
+    hasSavedLanguagePreference,
     rememberLanguage,
     useEssentialCookies,
   } from "@/lib/preferences";
@@ -135,7 +138,12 @@ const language = globalLanguageForLocale(locale);
     panel.open = false;
     const current = globalLanguageForLocale(panel.dataset.language ?? "zh-TW");
     panel.querySelector("[data-cookie-accept]")?.addEventListener("click", () => {
-      acceptPreferences(current);
+      const browserLang = detectBrowserLanguage();
+      if (hasSavedLanguagePreference() || !browserLang || browserLang === current) {
+        acceptPreferences(current);
+      } else {
+        acceptConsentOnly();
+      }
       panel.open = false;
     });
     panel.querySelector("[data-cookie-essential]")?.addEventListener("click", () => {
