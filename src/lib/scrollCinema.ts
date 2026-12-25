@@ -62,8 +62,13 @@ function wireAnchorScroll(lenis: Lenis): void {
     if (!anchor) return;
     const hash = samePageHash(anchor);
     if (!hash) return;
-    const id = decodeURIComponent(hash.slice(1));
-    const target = document.getElementById(id);
+    let id = "";
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch {
+      id = hash.slice(1);
+    }
+    const target = id ? document.getElementById(id) : null;
     if (!target) return;
     e.preventDefault();
     lenis.dimensions.resize();

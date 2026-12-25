@@ -270,13 +270,15 @@ const shards = Array.from({ length: COUNT }, () => {
     lenis?.dimensions.resize();
     document.removeEventListener("click", onPreBootClick, { capture: true });
 
-    const alignAfterPin = () => {
-      if (pendingHash) {
+    const hashToAlign = pendingHash;
+    pendingHash = "";
+    const alignAfterPin = (hash: string) => {
+      if (hash) {
         let id = "";
         try {
-          id = decodeURIComponent(pendingHash.slice(1));
+          id = decodeURIComponent(hash.slice(1));
         } catch {
-          id = pendingHash.slice(1);
+          id = hash.slice(1);
         }
         const target = id ? document.getElementById(id) : null;
         if (target) {
@@ -306,9 +308,9 @@ const shards = Array.from({ length: COUNT }, () => {
       }
     };
 
-    alignAfterPin();
+    alignAfterPin(hashToAlign);
     requestAnimationFrame(() => {
-      alignAfterPin();
+      alignAfterPin(hashToAlign);
     });
   }
 
