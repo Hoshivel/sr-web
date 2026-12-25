@@ -45,8 +45,15 @@ const redirectFromDefault = locale === DEFAULT_LOCALE;
     // non-ASCII segments, so a target written either way would otherwise be read
     // as somewhere else — the browser follows it, the host redirects back, and
     // this script runs again.
+    var decodePath = function (p) {
+      try {
+        return decodeURIComponent(p);
+      } catch (_error) {
+        return p;
+      }
+    };
     var samePage = function (a, b) {
-      return a.replace(/\/+$/, "") === b.replace(/\/+$/, "");
+      return decodePath(a).replace(/\/+$/, "") === decodePath(b).replace(/\/+$/, "");
     };
     if (readCookie("hoshi_cookie_consent") === "preferences-v1") {
       var saved = readCookie("hoshi_lang");

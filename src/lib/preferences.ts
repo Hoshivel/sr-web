@@ -77,22 +77,21 @@ function removeCookie(name: string): void {
 export const LANG_PROMPT_DISMISSED_KEY = "hoshi_lang_prompt_dismissed";
 
 function classifyChineseTag(tag: string): "zh-TW" | "zh-CN" | null {
-  if (
-    tag === "zh-tw" ||
-    tag.includes("hant") ||
-    tag.includes("-tw") ||
-    tag.includes("-hk") ||
-    tag.includes("-mo")
-  ) {
+  const parts = tag.split("-");
+  if (parts[0] !== "zh") return null;
+  const subtags: string[] = [];
+  for (let i = 1; i < parts.length; i += 1) {
+    const part = parts[i];
+    if (part.length === 1) break;
+    subtags.push(part);
+  }
+  // Script subtags override region subtags per BCP-47 (e.g. zh-Hans-TW -> zh-CN).
+  if (subtags.includes("hans")) return "zh-CN";
+  if (subtags.includes("hant")) return "zh-TW";
+  if (subtags.includes("tw") || subtags.includes("hk") || subtags.includes("mo")) {
     return "zh-TW";
   }
-  if (
-    tag === "zh-cn" ||
-    tag.includes("hans") ||
-    tag.includes("-cn") ||
-    tag.includes("-sg") ||
-    tag.includes("-my")
-  ) {
+  if (subtags.includes("cn") || subtags.includes("sg") || subtags.includes("my")) {
     return "zh-CN";
   }
   return null;
@@ -206,6 +205,11 @@ export function readConsent(): CookieConsent | null {
 }
 
 export function acceptConsentOnly(): void {
+  if (readConsent() !== CONSENT_PREFERENCES) {
+    // Drop any orphaned hoshi_lang left without active consent so consenting
+    // does not silently redirect visitors to a stale locale on the next load.
+    removeCookie(LANGUAGE_COOKIE);
+  }
   writeCookie(CONSENT_COOKIE, CONSENT_PREFERENCES);
 }
 
