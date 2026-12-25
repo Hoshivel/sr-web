@@ -183,22 +183,53 @@ const shards = Array.from({ length: COUNT }, () => {
     Under reduced motion bootScrollCinema returns null and this is skipped
     entirely, leaving the static clustered state.
   */
-  import { bootScrollCinema } from "@/lib/scrollCinema";
+  import { bootScrollCinema, samePageHash } from "@/lib/scrollCinema";
 
   async function setup() {
     const section = document.querySelector<HTMLElement>("#world");
     if (!section) return;
 
+    // Track initial URL hash and any anchor clicks fired while the scroll cinema
+    // chunks are still downloading. When #world inserts its +140%vh pin spacer,
+    // ScrollTrigger.refresh() otherwise restores the pre-pin scrollY and strands
+    // visitors above #play inside #characters.
+    let pendingHash = window.location.hash.length > 1 ? window.location.hash : "";
+    const onPreBootClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      const anchor = (e.target as HTMLElement | null)?.closest?.(
+        'a[href*="#"]',
+      ) as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const hash = samePageHash(anchor);
+      if (hash) pendingHash = hash;
+    };
+    document.addEventListener("click", onPreBootClick, { capture: true });
+
     const cinema = await bootScrollCinema();
-    if (!cinema) return;
-    const { gsap, ScrollTrigger } = cinema;
+    if (!cinema) {
+      document.removeEventListener("click", onPreBootClick, { capture: true });
+      return;
+    }
+    const { gsap, ScrollTrigger, lenis } = cinema;
 
     const shards = gsap.utils.toArray<HTMLElement>(".shard", section);
-    if (shards.length === 0) return;
+    if (shards.length === 0) {
+      document.removeEventListener("click", onPreBootClick, { capture: true });
+      return;
+    }
     const shardsWrap = section.querySelector<HTMLElement>(".shatter__shards");
 
     const num = (el: HTMLElement, name: string) =>
       parseFloat(el.style.getPropertyValue(name)) || 0;
+
+    // Snapshot pre-pin geometry right before creating the pin spacer so manual
+    // scrolling past #world can be compensated by the exact spacer delta.
+    const prePinScrollY = window.scrollY;
+    const worldRectBefore = section.getBoundingClientRect();
+    const worldTopBefore = prePinScrollY + worldRectBefore.top;
+    const worldHeightBefore = worldRectBefore.height;
 
     // Reproduce the CSS translate(-50%,-50%) centering with xPercent/yPercent (GSAP takes over the transform)
     gsap.set(shards, { xPercent: -50, yPercent: -50 });
@@ -236,6 +267,51 @@ const shards = Array.from({ length: COUNT }, () => {
     }
 
     ScrollTrigger.refresh();
+    lenis?.dimensions.resize();
+    document.removeEventListener("click", onPreBootClick, { capture: true });
+
+    const hashToAlign = pendingHash;
+    pendingHash = "";
+    const alignAfterPin = (hash: string) => {
+      if (hash) {
+        let id = "";
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch {
+          id = hash.slice(1);
+        }
+        const target = id ? document.getElementById(id) : null;
+        if (target) {
+          if (lenis) {
+            lenis.dimensions.resize();
+            lenis.scrollTo(target, { immediate: true, force: true });
+          } else {
+            target.scrollIntoView({ block: "start" });
+          }
+          return;
+        }
+      }
+      if (prePinScrollY > worldTopBefore) {
+        const spacer = section.parentElement?.classList.contains("pin-spacer")
+          ? section.parentElement
+          : null;
+        const delta = spacer ? Math.max(0, spacer.getBoundingClientRect().height - worldHeightBefore) : 0;
+        if (delta > 0) {
+          const compensated = prePinScrollY + delta;
+          if (lenis) {
+            lenis.dimensions.resize();
+            lenis.scrollTo(compensated, { immediate: true, force: true });
+          } else {
+            window.scrollTo(0, compensated);
+          }
+        }
+      }
+    };
+
+    alignAfterPin(hashToAlign);
+    requestAnimationFrame(() => {
+      alignAfterPin(hashToAlign);
+    });
   }
 
   void setup();

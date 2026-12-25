@@ -188,19 +188,28 @@ export interface SmoothScrollHandle {
   destroy(): void;
 }
 
+let activeRefreshSync: {
+  ScrollTrigger: typeof import("gsap/ScrollTrigger").ScrollTrigger;
+  handler: () => void;
+} | null = null;
+
 /**
  * Lenis smooth scrolling: where the flagship site's sense of glide comes from.
  * - Under reduced motion it is not enabled (returns an empty handle, keeping
  *   native scrolling).
  * - Dynamic import keeps Lenis in its own chunk.
+ * - Driven by a single performance.now() rAF loop so timestamps stay strictly
+ *   monotonic; never add a second gsap.ticker callback with Date.now()-based time.
  * Enabled by the Phase 3 scroll cinema.
  */
-export async function initSmoothScroll(): Promise<SmoothScrollHandle> {
+export async function initSmoothScroll(
+  preloadedLenis?: typeof import("lenis").default,
+): Promise<SmoothScrollHandle> {
   if (typeof window === "undefined" || prefersReducedMotion()) {
     return { lenis: null, destroy() {} };
   }
 
-  const { default: LenisCtor } = await import("lenis");
+  const LenisCtor = preloadedLenis ?? (await import("lenis")).default;
   const lenis = new LenisCtor({ lerp: 0.1, smoothWheel: true });
 
   let frame = requestAnimationFrame(function raf(time: number) {
@@ -212,6 +221,13 @@ export async function initSmoothScroll(): Promise<SmoothScrollHandle> {
     lenis,
     destroy() {
       cancelAnimationFrame(frame);
+      if (activeRefreshSync) {
+        activeRefreshSync.ScrollTrigger.removeEventListener(
+          "refresh",
+          activeRefreshSync.handler,
+        );
+        activeRefreshSync = null;
+      }
       lenis.destroy();
     },
   };
@@ -230,15 +246,32 @@ export interface ScrollTriggerBundle {
  */
 export async function registerScrollTrigger(
   lenis?: Lenis | null,
+  preloaded?: ScrollTriggerBundle,
 ): Promise<ScrollTriggerBundle> {
-  const { gsap } = await import("gsap");
-  const { ScrollTrigger } = await import("gsap/ScrollTrigger");
+  const bundle: ScrollTriggerBundle = preloaded
+    ? preloaded
+    : await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+        ([{ gsap }, { ScrollTrigger }]) => ({ gsap, ScrollTrigger }),
+      );
+  const { gsap, ScrollTrigger } = bundle;
   gsap.registerPlugin(ScrollTrigger);
 
   if (lenis) {
     lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add((time: number) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
+    // Sync Lenis' cached scroll limit immediately when ScrollTrigger adds pin
+    // spacers so anchor jumps do not clamp against the 250ms-debounced height.
+    if (activeRefreshSync) {
+      activeRefreshSync.ScrollTrigger.removeEventListener(
+        "refresh",
+        activeRefreshSync.handler,
+      );
+    }
+    const handler = () => {
+      lenis.dimensions.resize();
+    };
+    ScrollTrigger.addEventListener("refresh", handler);
+    activeRefreshSync = { ScrollTrigger, handler };
   }
 
   return { gsap, ScrollTrigger };
