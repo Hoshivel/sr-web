@@ -110,6 +110,6 @@ Cloudflare 建置：`npm run build` → `npx wrangler deploy`。建置設定在 
 
 - hoshi-svc CORS 允許 `https://sr.hoshivel.com`、GET 與
   `X-Hoshi-Routing-Key`。
-- 本站不再以 `<iframe>` 嵌入遊戲或 Hoshi ID；點「進入戰場」於本分頁前往選定節點，
+- 本站不再以 `<iframe>` 嵌入遊戲或 Hoshi ID；點「前往戰場」於本分頁前往選定節點，
   旁附「在新分頁遊玩」，兩者皆直接使用 `RouteDecision` 回傳的原始 URL。
   （舊版 `frame-ancestors` 與 `allowedOrigins` 視跨站遷移需求另行收斂。）

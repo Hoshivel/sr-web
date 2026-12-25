@@ -15,8 +15,12 @@
   display: flex;
   gap: 0.7rem;
   overflow-x: auto;
-  /* Preserve headroom for the top recommended badge and bottom unclipped glow. */
-  padding: 0.85rem 0.35rem 1.25rem;
+  /* Negative inline margin keeps card edges flush with .play-launch while
+     the inner padding prevents overflow-x clipping of the selected ring, focus
+     outline, outer glow, and top recommended badge + hover lift. */
+  margin-inline: -0.75rem;
+  padding: 1.15rem 0.75rem 1.25rem;
+  scroll-padding-inline: 0.75rem;
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
@@ -69,7 +73,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  padding: 0.75rem 0.85rem;
+  padding: 0.85rem 1rem;
   text-align: left;
   border: 1px solid var(--sr-border);
   border-radius: var(--sr-radius);
@@ -153,7 +157,7 @@
 }
 .play-ncard__load {
   flex: 1;
-  max-width: 5.5rem;
+  max-width: clamp(5.5rem, 12vw, 18rem);
   height: 4px;
   border-radius: var(--sr-radius-pill);
   background: var(--sr-surface-4);
@@ -188,14 +192,17 @@
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 1.35rem;
+  gap: clamp(1.65rem, 3vh, 2.35rem);
   width: 100%;
-  min-height: clamp(13rem, 24vh, 17rem);
-  padding: 2rem 1.5rem;
+  /* Span near-viewport height so direct launch retains the former wide stage presence
+     while fitting its entire bottom border inside 1440x900 under the sticky header. */
+  min-height: clamp(21rem, 51vh, 46rem);
+  min-height: clamp(21rem, 51svh, 46rem);
+  padding: clamp(2.5rem, 6vh, 4.5rem) clamp(1.5rem, 4vw, 3rem);
   border: 1px solid var(--sr-border);
   border-radius: var(--sr-radius-lg);
   background:
-    radial-gradient(circle at 50% 45%, rgba(122, 162, 255, 0.14), transparent 46%),
+    radial-gradient(circle at 50% 46%, rgba(122, 162, 255, 0.14), transparent 54%),
     repeating-linear-gradient(60deg, transparent 0 39px, rgba(122, 162, 255, 0.035) 40px),
     repeating-linear-gradient(-60deg, transparent 0 39px, rgba(122, 162, 255, 0.035) 40px),
     var(--sr-bg-deep);
@@ -207,7 +214,7 @@
   box-shadow: 0 0 42px color-mix(in srgb, var(--sr-accent) 10%, transparent);
 }
 .play-launch__mark {
-  width: clamp(3.5rem, 7vw, 4.75rem);
+  width: clamp(4.25rem, 7.5vw, 6.25rem);
   overflow: visible;
   fill: none;
   stroke: var(--sr-accent);
@@ -242,10 +249,11 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.85rem;
+  gap: 1.05rem;
 }
 .play-enter {
-  padding: 0.8rem 2rem;
+  min-width: 11rem;
+  padding: 0.9rem 2.4rem;
   font-size: var(--sr-text-base);
 }
 .play-newtab {
@@ -253,7 +261,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.8rem 1.35rem;
+  min-width: 11rem;
+  padding: 0.9rem 1.7rem;
   font-size: var(--sr-text-sm);
 }
 .play-newtab svg {
@@ -286,10 +295,12 @@
 @media (max-width: 560px) {
   /* Keep all four choices in one horizontal swipeable row on phones. */
   .play-nodes-bar {
-    /* The recommended badge sits above the card. Preserve room for its
-       entire box and glow while first/last cards reach the scroll edges. */
-    padding: 1rem 0.35rem 1.25rem;
-    scroll-padding-inline: 0.35rem;
+    /* Bleed the horizontal scroll container cleanly to the viewport edges on
+       phones so the first card stays flush with .play-launch without protruding
+       5.6px past its border. */
+    margin-inline: calc(-1 * clamp(1.25rem, 3.5vw, 3.5rem));
+    padding: 1.15rem clamp(1.25rem, 3.5vw, 3.5rem) 1.25rem;
+    scroll-padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
   }
   .play-ncard,
   .play-ncard--skeleton {
@@ -304,7 +315,9 @@
     margin-left: 2rem;
   }
   .play-launch {
-    padding: 1.75rem 1rem;
+    min-height: clamp(18.5rem, 44vh, 25rem);
+    min-height: clamp(18.5rem, 44svh, 25rem);
+    padding: 2.25rem 1.25rem;
   }
   .play-launch__actions {
     width: 100%;
@@ -312,8 +325,32 @@
   }
   .play-enter,
   .play-newtab {
+    min-width: 0;
     width: 100%;
-    max-width: 18rem;
+    max-width: 18.5rem;
+  }
+}
+
+@media (max-height: 500px) {
+  .play-launcher {
+    gap: 0.5rem;
+  }
+  .play-nodes-bar {
+    padding-top: 0.85rem;
+    padding-bottom: 0.65rem;
+  }
+  .play-ncard {
+    padding: 0.55rem 0.75rem;
+    gap: 0.25rem;
+  }
+  .play-launch {
+    min-height: 8.75rem;
+    padding: 1rem 1.25rem;
+    grid-auto-flow: column;
+    gap: 1.25rem;
+  }
+  .play-launch__mark {
+    width: 2.75rem;
   }
 }
 

@@ -25,7 +25,7 @@ const t = useTranslations(locale);
     </h2>
   </div>
 
-  <div class="sr-container play__stage" data-reveal>
+  <div class="play__stage" data-reveal>
     <PlayLauncher client:visible locale={locale} />
   </div>
 </section>
@@ -34,6 +34,7 @@ const t = useTranslations(locale);
   .play {
     position: relative;
     overflow: hidden;
+    padding-top: clamp(4.5rem, 5.5vw, 5.5rem);
     background:
       radial-gradient(60% 50% at 50% 20%, rgba(122, 91, 255, 0.06), transparent 70%),
       var(--sr-void);
@@ -57,11 +58,28 @@ const t = useTranslations(locale);
     color: var(--sr-text-bright);
   }
   .play__stage {
-    margin-top: var(--sr-space-12);
+    width: 100%;
+    max-width: 160rem;
+    margin-top: var(--sr-space-6);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
   }
-  @media (max-width: 640px) {
+  @media (max-height: 500px) {
     .play {
-      scroll-margin-top: 4rem;
+      /* Short landscape phones keep the heading inline so the launch buttons fit inside 390px height. */
+      padding-top: 4.1rem;
+      padding-bottom: 1.5rem;
+    }
+    .play__title {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0 0.25em;
+      margin-top: 0.25rem;
+      font-size: 1.4rem;
+    }
+    .play__stage {
+      margin-top: 0.6rem;
     }
   }
 </style>
