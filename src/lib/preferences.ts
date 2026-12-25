@@ -21,12 +21,16 @@ const GLOBAL_LANGUAGE: Record<string, GlobalLanguage> = {
   en: "en",
 };
 
+const hasOwn = Object.prototype.hasOwnProperty;
+
 export function globalLanguageForLocale(locale: string): GlobalLanguage {
-  return Object.hasOwn(GLOBAL_LANGUAGE, locale) ? GLOBAL_LANGUAGE[locale] : "zh-TW";
+  return hasOwn.call(GLOBAL_LANGUAGE, locale)
+    ? GLOBAL_LANGUAGE[locale]
+    : "zh-TW";
 }
 
 export function normalizeGlobalLanguage(value: string | null): GlobalLanguage | null {
-  if (!value || !Object.hasOwn(GLOBAL_LANGUAGE, value)) return null;
+  if (!value || !hasOwn.call(GLOBAL_LANGUAGE, value)) return null;
   return GLOBAL_LANGUAGE[value];
 }
 
