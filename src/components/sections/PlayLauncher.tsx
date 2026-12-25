@@ -36,6 +36,10 @@ const HELP_ORIGIN = "https://help.hoshivel.com";
 const FRAME_CREDENTIAL_POLICY =
   `publickey-credentials-get 'src' ${IDENTITY_ORIGIN}; ` +
   `publickey-credentials-create 'src' ${IDENTITY_ORIGIN}`;
+// The game's lobby stage follows the phone's lean. A frame gets no orientation
+// events unless they are delegated, and Safari wants all three: without the
+// magnetometer it reports the player as having refused.
+const FRAME_MOTION_POLICY = "gyroscope 'src'; accelerometer 'src'; magnetometer 'src'";
 
 // The native layer is asked for on <html>, not on the view element, for two
 // reasons that both outlive whichever browser is in front of us:
@@ -462,7 +466,7 @@ export default function PlayLauncher({ locale }: { locale: Locale }) {
               title={selected ? `${t("play.frameTitle")} · ${regionLabel(selected)}` : t("play.frameTitle")}
               src={frameURL}
               referrerPolicy="origin"
-              allow={FRAME_CREDENTIAL_POLICY}
+              allow={`${FRAME_CREDENTIAL_POLICY}; ${FRAME_MOTION_POLICY}`}
               allowFullScreen
               sandbox="allow-forms allow-scripts allow-same-origin"
               aria-hidden={!frameReady}

@@ -116,5 +116,6 @@ Cloudflare 建置：`npm run build` → `npx wrangler deploy`。建置設定在 
 - Hoshi ID `frame-ancestors` 精確允許 SR 官網與 Play origin。
 - iframe sandbox 保留 form submit，WebAuthn delegation 只授權遊戲 origin 與
   `id.hoshivel.com`。
+- iframe 委派動作感應給遊戲 origin，供大廳舞臺隨手機傾斜；Safari 要求三項感測器都列出。
 - iframe sandbox 不含 `allow-popups`；遊戲內的外部連結經 `postMessage` 交由本頁開啟，
   只開 `src/lib/frame-links.ts` 列出的位址。遊戲新增外部網站時先在此加入。
