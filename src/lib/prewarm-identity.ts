@@ -20,6 +20,14 @@ export function isLoopbackHost(hostname: string): boolean {
   );
 }
 
+export function isHoshivelHost(hostname: string): boolean {
+  const normalized = hostname.trim().toLowerCase().replace(/\.$/, "");
+  if (normalized === "hoshivel.com") return true;
+  if (!normalized.endsWith(".hoshivel.com")) return false;
+  const sub = normalized.slice(0, -".hoshivel.com".length);
+  return sub.length > 0 && !sub.startsWith(".") && !sub.endsWith(".") && !sub.includes("..");
+}
+
 type PrewarmNavigator = Pick<Navigator, "onLine"> & {
   connection?: { saveData?: boolean; effectiveType?: string };
 };
@@ -46,22 +54,21 @@ export function prewarmIdentity(options: PrewarmIdentityOptions = {}): boolean {
     options.nav ??
     (typeof navigator !== "undefined" ? (navigator as PrewarmNavigator) : undefined);
   if (nav?.onLine === false) return false;
-  if (!options.force) {
-    const conn = nav?.connection;
-    if (
-      conn?.saveData === true ||
-      conn?.effectiveType === "slow-2g" ||
-      conn?.effectiveType === "2g"
-    ) {
-      return false;
-    }
+  const conn = nav?.connection;
+  // Always honor explicit data-saver preference even on user-initiated force prewarm.
+  if (conn?.saveData === true) return false;
+  if (
+    !options.force &&
+    (conn?.effectiveType === "slow-2g" || conn?.effectiveType === "2g")
+  ) {
+    return false;
   }
 
   const host =
     options.host ??
     (typeof window !== "undefined" ? window.location.hostname : "");
-  // Skip dialing production id.hoshivel.com from local dev or offline tests.
-  if (options.origin === undefined && isLoopbackHost(host)) return false;
+  // Skip dialing production id.hoshivel.com from local dev, preview hosts, or offline tests.
+  if (options.origin === undefined && !isHoshivelHost(host)) return false;
 
   let origin: string;
   try {
