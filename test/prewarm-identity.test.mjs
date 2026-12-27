@@ -57,18 +57,20 @@ test("prewarmIdentity enforces cooldown per origin and refreshes after expiry", 
   assert.equal(calls.length, 2);
 });
 
-test("prewarmIdentity skips default production origin on loopback and swallows fetch errors", async () => {
+test("prewarmIdentity skips non-Hoshivel preview hosts and loopback unless origin is explicit", async () => {
   resetIdentityPrewarmForTests();
   let calls = 0;
-  const skipped = prewarmIdentity({
-    host: "localhost",
-    now: () => 1_000,
-    fetchImpl: async () => {
-      calls += 1;
-      return new Response("", { status: 200 });
-    },
-  });
-  assert.equal(skipped, false);
+  for (const host of ["localhost", "preview.sr-web.pages.dev", "not-hoshivel.com", ".hoshivel.com", "foo..hoshivel.com", "sr.hoshivel.com..."]) {
+    const skipped = prewarmIdentity({
+      host,
+      now: () => 1_000,
+      fetchImpl: async () => {
+        calls += 1;
+        return new Response("", { status: 200 });
+      },
+    });
+    assert.equal(skipped, false, `expected skip for ${host}`);
+  }
   assert.equal(calls, 0);
 
   const started = prewarmIdentity({
@@ -85,7 +87,7 @@ test("prewarmIdentity skips default production origin on loopback and swallows f
   assert.equal(calls, 1);
 });
 
-test("prewarmIdentity respects saveData and 2g hints unless forced", async () => {
+test("prewarmIdentity always respects saveData and skips 2g unless forced", async () => {
   resetIdentityPrewarmForTests();
   let calls = 0;
   const fetchImpl = async () => {
@@ -106,6 +108,16 @@ test("prewarmIdentity respects saveData and 2g hints unless forced", async () =>
       host: "sr.hoshivel.com",
       now: () => 1_000,
       fetchImpl,
+      nav: { onLine: true, connection: { saveData: true } },
+      force: true,
+    }),
+    false,
+  );
+  assert.equal(
+    prewarmIdentity({
+      host: "sr.hoshivel.com",
+      now: () => 1_000,
+      fetchImpl,
       nav: { onLine: true, connection: { effectiveType: "2g" } },
     }),
     false,
@@ -115,7 +127,7 @@ test("prewarmIdentity respects saveData and 2g hints unless forced", async () =>
       host: "sr.hoshivel.com",
       now: () => 1_000,
       fetchImpl,
-      nav: { onLine: true, connection: { saveData: true } },
+      nav: { onLine: true, connection: { effectiveType: "2g" } },
       force: true,
     }),
     true,
