@@ -301,7 +301,7 @@ const zhHant: PagesCopy = {
       quote: "筆尖的沙沙聲，是我仍存在的唯一證明。",
       role: "功能控制 · 視覺干擾與召喚位移",
       style: [
-        "以「失形者」與「存在值」為核心的控場記錄者。普通攻擊〈灰筆〉在命中敵人時，會順帶修補射程內己方失形者的存在值；他不靠正面強攻取勝，而是召喚無面幻影佔據關鍵格位，並以此作為遠端施法的起點。",
+        "以「失形者」與「存在值」為核心的控場記錄者。普通攻擊〈灰筆〉命中敵人時，會隨機為射程內存在值未滿的己方失形者補回存在值；他不靠正面強攻取勝，而是召喚無面幻影佔據關鍵格位，並以此作為遠端施法的起點。",
         "他能在戰場上鋪開剝奪增益、遲滯腳步的褪色領域，或拉起大片灰霧遮斷敵方視線；一旦被近身逼迫，也能瞬間與場上的失形者交換位置、隱入霧中脫身。",
       ],
       passives: [
@@ -497,7 +497,7 @@ const zhHant: PagesCopy = {
         id: "account",
         q: "需要帳號嗎？為什麼要登入？",
         a: [
-          "《碎界》不是玩完即棄的單機網頁小遊戲，也不是隨便湊幾個匿名路人的免洗對戰，而是一部包含長線故事篇章、角色養成與公平競技的完整策略作品。透過免密碼的 Hoshi ID（支援 Passkey、信箱或第三方帳號登入），你的角色進度、戰績，以及打到一半暫停的單人對局都會安全保存在雲端——在電腦關掉網頁，換到手機或另一臺設備登入，就能直接從剛才停下的那一手無縫接力，並共用同一個帳號暢玩 Hoshivel 旗下所有作品。",
+          "《碎界》不是一開一關的單機小遊戲，也不是隨手匿名的短局網頁對戰，而是一部包含長線故事篇章、角色養成與公平競技的完整策略作品。透過免密碼的 Hoshi ID（支援 Passkey、信箱或第三方帳號登入），你的角色進度、戰績，以及打到一半暫停的單人對局都會保存在雲端——在電腦關掉網頁，換到手機或另一臺裝置登入，就能直接從停下的那一手接著玩，並用同一個帳號暢玩 Hoshivel 旗下所有作品。",
         ],
       },
       {
@@ -727,7 +727,7 @@ const zhCN: PagesCopy = {
       quote: "笔尖的沙沙声，是我仍存在的唯一证明。",
       role: "功能控制 · 视觉干扰与召唤位移",
       style: [
-        "以「失形者」与「存在值」为核心的控场记录者。普通攻击〈灰笔〉在命中敌人时，会顺带修补射程内己方失形者的存在值；他不靠正面强攻取胜，而是召唤无面幻影占据关键格位，并以此作为远端施法的起点。",
+        "以「失形者」与「存在值」为核心的控场记录者。普通攻击〈灰笔〉命中敌人时，会随机为射程内存在值未满的己方失形者补回存在值；他不靠正面强攻取胜，而是召唤无面幻影占据关键格位，并以此作为远端施法的起点。",
         "他能在战场上铺开剥夺增益、迟滞脚步的褪色领域，或拉起大片灰雾遮断敌方视线；一旦被近身逼迫，也能瞬间与场上的失形者交换位置、隐入雾中脱身。",
       ],
       passives: [
@@ -756,7 +756,7 @@ const zhCN: PagesCopy = {
         },
         {
           name: "灰幕注脚",
-          text: "以自己或己方失形者为起点铺开大片灰雾，阻挡穿过雾区的单体攻击与技能视线，并降低雾区边缘目标被命中的机率。",
+          text: "以自己或己方失形者为起点铺开大片灰雾，阻挡穿过雾区的单体攻击与技能视线，并降低雾区边缘目标被命中的概率。",
         },
         { name: "残页续写", text: "按场上所有己方失形者当前的存在值总和为灰烬回复生命，再将指定失形者的存在值补满。" },
       ],
@@ -923,7 +923,7 @@ const zhCN: PagesCopy = {
         id: "account",
         q: "需要账号吗？为什么要登录？",
         a: [
-          "《碎界》不是玩完即弃的单机网页小游戏，也不是随便凑几个匿名路人的免洗对战，而是一部包含长线故事篇章、角色养成与公平竞技的完整策略作品。通过免密码的 Hoshi ID（支持 Passkey、邮箱或第三方账号登录），你的角色进度、战绩，以及打到一半暂停的单人对局都会安全保存在云端——在电脑关掉网页，换到手机或另一台设备登录，就能直接从刚才停下的那一手无缝接力，并共用同一个账号畅玩 Hoshivel 旗下所有作品。",
+          "《碎界》不是一开一关的单机小游戏，也不是随手匿名的短局网页对战，而是一部包含长线故事篇章、角色养成与公平竞技的完整策略作品。通过免密码的 Hoshi ID（支持 Passkey、邮箱或第三方账号登录），你的角色进度、战绩，以及打到一半暂停的单人对局都会保存在云端——在电脑关掉网页，换到手机或另一台设备登录，就能直接从停下的那一手接着玩，并用同一个账号畅玩 Hoshivel 旗下所有作品。",
         ],
       },
       {
@@ -1153,7 +1153,7 @@ const en: PagesCopy = {
       quote: "The scratch of a pen is my only proof that I still exist.",
       role: "Utility control · Visual denial and summon repositioning",
       style: [
-        "A control-oriented chronicler built around Remnants and Stability. His basic attack, Ashen Stroke, restores Stability to a damaged allied Remnant in range whenever he strikes; rather than forcing head-on brawls, he summons faceless phantoms to claim key tiles and act as remote anchors for his skills.",
+        "A control-oriented chronicler built around Remnants and Stability. His basic attack, Ashen Stroke, restores Stability to a random non-full allied Remnant in range whenever he strikes; rather than forcing head-on brawls, he summons faceless phantoms to claim key tiles and act as remote anchors for his skills.",
         "He can unfurl Fading Domains that strip buffs and hinder enemy movement, or lay wide banks of grey fog that sever line of sight — and when pressured up close, instantly trade places with an active Remnant and slip unseen into the mist.",
       ],
       passives: [
@@ -1349,7 +1349,7 @@ const en: PagesCopy = {
         id: "account",
         q: "Do I need an account? Why sign in?",
         a: [
-          "Shattered Realms isn't a disposable single-session web toy or an anonymous throwaway brawler — it is a full strategy game with long-form story chapters, character progression and fair competition. With passwordless Hoshi ID (via Passkey, email or third-party sign-in), your roster progress, match record and paused solo matches stay safely in the cloud: close the tab on your desktop, sign in on your phone or another device, pick up from the exact move where you stopped, and use one account across every Hoshivel title.",
+          "Shattered Realms is not a one-off single-player minigame or a simple anonymous browser match — it is a full strategy game with ongoing story chapters, character progression, and fair competition. With passwordless Hoshi ID (Passkey, email, or third-party sign-in), your characters, match history, and paused solo matches are stored in the cloud, so you can close a session on desktop, sign in on mobile or another device, and pick up right where you left off across all Hoshivel titles.",
         ],
       },
       {
@@ -1579,7 +1579,7 @@ const ja: PagesCopy = {
       quote: "ペン先のかさかさという音だけが、私がまだ在ることの証だ。",
       role: "機能型コントロール · 視界妨害と召喚による位置取り",
       style: [
-        "「失形者」と「存在値」を軸に戦場を制する記録者。通常攻撃〈灰筆〉は敵を打ちながら射程内の自陣の失形者の存在値を補う。正面からの力押しではなく、顔のない幻影を要所に立たせ、そこを遠隔スキルの起点として立ち回る。",
+        "「失形者」と「存在値」を軸に戦場を制する記録者。通常攻撃〈灰筆〉が敵に命中すると、射程内で存在値が満ちていない自陣の失形者から無作為に選ばれた個体の存在値を補う。正面からの力押しではなく、顔のない幻影を要所に立たせ、そこを遠隔スキルの起点として立ち回る。",
         "強化を剥がし足取りを鈍らせる褪色領域や、視線を遮る広い灰霧を戦場に敷き詰めることができ、接近されても場の失形者と瞬時に位置を入れ替えて霧の中へ身を隠せる。",
       ],
       passives: [
@@ -1623,8 +1623,8 @@ const ja: PagesCopy = {
         id: "shattering",
         heading: "断脈と封界",
         body: [
-          "二十余年前、天地の熱と形と記憶をつなぎ留めていた底層の理が、後戻りできないほど引き始めた。腐敗は地脈を伝って広がり、土地は立て続けに実りを失い、生きる者は飢えと寒さと眠りのなかで痛みも記憶も顔の輪郭も少しずつこぼれ落ち、やがて生前の動作をその場で繰り返すだけの抜け殻——「失形者」へと変わっていった。",
-          "腐敗が大陸全土へ燃え移るのを食い止めるため、旧世界の定脈師は巨大な界芯を打ち込んで強引に地脈を爆破し、病みきった大地を主大陸から切り離して虚空へ放り出し、止むことのない猛吹雪や沈まぬ烈日、苦海を呼び寄せて固く封じ込めた。砕裂は神が下した天罰などではない——全面崩壊の前に先人が腕を断って血を止めた、最後の自救だった。",
+          "二十余年前、天地の熱と形と記憶をつなぎ留めていた底層の理が、後戻りできないほど引き始めた。腐敗は地脈を伝って広がり、土地は立て続けに実りを失い、生きる者は飢えと寒さ、眠りのなかで痛みや記憶、顔の輪郭を少しずつ失い、生前の所作だけをその場で繰り返す空の殻——「失形者」へと成り果てた。",
+          "腐敗が大陸全土へ燃え移るのを食い止めるため、旧世界の定脈師は巨大な界芯を打ち込んで強引に地脈を爆破し、病みきった大地を主大陸から切り離して虚空へ放り出し、止むことのない猛吹雪や沈まぬ烈日、苦海を呼び寄せて固く封じ込めた。砕裂は神が下した天罰などではない——全面崩壊の前に先人が腕を断って血を止め、自らを救うために打った最後の手だった。",
         ],
       },
       {
@@ -1775,7 +1775,7 @@ const ja: PagesCopy = {
         id: "account",
         q: "アカウントは必要ですか？なぜログインするのですか？",
         a: [
-          "『砕界』はその場かぎりで使い捨てる単発のミニゲームでも、匿名の相手を適当に集めるだけの簡易対戦でもなく、長編の物語・キャラクター育成・公平な競技を備えた本格的なストラテジー作品です。パスワード不要の Hoshi ID（パスキー・メールアドレス・外部アカウントに対応）でログインすることで、キャラクターの進行状況や戦績、途中で一時停止したソロ対局がクラウドに安全に保存されます。PC でブラウザを閉じても、スマートフォンや別の端末からログインすれば止めたその一手からそのまま再開でき、ひとつのアカウントで Hoshivel のすべての作品を遊べます。",
+          "『砕界』は一度きりの単発ミニゲームや、匿名のまま遊ぶだけの簡易なブラウザ対戦ではなく、長編のストーリー、キャラクター育成、公平な対戦を備えた本格的なストラテジー作品です。パスワード不要の Hoshi ID（パスキー・メール・外部アカウント対応）でログインすると、育成データや戦績、途中で一時停止したソロ対局がクラウドに保存されます。PC で閉じてからスマートフォンなど別の端末でログインしても、止めた一手からそのまま続きを遊べるほか、Hoshivel の他作品も同じアカウントで利用できます。",
         ],
       },
       {
