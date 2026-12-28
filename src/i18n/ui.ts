@@ -49,15 +49,14 @@ export const OG_LOCALE: Record<Locale, string> = {
  * tagline and the introduction joined (`site.tagline — site.summary`) -- is too
  * long for a search result.
  *
- * Results cut a description at a pixel width that holds roughly 155 Latin
- * characters; the English composition runs to about 250 and was cut mid-sentence,
- * losing the developer's name. The Chinese and Japanese compositions fit, so
- * they keep showing the same introduction as the page itself. Keep the three
- * names (Shattered Realms, 碎界, Hoshivel) in this line for the same reason
- * `site.summary` carries them.
+ * Results cut a description at a pixel width that holds roughly 155-160 Latin
+ * characters; the English composition exceeds that limit and would cut off
+ * mid-sentence, losing the developer's name. Keep the three names (Shattered
+ * Realms, 碎界, Hoshivel) in this line for the same reason `site.summary`
+ * carries them.
  */
 export const META_DESCRIPTION: Partial<Record<Locale, string>> = {
-  en: "Shattered Realms (碎界) is a 2D hex-grid turn-based strategy game by Hoshivel. Click to play in your browser — play your hand and position your cast.",
+  en: "Shattered Realms (碎界) is a turn-based strategy game by Hoshivel. Play instantly in your browser—reshape terrain with cards & skills, zero daily chores.",
 };
 
 /** Display name in the language switcher (each written in its own language). */
@@ -88,7 +87,7 @@ const zhHant = {
   // All three names (碎界 / Shattered Realms / Hoshivel) are deliberately put in one sentence:
   // The same introduction appears in metadata and below the playable area.
   "site.summary":
-    "《碎界》（Shattered Realms）是由 Hoshivel 開發的 2D 六角格回合制策略遊戲。點擊即玩，運用手牌、調度角色，在交錯的旅途中拼回破碎的世界。",
+    "《碎界》（Shattered Realms）是由 Hoshivel 開發的回合制策略遊戲。瀏覽器免下載即開即玩——調度手牌、以火與冰改寫戰場地形，無每日打卡與體力限制，在交錯的旅途中拼回破碎的世界。",
   "site.title": "碎界（Shattered Realms）｜Hoshivel",
 
   "nav.world": "碎裂",
@@ -163,12 +162,12 @@ const zhHant = {
   "gameplay.titleB": "每一回合都能改寫戰場",
   "gameplay.cards.name": "手牌調度",
   "gameplay.cards.claim": "帶著戰術入場，臨場取捨每一張牌",
-  "gameplay.board.name": "六角走位",
-  "gameplay.board.claim": "搶位置、卡路線，讓站位改變攻防",
+  "gameplay.board.name": "戰場走位",
+  "gameplay.board.claim": "搶高地、封退路，以站位與工事逆轉攻防",
   "gameplay.skills.name": "角色技能",
   "gameplay.skills.claim": "連攜、壓制與反擊，掌握交戰節奏",
   "gameplay.srpg.name": "回合戰術",
-  "gameplay.srpg.claim": "讀懂地形、射程與行動順序",
+  "gameplay.srpg.claim": "焚草成焦土、凍河成冰路，算準每一步行動順序",
 
   // Characters (#characters)
   // The information order is deliberately "who they are first, what they can do second": role and seeking lead, while fantasy is stepped down to secondary.
@@ -258,7 +257,7 @@ const zhCN: Record<UIKey, string> = {
   "site.nameLatin": "Shattered Realms",
   "site.tagline": "破碎星空之下，启程未竟之旅",
   "site.summary":
-    "《碎界》（Shattered Realms）是由 Hoshivel 开发的 2D 六角格回合制策略游戏。点击即玩，运用手牌、调度角色，在交错的旅途中拼回破碎的世界。",
+    "《碎界》（Shattered Realms）是由 Hoshivel 开发的回合制策略游戏。浏览器免下载即开即玩——调度手牌、以火与冰改写战场地形，无每日打卡与体力限制，在交错的旅途中拼回破碎的世界。",
   "site.title": "碎界（Shattered Realms）｜Hoshivel",
 
   "nav.world": "碎裂",
@@ -323,12 +322,12 @@ const zhCN: Record<UIKey, string> = {
   "gameplay.titleB": "每一回合都能改写战场",
   "gameplay.cards.name": "手牌调度",
   "gameplay.cards.claim": "带着战术入场，临场取舍每一张牌",
-  "gameplay.board.name": "六角走位",
-  "gameplay.board.claim": "抢位置、卡路线，让站位改变攻防",
+  "gameplay.board.name": "战场走位",
+  "gameplay.board.claim": "抢高地、封退路，以站位与工事逆转攻防",
   "gameplay.skills.name": "角色技能",
   "gameplay.skills.claim": "连携、压制与反击，掌握交战节奏",
   "gameplay.srpg.name": "回合战术",
-  "gameplay.srpg.claim": "读懂地形、射程与行动顺序",
+  "gameplay.srpg.claim": "焚草成焦土、冻河成冰路，算准每一步行动顺序",
 
   "char.eyebrow": "角色",
   "char.titleA": "各自前行，",
@@ -409,7 +408,7 @@ const en: Record<UIKey, string> = {
   "site.nameLatin": "Shattered Realms",
   "site.tagline": "Beneath a shattered sky, an unfinished journey awaits",
   "site.summary":
-    "Shattered Realms (碎界) is a 2D turn-based strategy game on a hex grid, developed by Hoshivel. Click to play — play your hand, position your cast, and piece together a broken world through intersecting journeys.",
+    "Shattered Realms (碎界) is a turn-based strategy game developed by Hoshivel. Play instantly in your browser with zero downloads—play your hand, reshape the battlefield with fire and ice, and piece together a broken world without daily chores or stamina caps.",
   "site.title": "Shattered Realms | Hoshivel",
 
   "nav.world": "The Shattering",
@@ -475,12 +474,12 @@ const en: Record<UIKey, string> = {
   "gameplay.titleB": "every turn can reshape the field",
   "gameplay.cards.name": "Hand Tactics",
   "gameplay.cards.claim": "Build your plan, then adapt card by card",
-  "gameplay.board.name": "Hex Positioning",
-  "gameplay.board.claim": "Claim space, block routes and turn position into advantage",
+  "gameplay.board.name": "Field Positioning",
+  "gameplay.board.claim": "Seize high ground, seal routes and fortify the field",
   "gameplay.skills.name": "Character Skills",
   "gameplay.skills.claim": "Chain skills, apply pressure and counter at the right moment",
   "gameplay.srpg.name": "Turn Tactics",
-  "gameplay.srpg.claim": "Read the terrain, range and action order",
+  "gameplay.srpg.claim": "Burn grassland, bridge rivers with ice and read the turn order",
 
   "char.eyebrow": "Cast",
   "char.titleA": "Each walks their own road, ",
@@ -567,7 +566,7 @@ const ja: Record<UIKey, string> = {
   "site.nameLatin": "Shattered Realms",
   "site.tagline": "砕けた星空の下、未完の旅へ",
   "site.summary":
-    "『砕界』（Shattered Realms）は Hoshivel が開発する 2D ヘックスのターン制ストラテジー。クリックしてすぐ遊べます。手札を活かし、仲間を配し、交わる旅路の果てに砕けた世界を繋ぎ直す。",
+    "『砕界』（Shattered Realms）は Hoshivel が開発するターン制ストラテジー。ダウンロード不要でブラウザからすぐ遊べます。手札とスキルで炎と氷を操って戦場の地形を書き換え、日課やスタミナに縛られず砕けた世界を繋ぎ直す。",
   "site.title": "砕界（Shattered Realms）｜Hoshivel",
 
   // The event (zh 「碎裂」 / en "The Shattering"). It is a different word from the
@@ -636,12 +635,12 @@ const ja: Record<UIKey, string> = {
   "gameplay.titleB": "一手ごとに戦場は書き換わる",
   "gameplay.cards.name": "手札運用",
   "gameplay.cards.claim": "戦術を携えて挑み、一枚ごとにその場で選び取る",
-  "gameplay.board.name": "ヘックスの立ち回り",
-  "gameplay.board.claim": "位置を奪い、道を塞ぎ、立ち位置で攻防を変える",
+  "gameplay.board.name": "戦場の立ち回り",
+  "gameplay.board.claim": "高所を奪い、退路を断ち、陣地で攻防を覆す",
   "gameplay.skills.name": "キャラクター技能",
   "gameplay.skills.claim": "連携・制圧・反撃で、交戦の呼吸を握る",
   "gameplay.srpg.name": "ターン戦術",
-  "gameplay.srpg.claim": "地形と射程、そして行動順を読み解く",
+  "gameplay.srpg.claim": "草原を焦がし、河を凍らせて渡り、行動順を読み切る",
 
   "char.eyebrow": "キャラクター",
   "char.titleA": "それぞれの道を往き、",

@@ -331,8 +331,8 @@ const zhHant: PagesCopy = {
   gameplay: {
     title: "玩法說明",
     description:
-      "《碎界》怎麼玩：用行動點移動、出牌與施放技能，在會被改寫的六角格地形上搶位置；局內升級解鎖技能，以消滅、生存或佔領取勝。另有故事、匹配、試煉與娛樂模式。",
-    lead: "《碎界》是 2D 六角格回合制策略遊戲。每一局，你帶著角色踏上由碎片拼成的戰場，用行動點、手牌與技能搶下位置、改寫地形，直到一方取勝。",
+      "《碎界》怎麼玩：用行動點移動、出牌與施放技能，在可即時改寫的立體地形上搶佔先機；局內升級解鎖技能，以消滅、生存或佔領取勝。另有故事、匹配、試煉與娛樂模式。",
+    lead: "《碎界》是回合制策略遊戲。每一局，你帶著角色踏上由碎片拼成的立體戰場，用行動點、手牌與技能搶下位置、改寫地形，直到一方取勝。",
     sections: [
       {
         id: "turns",
@@ -371,7 +371,7 @@ const zhHant: PagesCopy = {
       },
       {
         id: "terrain",
-        heading: "六角格、地形與高度",
+        heading: "地形、高低差與視野",
         body: [
           "戰場由六角格組成，地形改變移動與戰鬥：森林與碎石提供掩體，河流與藤蔓拖慢腳步，山岳擋住去路與視線，冰面讓人滑行，蒸汽遮蔽視線。",
           "地形會被技能改寫：火焰燒出焦地、把河流蒸成蒸汽，冰霜讓河面結冰。戰場也有高低之分——高處的射程與視野更好，也能利用掩體遮擋視線；要跨越高低差，得靠攀爬、樓梯或攀巖鉤。",
@@ -440,7 +440,7 @@ const zhHant: PagesCopy = {
         id: "what",
         q: "《碎界》是什麼樣的遊戲？",
         a: [
-          "《碎界》（Shattered Realms）是由 Hoshivel 開發的 2D 六角格回合制策略遊戲。每回合用行動點移動、出牌與施放角色技能，在會被技能改寫的地形上搶位置，直到一方取勝。",
+          "《碎界》（Shattered Realms）是由 Hoshivel 開發的回合制策略遊戲。每回合用行動點移動、出牌與施放角色技能，以烈焰、冰霜、毒藤與現場建造即時改寫地形，直到一方取勝；遊戲內沒有體力限制與每日打卡任務，想玩多久完全由你決定。",
         ],
         link: "gameplay",
       },
@@ -468,7 +468,7 @@ const zhHant: PagesCopy = {
         id: "modes",
         q: "有哪些遊戲模式？",
         a: [
-          "大廳分成故事與對戰。對戰有三個入口：匹配是依星燼排位的玩家對戰；試煉是挑戰 AI，分簡單、困難與煉獄；娛樂包含休閒對戰、佔領戰與自訂房間，都不計分。",
+          "大廳分成故事與對戰。對戰有三個入口：匹配是依星燼排位的玩家對戰（官方不會主動在 PVP 配對中偷塞假 AI 陪打或暗箱控勝率）；試煉是標示清楚的 AI 挑戰，分簡單、困難與煉獄；娛樂包含休閒對戰、佔領戰與自訂房間，都不計分。",
           "對戰形式有 1v1（經典單挑）、每人操控三名角色的 1v1+（三角接力），以及三人一隊的 3v3（三人協同）。",
         ],
         link: "gameplay",
@@ -477,7 +477,7 @@ const zhHant: PagesCopy = {
         id: "solo",
         q: "可以一個人玩嗎？",
         a: [
-          "可以。故事與試煉都能一個人對上 AI。只有你一位玩家的對局可以隨時暫停；斷線或離開也只會暫停，之後再從大廳接著打。",
+          "可以。故事與試煉都能一個人對上 AI。登入後只有你一位玩家的對局可以隨時暫停；斷線或離開也只會暫停並保留一段時間，之後再從大廳接著打。",
         ],
       },
       {
@@ -712,8 +712,8 @@ const zhCN: PagesCopy = {
   gameplay: {
     title: "玩法说明",
     description:
-      "《碎界》怎么玩：用行动点移动、出牌与施放技能，在会被改写的六角格地形上抢位置；局内升级解锁技能，以消灭、生存或占领取胜。另有故事、匹配、试炼与娱乐模式。",
-    lead: "《碎界》是 2D 六角格回合制策略游戏。每一局，你带着角色踏上由碎片拼成的战场，用行动点、手牌与技能抢下位置、改写地形，直到一方取胜。",
+      "《碎界》怎么玩：用行动点移动、出牌与施放技能，在可即时改写的立体地形上抢占先机；局内升级解锁技能，以消灭、生存或占领取胜。另有故事、匹配、试炼与娱乐模式。",
+    lead: "《碎界》是回合制策略游戏。每一局，你带着角色踏上由碎片拼成的立体战场，用行动点、手牌与技能抢下位置、改写地形，直到一方取胜。",
     sections: [
       {
         id: "turns",
@@ -752,7 +752,7 @@ const zhCN: PagesCopy = {
       },
       {
         id: "terrain",
-        heading: "六角格、地形与高度",
+        heading: "地形、高低差与视野",
         body: [
           "战场由六角格组成，地形改变移动与战斗：森林与碎石提供掩体，河流与藤蔓拖慢脚步，山岳挡住去路与视线，冰面让人滑行，蒸汽遮蔽视线。",
           "地形会被技能改写：火焰烧出焦地、把河流蒸成蒸汽，冰霜让河面结冰。战场也有高低之分——高处的射程与视野更好，也能利用掩体遮挡视线；要跨越高低差，得靠攀爬、楼梯或攀岩钩。",
@@ -821,7 +821,7 @@ const zhCN: PagesCopy = {
         id: "what",
         q: "《碎界》是什么样的游戏？",
         a: [
-          "《碎界》（Shattered Realms）是由 Hoshivel 开发的 2D 六角格回合制策略游戏。每回合用行动点移动、出牌与施放角色技能，在会被技能改写的地形上抢位置，直到一方取胜。",
+          "《碎界》（Shattered Realms）是由 Hoshivel 开发的回合制策略游戏。每回合用行动点移动、出牌与施放角色技能，以烈焰、冰霜、毒藤与现场建造即时改写地形，直到一方取胜；游戏内没有体力限制与每日打卡任务，想玩多久完全由你决定。",
         ],
         link: "gameplay",
       },
@@ -849,7 +849,7 @@ const zhCN: PagesCopy = {
         id: "modes",
         q: "有哪些游戏模式？",
         a: [
-          "大厅分成故事与对战。对战有三个入口：匹配是按星烬排位的玩家对战；试炼是挑战 AI，分简单、困难与炼狱；娱乐包含休闲对战、占领战与自定义房间，都不计分。",
+          "大厅分成故事与对战。对战有三个入口：匹配是按星烬排位的玩家对战（官方不会主动在 PVP 匹配中偷塞假人机陪打或暗箱控胜率）；试炼是标示清楚的 AI 挑战，分简单、困难与炼狱；娱乐包含休闲对战、占领战与自定义房间，都不计分。",
           "对战形式有 1v1（经典单挑）、每人操控三名角色的 1v1+（三角接力），以及三人一队的 3v3（三人协同）。",
         ],
         link: "gameplay",
@@ -858,7 +858,7 @@ const zhCN: PagesCopy = {
         id: "solo",
         q: "可以一个人玩吗？",
         a: [
-          "可以。故事与试炼都能一个人对上 AI。只有你一位玩家的对局可以随时暂停；断线或离开也只会暂停，之后再从大厅接着打。",
+          "可以。故事与试炼都能一个人对上 AI。登录后只有你一位玩家的对局可以随时暂停；断线或离开也只会暂停并保留一段时间，之后再从大厅接着打。",
         ],
       },
       {
@@ -1093,8 +1093,8 @@ const en: PagesCopy = {
   gameplay: {
     title: "How to Play",
     description:
-      "How Shattered Realms plays: spend AP to move, play cards and cast skills on changing hex terrain, level up mid-match, and eliminate, survive or capture.",
-    lead: "Shattered Realms is a 2D turn-based strategy game on a hex grid. Each match, you take your characters onto a battlefield pieced together from fragments and use action points, cards and skills to claim ground and reshape the terrain until one side wins.",
+      "How Shattered Realms plays: spend AP to move, play cards and cast skills on shifting terrain, level up mid-match, and eliminate, survive or capture.",
+    lead: "Shattered Realms is a turn-based strategy game. Each match, you lead your characters onto a battlefield pieced together from drifting fragments and use action points, cards and skills to claim ground and reshape the terrain until one side wins.",
     sections: [
       {
         id: "turns",
@@ -1133,7 +1133,7 @@ const en: PagesCopy = {
       },
       {
         id: "terrain",
-        heading: "Hexes, terrain and elevation",
+        heading: "Terrain, elevation and vision",
         body: [
           "The battlefield is a hex grid, and terrain shapes movement and combat: forests and rubble give cover, rivers and vines slow you down, mountains block the way and the view, ice makes you slide, and steam blocks line of sight.",
           "Skills rewrite terrain: fire scorches the ground and boils rivers into steam, and frost freezes the water. The field has elevation too — higher ground extends range and vision and lets cover block line of sight, and you cross height gaps by climbing, with stairs or with a grappling hook.",
@@ -1202,7 +1202,7 @@ const en: PagesCopy = {
         id: "what",
         q: "What kind of game is Shattered Realms?",
         a: [
-          "Shattered Realms (碎界) is a 2D turn-based strategy game on a hex grid, developed by Hoshivel. Each turn you spend action points to move, play cards and cast character skills, claiming ground on terrain that skills can rewrite, until one side wins.",
+          "Shattered Realms (碎界) is a turn-based strategy game developed by Hoshivel. Each turn you spend action points to move, play cards and cast skills—rewriting terrain on the fly with fire, frost, vines and field fortifications until one side wins, with no stamina caps or daily chores gating your play.",
         ],
         link: "gameplay",
       },
@@ -1230,7 +1230,7 @@ const en: PagesCopy = {
         id: "modes",
         q: "What game modes are there?",
         a: [
-          "The lobby has Story and Battle. Battle has three entries: Matchmaking is ranked play against other players, matched by embers; Trial pits you against the AI on Easy, Hard or Inferno; Unranked covers casual battles, Capture and custom rooms.",
+          "The lobby has Story and Battle. Battle has three entries: Matchmaking is ranked play against other players matched by embers (we never slip fake official AI bots into PVP queues or rig win rates); Trial pits you against clearly labeled AI on Easy, Hard or Inferno; Unranked covers casual battles, Capture and custom rooms.",
           "Formats are 1v1 (classic duel), 1v1+ (3-hero relay, three characters per player) and 3v3 (3-player team).",
         ],
         link: "gameplay",
@@ -1239,7 +1239,7 @@ const en: PagesCopy = {
         id: "solo",
         q: "Can I play on my own?",
         a: [
-          "Yes. Story and Trial both let you face the AI alone. A match where you are the only player can be paused at any time; disconnecting or leaving only pauses it, and you can pick it up again from the lobby.",
+          "Yes. Story and Trial both let you face the AI alone. A signed-in match where you are the only player can be paused at any time; disconnecting or leaving only pauses and keeps it for a period so you can pick it up again from the lobby.",
         ],
       },
       {
@@ -1474,8 +1474,8 @@ const ja: PagesCopy = {
   gameplay: {
     title: "遊び方",
     description:
-      "『砕界』の遊び方。行動力で移動・カード・スキルを使い分け、変化するヘックスの地形で位置を奪い合う。対戦中にレベルを上げ、殲滅・生存・占領で勝利を目指す。",
-    lead: "『砕界』は 2D ヘックスのターン制ストラテジー。対戦ごとにキャラクターを連れて欠片でできた戦場に降り立ち、行動力・手札・スキルで位置を奪い、地形を書き換えながら、どちらかが勝つまで戦う。",
+      "『砕界』の遊び方。行動力で移動・カード・スキルを使い分け、スキルで書き換わる戦場で位置を奪い合う。対戦中にレベルを上げ、殲滅・生存・占領で勝利を目指す。",
+    lead: "『砕界』はターン制ストラテジー。対戦ごとにキャラクターを連れて欠片でできた戦場に降り立ち、行動力・手札・スキルで位置を奪い、地形を書き換えながら、どちらかが勝つまで戦う。",
     sections: [
       {
         id: "turns",
@@ -1514,7 +1514,7 @@ const ja: PagesCopy = {
       },
       {
         id: "terrain",
-        heading: "ヘックス・地形・高低差",
+        heading: "地形・高低差・視界",
         body: [
           "戦場はヘックスで構成され、地形が移動と戦闘を左右する。森と瓦礫は遮蔽になり、河と蔓は足を鈍らせ、山は道と視線をふさぎ、氷面では滑り、蒸気は視線を遮る。",
           "地形はスキルで書き換わる。火炎は大地を焦土にして河を蒸気に変え、氷霜は水面を凍らせる。戦場には高低差もあり、高所は射程と視界を伸ばし、遮蔽物で視線を遮れる。高低差を越えるには、よじ登るか、階段や鉤縄を使う。",
@@ -1583,7 +1583,7 @@ const ja: PagesCopy = {
         id: "what",
         q: "『砕界』はどんなゲーム？",
         a: [
-          "『砕界』（Shattered Realms）は Hoshivel が開発する 2D ヘックスのターン制ストラテジーです。毎ターン行動力を使って移動し、カードを使い、キャラクターのスキルを放ち、スキルで書き換わる地形の上で位置を奪い合って、どちらかが勝つまで戦います。",
+          "『砕界』（Shattered Realms）は Hoshivel が開発するターン制ストラテジーです。毎ターン行動力を使って移動・カード・スキルを組み合わせ、炎や氷霜、蔓や現地建築で地形を書き換えながら決着をつけられます。スタミナ制限や毎日の消化任務はなく、自分のペースで好きなだけ遊べます。",
         ],
         link: "gameplay",
       },
@@ -1611,7 +1611,7 @@ const ja: PagesCopy = {
         id: "modes",
         q: "どんなゲームモードがありますか？",
         a: [
-          "ロビーには物語と対戦があります。対戦の入り口は 3 つ。マッチングは星燼で相手が選ばれるランクマッチ、試練はかんたん・むずかしい・煉獄で AI に挑むモード、エンタメはカジュアル・占領戦・カスタムルームで、星燼の対象外です。",
+          "ロビーには物語と対戦があります。対戦の入り口は 3 つ。マッチングは星燼で競うプレイヤー同士のランクマッチ（PVP に公式の偽 BOT を紛れ込ませたり勝率を裏で操作したりすることはありません）、試練は明示された AI にかんたん・むずかしい・煉獄で挑むモード、エンタメは星燼対象外のカジュアル・占領戦・カスタムルームです。",
           "対戦形式は 1v1（定番1対1）、1 人が 3 キャラクターを操作する 1v1+（3人リレー）、3 人 1 チームの 3v3（3人協力）です。",
         ],
         link: "gameplay",
@@ -1620,7 +1620,7 @@ const ja: PagesCopy = {
         id: "solo",
         q: "ひとりでも遊べますか？",
         a: [
-          "遊べます。物語と試練は、ひとりで AI と戦えます。プレイヤーが自分ひとりの対戦はいつでも一時停止でき、切断したり離れたりしても一時停止になるだけなので、あとでロビーから続きを遊べます。",
+          "遊べます。物語と試練は、ひとりで AI と戦えます。ログイン中にプレイヤーが自分ひとりの対戦はいつでも一時停止でき、切断したり離れたりしても一時停止のまま一定期間保持されるため、あとでロビーから続きを遊べます。",
         ],
       },
       {
