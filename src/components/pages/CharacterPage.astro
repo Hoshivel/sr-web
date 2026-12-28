@@ -308,12 +308,13 @@ const crumbs = [
     margin-top: var(--sr-space-4);
   }
 
+  /* Four remaining characters inside the narrow sheet column read cleanly as a balanced 2x2 grid without cramped wrapping or a 3+1 orphan row. */
   .others {
     list-style: none;
     padding: 0;
     margin-top: var(--sr-space-6);
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--sr-space-3);
   }
   .others__link {

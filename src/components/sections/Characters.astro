@@ -1,9 +1,9 @@
 ---
 /*
-  Characters (#characters) -- four character introductions.
+  Characters (#characters) -- five character introductions.
 
   Deliberately **not** a roster screen: nobody stands at the center of this world,
-  so this section avoids four character cards side by side (that is a gacha game's
+  so this section avoids five character cards side by side (that is a gacha game's
   display case) in favor of an alternating left-right sequence -- one passage each,
   reading as an introduction rather than a list of selectable units.
 
@@ -52,7 +52,7 @@ function constellation(seed: number) {
   return { stars, path };
 }
 
-// The four characters' identity (element sigil, accent colour, portrait) comes
+// The five characters' identity (element sigil, accent colour, portrait) comes
 // from src/config/characters.ts, shared with the character pages; the copy comes
 // from i18n. A character added later with `art: null` takes the placeholder
 // branch. The constellation seed is this section's own texture.
@@ -61,6 +61,7 @@ const SEEDS: Record<CharacterId, number> = {
   shadow: 0x5bad0,
   sekien: 0xf1a3e,
   aoiro: 0xa01a0,
+  kaijin: 0x7a1c5,
 };
 const figures = CHARACTERS.map((c) => ({ ...c, seed: SEEDS[c.id] }));
 const { labels } = pages[locale];
