@@ -1010,7 +1010,7 @@ const en: PagesCopy = {
     aoiro: {
       title: "Aoiro, Star-Devouring Bramble",
       description:
-        "Aoiro, Star-Devouring Briar: a sharp-tongued archer bound to toxic vines after her settlement cut her adrift — her background, habits, and hard edges.",
+        "Aoiro, Star-Devouring Bramble: a sharp-tongued archer bound to toxic vines after her settlement cut her adrift — her background, habits, and hard edges.",
       titles: "Star-Devouring Bramble · Castaway of the Seedbed · The Verdant Calamity",
       quote: "I was the offering they cast away.",
       role: "Hired Guide & Archer",
@@ -1389,7 +1389,7 @@ const ja: PagesCopy = {
         },
         {
           title: "ひと回り小さくなった髪の炎",
-          text: "誰もが彼を底なしの体力だと信じているが、苦しい戦いを終えるたびに風裏の隅でひとり腰を下ろす姿を気にかける者は少ない。そのあいだだけは大きな声も潜め、古い火傷跡だらけの手のひらをわずかな余熱にかざす。頭頂で勢いよく跳ねていた毛先の炎も静かに矮くなり——やがて火が戻ってくると、膝の灰を払って何事もなかったように笑いながら輪へ戻っていく。",
+          text: "誰もが彼を底なしの体力だと信じているが、苦しい戦いを終えるたびに風裏の隅でひとり腰を下ろす姿を気にかける者は少ない。そのあいだだけは大きな声も潜め、古い火傷跡だらけの手のひらをわずかな余熱にかざす。頭頂で勢いよく跳ねていた毛先の炎も低く縮み——やがて火が戻ってくると、膝の灰を払って何事もなかったように笑いながら輪へ戻っていく。",
         },
       ],
     },
