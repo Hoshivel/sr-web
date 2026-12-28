@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import { fetchPlay, pickEntryId, type PlayRegion, type PlayResponse } from "@/lib/play";
+import { demoUrl } from "@/lib/demo";
 import { prewarmIdentity } from "@/lib/prewarm-identity";
 import "./PlayLauncher.css";
 
@@ -187,6 +188,14 @@ export default function PlayLauncher({ locale }: { locale: Locale }) {
               </button>
             </>
           )}
+          <a
+            className="sr-btn sr-btn--ghost play-demo"
+            href={demoUrl(locale)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{t("cta.demo")}</span>
+          </a>
         </div>
       </div>
 

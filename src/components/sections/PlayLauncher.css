@@ -256,7 +256,8 @@
   padding: 0.9rem 2.4rem;
   font-size: var(--sr-text-base);
 }
-.play-newtab {
+.play-newtab,
+.play-demo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -264,6 +265,13 @@
   min-width: 11rem;
   padding: 0.9rem 1.7rem;
   font-size: var(--sr-text-sm);
+}
+.play-demo {
+  border-color: color-mix(in srgb, var(--sr-accent-ice) 42%, var(--sr-border));
+  color: var(--sr-accent-ice);
+}
+.play-demo:hover {
+  border-color: var(--sr-accent-ice);
 }
 .play-newtab svg {
   width: 1rem;
