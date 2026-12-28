@@ -98,6 +98,7 @@ const zhHant = {
 
   "cta.play": "開始遊戲",
   "cta.learn": "探索碎界",
+  "cta.demo": "免登入試玩",
 
   "a11y.skip": "跳到主要內容",
   "a11y.langMenu": "切換語言",
@@ -268,6 +269,7 @@ const zhCN: Record<UIKey, string> = {
 
   "cta.play": "开始游戏",
   "cta.learn": "探索碎界",
+  "cta.demo": "免登录试玩",
 
   "a11y.skip": "跳到主要内容",
   "a11y.langMenu": "切换语言",
@@ -419,6 +421,7 @@ const en: Record<UIKey, string> = {
 
   "cta.play": "Play now",
   "cta.learn": "Explore the world",
+  "cta.demo": "Try Offline Demo",
 
   "a11y.skip": "Skip to main content",
   "a11y.langMenu": "Switch language",
@@ -580,6 +583,7 @@ const ja: Record<UIKey, string> = {
 
   "cta.play": "ゲームを始める",
   "cta.learn": "世界を知る",
+  "cta.demo": "ログイン不要で試遊",
 
   "a11y.skip": "本文へスキップ",
   "a11y.langMenu": "言語を切り替える",

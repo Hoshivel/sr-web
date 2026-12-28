@@ -21,6 +21,7 @@ import Gameplay from "@/components/sections/Gameplay.astro";
 import Chapters from "@/components/sections/Chapters.astro";
 import Characters from "@/components/sections/Characters.astro";
 import Play from "@/components/sections/Play.astro";
+import { demoUrl } from "@/lib/demo";
 import { useTranslations, type Locale } from "@/i18n/utils";
 
 interface Props {
@@ -76,6 +77,15 @@ const nextHref = HAS_PREVIEWS ? "#teaser" : learnHref;
         </a>
         <a class="sr-btn sr-btn--ghost" href={learnHref} data-magnetic>
           {t("cta.learn")}
+        </a>
+        <a
+          class="sr-btn sr-btn--ghost hero__demo"
+          href={demoUrl(locale)}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-magnetic
+        >
+          {t("cta.demo")}
         </a>
       </div>
     </div>
@@ -272,6 +282,13 @@ const nextHref = HAS_PREVIEWS ? "#teaser" : learnHref;
   .hero__cta .sr-btn {
     padding: 0.8rem 1.6rem;
     font-size: var(--sr-text-base);
+  }
+  .hero__cta .hero__demo {
+    border-color: color-mix(in srgb, var(--sr-accent-ice) 42%, var(--sr-border));
+    color: var(--sr-accent-ice);
+  }
+  .hero__cta .hero__demo:hover {
+    border-color: var(--sr-accent-ice);
   }
 
   /* Scroll indicator: a pulsing dot at the bottom, inviting the reader down */
