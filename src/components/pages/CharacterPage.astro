@@ -1,14 +1,11 @@
 ---
 /*
-  Character page (/characters/<id>/) -- one character in full.
+  Character page (/characters/<id>/) -- one character's narrative dossier.
 
-  Order follows the home section's principle, who they are before what they can
-  do: the hero names them (role in the story, name, the names others call them,
-  their own line), then their story, then how they fight and every skill, then
-  the chapter they appear in and the other characters.
-
-  Skill descriptions carry no numbers (see the note at the top of
-  src/i18n/pages.ts): the game is where balance values live.
+  Skills, unlock levels and combat numbers live exclusively in the in-game
+  Character Codex so they have a single source of truth; the website character
+  page focuses strictly on who this person is: their background and journey,
+  everyday habits and temperament, and small grounded moments along the road.
 */
 import PageShell from "@/components/pages/PageShell.astro";
 import ChapterCard from "@/components/pages/ChapterCard.astro";
@@ -69,60 +66,34 @@ const crumbs = [
   </div>
 
   <div class="sr-container sheet" style={`--el:${visual.el}`}>
-    <section class="sheet__section" aria-labelledby="story">
-      <h2 class="sheet__title" id="story">{labels.story}</h2>
+    <section class="sheet__section" aria-labelledby="biography">
+      <h2 class="sheet__title" id="biography">{labels.biography}</h2>
       <p class="sheet__text sheet__text--lead">{t(`char.${id}.seeking`)}</p>
+      {profile.biography.map((paragraph) => <p class="sheet__text">{paragraph}</p>)}
     </section>
 
-    <section class="sheet__section" aria-labelledby="style">
-      <h2 class="sheet__title" id="style">{labels.style}</h2>
-      {profile.style.map((paragraph) => <p class="sheet__text">{paragraph}</p>)}
+    <section class="sheet__section" aria-labelledby="notes">
+      <h2 class="sheet__title" id="notes">{labels.notes}</h2>
+      <dl class="dossier-notes">
+        {profile.notes.map((note) => (
+          <div class="dossier-note">
+            <dt class="dossier-note__label">{note.label}</dt>
+            <dd class="dossier-note__text">{note.text}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
 
-    <section class="sheet__section" aria-labelledby="skills">
-      <h2 class="sheet__title" id="skills">{labels.skills}</h2>
-
-      <section class="skills" aria-labelledby="skills-passive">
-        <h3 class="skills__title" id="skills-passive">{labels.passives}</h3>
-        <p class="skills__note">{labels.passivesNote}</p>
-        <ul class="skills__list">
-          {profile.passives.map((skill) => (
-            <li class="skill">
-              <h4 class="skill__name">{skill.name}</h4>
-              <p class="skill__text">{skill.text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="skills" aria-labelledby="skills-core">
-        <h3 class="skills__title" id="skills-core">{labels.core}</h3>
-        <p class="skills__note">{labels.coreNote}</p>
-        <ul class="skills__list">
-          {profile.core.map((skill) => (
-            <li class="skill">
-              <h4 class="skill__name">
-                {skill.name}
-                <span class="skill__level">Lv.{skill.level}{skill.level === 5 && ` · ${labels.ultimate}`}</span>
-              </h4>
-              <p class="skill__text">{skill.text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="skills" aria-labelledby="skills-card">
-        <h3 class="skills__title" id="skills-card">{labels.cards}</h3>
-        <p class="skills__note">{labels.cardsNote}</p>
-        <ul class="skills__list">
-          {profile.cards.map((skill) => (
-            <li class="skill">
-              <h4 class="skill__name">{skill.name}</h4>
-              <p class="skill__text">{skill.text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <section class="sheet__section" aria-labelledby="episodes">
+      <h2 class="sheet__title" id="episodes">{labels.episodes}</h2>
+      <ul class="episodes">
+        {profile.episodes.map((ep) => (
+          <li class="episode">
+            <h3 class="episode__title">{ep.title}</h3>
+            <p class="episode__text">{ep.text}</p>
+          </li>
+        ))}
+      </ul>
     </section>
 
     {chapter && (
@@ -252,52 +223,54 @@ const crumbs = [
     font-size: var(--sr-text-lg);
   }
 
-  .skills {
-    margin-top: var(--sr-space-8);
-  }
-  .skills__title {
-    font-size: var(--sr-text-base);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: color-mix(in srgb, var(--el) 75%, var(--sr-text));
-  }
-  .skills__note {
-    margin-top: var(--sr-space-1);
-    font-size: var(--sr-text-xs);
-    color: var(--sr-text-muted);
-  }
-  .skills__list {
-    list-style: none;
-    padding: 0;
-    margin-top: var(--sr-space-4);
+  .dossier-notes {
+    margin: var(--sr-space-6) 0 0;
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--sr-space-3);
   }
-  .skill {
+  .dossier-note {
     padding: var(--sr-space-4) var(--sr-space-6);
     border: 1px solid var(--sr-border);
     border-radius: var(--sr-radius);
     background: var(--sr-surface-1);
   }
-  .skill__name {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.6rem;
+  .dossier-note__label {
+    font-size: var(--sr-text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--el) 78%, var(--sr-text));
+  }
+  .dossier-note__text {
+    margin: var(--sr-space-2) 0 0;
+    font-size: var(--sr-text-sm);
+    line-height: 1.8;
+    color: var(--sr-text-muted);
+  }
+
+  .episodes {
+    list-style: none;
+    padding: 0;
+    margin: var(--sr-space-6) 0 0;
+    display: grid;
+    gap: var(--sr-space-4);
+  }
+  .episode {
+    padding: var(--sr-space-4) var(--sr-space-6);
+    border: 1px solid var(--sr-border);
+    border-left: 3px solid color-mix(in srgb, var(--el) 55%, var(--sr-border));
+    border-radius: var(--sr-radius);
+    background: var(--sr-surface-1);
+  }
+  .episode__title {
     font-size: var(--sr-text-base);
     font-weight: 700;
     color: var(--sr-text-bright);
   }
-  .skill__level {
-    font-size: var(--sr-text-xs);
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--sr-text-muted);
-  }
-  .skill__text {
+  .episode__text {
     margin-top: var(--sr-space-2);
     font-size: var(--sr-text-sm);
-    line-height: 1.8;
+    line-height: 1.85;
     color: var(--sr-text-muted);
   }
 
@@ -351,6 +324,7 @@ const crumbs = [
       width: min(18rem, 100%);
       justify-self: center;
     }
+    .dossier-notes,
     .others {
       grid-template-columns: minmax(0, 1fr);
     }

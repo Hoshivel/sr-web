@@ -149,12 +149,12 @@ const zhHant = {
 
   // The Shattering (#world)
   "world.eyebrow": "世界觀",
-  "world.titleA": "碎裂不是天罰，",
-  "world.titleB": "是天地最後一次自救",
+  "world.titleA": "天地最後的一次自救，",
+  "world.titleB": "—— 碎裂不是天罰",
   "world.lead":
-    "二十多年前，維繫萬物地溫與記憶的常理無聲退潮；先民在腐壞蔓延整片大陸前打下巨型界芯、炸斷地脈，將病重的大地切離拋入虛空——成了漂浮在極端天象下的「碎界」。",
-  // The work's central claim: with no protagonist there is no center. The whole site's narrative grows out of this sentence.
-  "world.claim": "沒有誰站在世界的中心。",
+    "二十多年前，維繫萬物地溫與記憶的常理無聲退潮；先民在腐壞蔓延整片大陸前打下巨型界芯、炸斷地脈，將病重的大地切離拋入虛空，化作漂浮在極端天象下的片片「碎界」。",
+  // The work's central claim: nobody is the chosen protagonist; everyone fights for a way through.
+  "world.claim": "沒人是這片大地上的主角，每個人都在替自己與身邊的人，掙一條活路。",
   "world.ensemble":
     "二十年後，孤島與大陸雙雙熬到絕境。有人踏過浮橋、尋找界芯試圖重新接通生路，也有人在暗處揮刀阻截；當各懷執念的腳步在碎界交會，被冰雪與死寂星痕掩埋的往事才一點一點顯形。",
 
@@ -321,11 +321,11 @@ const zhCN: Record<UIKey, string> = {
   "teaser.exitFullscreen": "退出全屏",
 
   "world.eyebrow": "世界观",
-  "world.titleA": "碎裂不是天罚，",
-  "world.titleB": "是天地最后一次自救",
+  "world.titleA": "天地最后的一次自救，",
+  "world.titleB": "—— 碎裂不是天罚",
   "world.lead":
-    "二十多年前，维系万物地温与记忆的常理无声退潮；先民在腐坏蔓延整片大陆前打下巨型界芯、炸断地脉，将病重的大地切离抛入虚空——成了漂浮在极端天象下的「碎界」。",
-  "world.claim": "没有谁站在世界的中心。",
+    "二十多年前，维系万物地温与记忆的常理无声退潮；先民在腐坏蔓延整片大陆前打下巨型界芯、炸断地脉，将病重的大地切离抛入虚空，化作漂浮在极端天象下的片片「碎界」。",
+  "world.claim": "没人是这片大地上的主角，每个人都在替自己与身边的人，挣一条活路。",
   "world.ensemble":
     "二十年后，孤岛与大陆双双熬到绝境。有人踏过浮桥、寻找界芯试图重新接通生路，也有人在暗处挥刀阻截；当各怀执念的脚步在碎界交会，被冰雪与死寂星痕掩埋的往事才一点一点显形。",
 
@@ -482,11 +482,12 @@ const en: Record<UIKey, string> = {
   "teaser.exitFullscreen": "Exit fullscreen",
 
   "world.eyebrow": "The World",
-  "world.titleA": "The Shattering was not a punishment — ",
-  "world.titleB": "it was the world's final attempt to save itself",
+  "world.titleA": "The world's last act of self-preservation,",
+  "world.titleB": "— the Shattering was no punishment",
   "world.lead":
-    "Over twenty years ago, the underlying order sustaining warmth and memory quietly ebbed away. Before the rot could overrun the continent, the ancients drove colossal realm cores into the earth to sever its ley lines, casting afflicted lands into the void — the Shattered Realms.",
-  "world.claim": "Nobody stands at the center of this world.",
+    "Over twenty years ago, the underlying order sustaining warmth and memory quietly ebbed away. Before the rot could overrun the continent, the ancients drove colossal realm cores into the earth to sever its ley lines, casting afflicted lands into the void as drifting fragments of the Shattered Realms.",
+  "world.claim":
+    "No one is the chosen hero of this land — everyone is simply fighting for a way through for themselves and those beside them.",
   "world.ensemble":
     "Twenty years on, isolated fragments and the mainland alike have run out of time. Some cross floating bridges in search of realm cores to reopen a path to survival, while another strikes from the dark to cut them off; as driven footsteps cross, the history buried beneath ice and dead starmarks comes to light.",
 
@@ -652,11 +653,12 @@ const ja: Record<UIKey, string> = {
   "teaser.exitFullscreen": "全画面を終了",
 
   "world.eyebrow": "世界観",
-  "world.titleA": "砕けたのは天罰ではなく、",
-  "world.titleB": "天地が自らを救う最後の手だった",
+  "world.titleA": "天地が自らを救う最後の手、",
+  "world.titleB": "—— 砕裂は天罰ではない",
   "world.lead":
-    "二十余年前、万物の地温と記憶をつなぎ留めていた理が音もなく引き始めた。腐敗が大陸全土へ広がる前に、先人は巨大な界芯を打ち込んで地脈を断ち切り、病んだ大地を虚空へ切り離した——そうして極限の天象の下に漂うようになったのが「砕界」だ。",
-  "world.claim": "この世界の中心に立つ者は、誰もいない。",
+    "二十余年前、万物の地温と記憶をつなぎ留めていた理が音もなく引き始めた。腐敗が大陸全土へ広がる前に、先人は巨大な界芯を打ち込んで地脈を断ち切り、病んだ大地を虚空へ切り離して、極限の天象の下に漂う「砕界」へと変えた。",
+  "world.claim":
+    "この大地に選ばれた主人公などいない。誰もが自分と傍らの者のために、生き延びる道をもがいている。",
   "world.ensemble":
     "二十年後、孤島も大陸もともに限界を迎えた。浮橋を渡り、界芯を探して生きる道を繋ぎ直そうとする者もいれば、闇から刃を振るって行く手を断つ者もいる。それぞれの執念が砕界で交差するとき、氷雪と動かぬ星痕に埋もれていた過去が少しずつ姿を現す。",
 

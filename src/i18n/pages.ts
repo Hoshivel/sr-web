@@ -8,14 +8,15 @@
   indexable page per language.
 
   Sources, so the next edit knows where to check:
-  - Character titles, quotes, roles and skill names are the game's own strings
-    (`frontend/src/i18n/translations.ts`, `char.<id>.*` and `skill.*.name`).
+  - Character titles and quotes follow the game's own strings
+    (`frontend/src/i18n/translations.ts`, `char.<id>.title` and `char.<id>.epithet`).
+  - Character pages (`/characters/<id>/`) are pure narrative dossiers — life &
+    journey, everyday traits & habits, and grounded small moments. Individual
+    skills, unlock levels and balance numbers are maintained solely in the
+    in-game Character Codex so they never drift out of sync here.
   - Mode, difficulty and victory names follow the game's lobby and rules text
-    (`lobbyTranslations.ts`, `rules.*`), so the site and the game use one word
-    for each thing.
-  - Skill and rule descriptions are written for the site **without numbers**:
-    damage, ranges, turn counts and timers change with balance, and a page that
-    quotes them goes stale without anyone noticing. The game shows the numbers.
+    (`lobbyTranslations.ts`, `rules.*`), and general gameplay rules are written
+    **without numbers**.
   - Nothing here describes chapters that are not out yet beyond what the home
     page already says.
 
@@ -41,13 +42,14 @@ export type PageId = keyof typeof PAGE_PATH;
 
 export const characterPath = (id: CharacterId): string => `${PAGE_PATH.characters}${id}/`;
 
-export interface Skill {
-  name: string;
+export interface CharacterNote {
+  label: string;
   text: string;
 }
-export interface CoreSkill extends Skill {
-  /** The in-match level that unlocks it (Lv.5 is the ultimate). */
-  level: 1 | 3 | 5;
+
+export interface CharacterEpisode {
+  title: string;
+  text: string;
 }
 
 export interface CharacterCopy {
@@ -58,13 +60,14 @@ export interface CharacterCopy {
   titles: string;
   /** The game's `char.<id>.epithet`: their own line. */
   quote: string;
-  /** The game's `char.<id>.role`: what they do in a fight. */
+  /** Concise non-mechanical persona or origin tag. */
   role: string;
-  /** How they fight, in a few sentences and without numbers. */
-  style: string[];
-  passives: Skill[];
-  core: CoreSkill[];
-  cards: Skill[];
+  /** Two narrative paragraphs continuing from `char.<id>.seeking`. */
+  biography: string[];
+  /** Four structured notes on abode, manner, belongings or taboos. */
+  notes: CharacterNote[];
+  /** Two grounded, spoiler-free anecdotes from the road. */
+  episodes: CharacterEpisode[];
 }
 
 export interface Term {
@@ -104,16 +107,9 @@ export interface PagesCopy {
     explore: string;
     /** Link from a character on the home page to their page (the name follows, visually hidden). */
     profile: string;
-    story: string;
-    style: string;
-    skills: string;
-    passives: string;
-    passivesNote: string;
-    core: string;
-    coreNote: string;
-    ultimate: string;
-    cards: string;
-    cardsNote: string;
+    biography: string;
+    notes: string;
+    episodes: string;
     /** Character page: the chapter they appear in. */
     chapter: string;
     others: string;
@@ -136,16 +132,9 @@ const zhHant: PagesCopy = {
     home: "首頁",
     explore: "深入了解",
     profile: "完整介紹",
-    story: "故事",
-    style: "戰鬥風格",
-    skills: "技能",
-    passives: "被動",
-    passivesNote: "出生即有，永久生效。",
-    core: "核心技能",
-    coreNote: "隨局內等級解鎖，固定在技能列上。",
-    ultimate: "終極",
-    cards: "卡牌技能",
-    cardsNote: "抽到並打出對應的技能牌時施放。",
+    biography: "生平與經歷",
+    notes: "性情與日常",
+    episodes: "旅途小插曲",
     chapter: "登場篇章",
     others: "其他角色",
     more: "延伸閱讀：",
@@ -159,187 +148,154 @@ const zhHant: PagesCopy = {
   characters: {
     title: "角色介紹",
     description:
-      "認識《碎界》的五位角色——白棠、暗影、赤焰、青蘿與灰燼：他們各自的處境與執念、在哪一段旅途登場，以及在戰鬥中擅長什麼。",
+      "認識《碎界》的五位角色——白棠、暗影、赤焰、青蘿與灰燼：他們的生平經歷、性情與日常習慣，以及旅途中的小插曲。",
   },
   character: {
     hakuto: {
       title: "白棠（雪境之棠）",
       description:
-        "白棠是《碎界》〈風雪過境〉的同行者：獨自在北山風口守著白花、總把沒斷氣的活人撿回山坳的白衣女子，在後排以冰霜與凍結封鎖敵人推進。她的故事、戰鬥風格與全部技能。",
+        "白棠（雪境之棠）的人物誌：獨守北山風口白花二十餘年的白衣女子，她的生平經歷、說話習慣與風雪中的日常小插曲。",
       titles: "雪境之棠、霜華聖女、白銀庭園的守望者",
       quote: "雪骨冰姿，潔白無瑕。",
-      role: "控制 · 冰霜法系後排",
-      style: [
-        "以 EP 為核心資源的後排法系。普通攻擊與技能都會在敵人身上疊加冰霜，冰霜疊滿就轉為凍結，讓她能從後方封住對手的前進路線。",
-        "她同時帶著治療、淨化與冰晶護盾：消耗的 EP 越多，回復與護盾就越厚，前線的隊友因此撐得更久。",
+      role: "北山風口守花人",
+      biography: [
+        "二十餘年的封山大雪把北境壓得死寂，唯獨她守著的那處北山風口圈出一小片無雪的晴空。霜檻村裡的大人常把她說成雪裡住著的「白花婆婆」，既敬畏又防備；可她從不在意旁人怎麼稱呼，也不與誰談大道理，只是每逢風雪裡有人倒在山梁上，她便赤足踩過凍冰走出去，把胸口還溫熱的活人一一抱回山坳。",
+        "冰雪本就是她最自在的地界，走過泥炭濃煙與齊膝積雪，雪白長裙依舊不沾半點塵泥。只是長年在無人的北山獨居，讓她對人情客套與拐彎抹角一竅不通——她只算得清眼前的死活帳，也記不住自己究竟從何而來；唯獨望向冰原深處時，偶爾會掠過幾幅連自己都拼不齊的舊城殘影。",
       ],
-      passives: [
-        { name: "霜刺", text: "普通攻擊每次命中都會疊加冰霜，並定期附帶依目前 EP 計算的真實傷害。" },
-        { name: "冰清玉潔", text: "生命首次跌入危險區時，立即獲得冰晶護盾；護盾被擊破時，向周圍的敵人爆發冰霜。" },
+      notes: [
+        { label: "居處", text: "北山坳一處三丈寬的無雪晴空圈，黑冰中央長著一株終年不謝的白棠花。" },
+        { label: "口吻與性情", text: "說話乾淨直白，從不順著旁人喊綽號，也聽不懂客套話裡的彎繞；遇事總頭也不抬便先動手。" },
+        { label: "隨身印象", text: "赤足佩銀白冰晶腳飾，不持實體兵器；周身常伴細碎霜霧，所過之處寒意自然落下。" },
+        { label: "習慣與執拗", text: "不在乎誰拿她當神怪或異類，卻改不掉看見沒斷氣的人倒在雪地裡就往回撿的脾氣。" },
       ],
-      core: [
-        { level: 1, name: "風雪欲來", text: "對一片範圍造成魔法傷害並附加冰霜，同時鋪下暫時的冰雪地形。" },
-        { level: 3, name: "白棠花開", text: "淨化範圍內友方（含自己）的負面狀態並回復生命；消耗的 EP 越多，回復越多。" },
+      episodes: [
         {
-          level: 5,
-          name: "霜華永眠",
-          text: "把一大片土地化為冰雪庭園，接下來數回合持續造成傷害並疊加冰霜；冰霜疊滿的敵人會被凍結並承受重擊。",
+          title: "不抬頭就知道有人上山",
+          text: "外鄉探索隊踩著碎冰摸上北山梁時，她正蹲在黑冰邊替凍僵的老人清理嘴角碎雪。腳步聲響了許久，她連頭也沒抬、手下動作半分沒頓，直到把人安頓妥當才拂淨冰沫轉身，冷靜地問來人是不是派來盯他斷氣的——在風雪籠罩的北山裡，沒有哪道腳步能瞞過她的耳目。",
         },
-      ],
-      cards: [
-        { name: "冰晶守護", text: "為自己或一名友方加上冰晶護盾；選擇友方時，兩人同時上盾。" },
-        { name: "寒鋒冰錐", text: "朝一個方向射出貫穿冰錐，對沿線每個敵人造成冰霜魔法傷害並附加冰霜。" },
-        { name: "白蓮聖詠", text: "立即治療一名友方或自己；剩餘與消耗的 EP 越多，回復越多。" },
+        {
+          title: "白衣上的鼻涕與眼淚",
+          text: "她平素行走雪地一塵不染，連炭灰與雪泥都近不了衣擺。可霜檻村有個八歲孤兒在暴雪夜光腳撞門追出來，摔破下巴哭著撲進她懷裡，把整臉清鼻涕和眼淚全蹭在雪白長裙上時，她半點沒嫌棄，只半跪在雪窩裡把孩子死死裹進寬袖，低聲念了一句連自己都不明所以的「這一次，抱住了」。",
+        },
       ],
     },
     shadow: {
       title: "暗影（影之君主）",
       description:
-        "暗影是《碎界》中獨自遊走於風雪與星墟的刺客：曾自裂縫彼端生還，一次次在暗處揮刀斬斷通路，在戰場上以侵蝕與影子收割全場。他的故事、戰鬥風格與全部技能。",
+        "暗影（影之君主）的人物誌：借影穿過封界、曾自裂縫彼端生還的獨行刺客，他的行蹤、行事作風與風雪中留下的詭異插曲。",
       titles: "影之君主、永夜行者、如影隨行",
       quote: "光明的背面，皆是我的國度。",
-      role: "暗影主宰 · 黑暗操控刺客",
-      style: [
-        "以「侵蝕」與「影子」為核心的刺客。黑暗攻擊會累積敵人的侵蝕度，侵蝕夠深的敵人背後會長出緊隨的影子；在自己的暗影領域裡出手，侵蝕會加深得更快。",
-        "他的終結是〈萬影歸一〉：收割全場影子，一擊處決。高機動、高暴擊，但防禦與生命偏低，講究進場、收割、撤離的節奏。",
+      role: "裂縫彼端生還者",
+      biography: [
+        "沒有人見過兜帽底下真正的神情，也沒有聚落摸得清他的來路。傳聞裡，他曾孤身走進常人有去無回的碎界裂縫，卻偏偏活著退了出來；從那以後，他便成了各片碎界最不願撞見的陰影——哪裡有人架起浮橋、打起界芯的主意，哪裡的暗處就可能多出一道不屬於任何人的影子。",
+        "他從不加入任何勢力，也極少與活人多費唇舌。在他眼裡，解釋與爭辯毫無用處——面對把命賭在眼前的探索隊與村鎮，說得再多也改變不了對方的選擇，不如在動手時乾脆俐落。旁人罵他冷血、視他為斷人活路的死敵，他既不辯解，也不回頭。",
       ],
-      passives: [
-        { name: "如影隨形", text: "朝附近的目標移動時，移動所需的 AP 大幅減少。" },
-        { name: "墮落於黑暗", text: "黑暗攻擊把目標的侵蝕度推滿時，立即造成大量侵蝕傷害；目標若倖存而生命偏低，直接處決。" },
+      notes: [
+        { label: "行蹤", text: "不駐留任何城鎮，常借著旅人或獵戶的影子越過封界，悄無聲息地穿行於北境雪原與荒蕪星墟。" },
+        { label: "行事作風", text: "極度務實冷靜，從不說多餘的場面話，也絕不在該斬斷退路時心軟猶豫。" },
+        { label: "隨身器物", text: "深黑兜帽長披風與一對反握彎刃短刀；身後常若隱若現浮著一道與本人慢半拍的影廓。" },
+        { label: "忌諱與距離", text: "避開刺目烈火與人群篝火，慣於貼著牆根與無光死角冷眼旁觀，不讓任何活人靠近三步之內。" },
       ],
-      core: [
-        { level: 1, name: "影刃", text: "朝一個方向擲出兩把短刃，命中背負影子的目標時傷害更高。" },
+      episodes: [
         {
-          level: 3,
-          name: "永夜侵蝕",
-          text: "以自身為中心展開逐回合擴張的暗影領域：被觸及的敵人遭到侵蝕並減速，侵蝕夠深的敵人背後會出現影子；攻擊領域內的目標時，會額外加深侵蝕。",
+          title: "火塘邊的第九道影",
+          text: "北境獵戶迷山兩日後獨自拖著凍鹿回村，夜裡八個人圍著泥炭火塘喝肉湯。有人往火裡扔了一把碎鹿油，火苗驟然竄高，滿屋牆上卻赫然拉出九道修長的黑影——旁人推著獵戶俯身放碗，唯獨那多出來的一道影直挺挺頓了半息，才慢半拍跟著矮下去。待天明紅炭熄透，那道借路過風口的黑影已不知去向。",
         },
-        { level: 5, name: "萬影歸一", text: "在自己的領域內施放：收割領域中所有影子，將目標拖到領域中心，造成隨影子數量增強的侵蝕重擊。" },
-      ],
-      cards: [
-        { name: "歸影", text: "在原地留下一道影子並大幅提升速度；持續期間再次施放，立即回到那個位置。" },
-        { name: "影蝕共鳴", text: "本回合大幅提高攻擊與技能傷害，附加的侵蝕度加倍。" },
-        { name: "影襲", text: "遁到射程內目標的身後，以必定暴擊的背刺重創對方並使其恐懼。" },
+        {
+          title: "從不留第二句話",
+          text: "在斷崖邊攔住探索隊時，對方往往會質問他究竟在裂縫對面見過什麼、為何偏要斬斷活人的去路。他從不正面回答，也不跟將死之人爭論對錯；問到第二句之前，長披風已融入腳下陰影，只剩下橫在咽喉與橋索之間的兩道寒光。",
+        },
       ],
     },
     sekien: {
       title: "赤焰（炎陽之子）",
       description:
-        "赤焰是《碎界》中以真正炎核戰鬥的先鋒：弓劍雙形態、累積餘燼，倒下也能化作鳳凰重燃。他的故事、戰鬥風格與全部技能。",
+        "赤焰（炎陽之子）的人物誌：駐守南方暖光之地的熱血先鋒，以血肉接下不熄火種的他，其性格、生活習慣與日常小插曲。",
       titles: "炎陽之子、赤天烈陽、永燃之焰",
       quote: "此火非術，乃我血肉。",
-      role: "輸出 · 實體火焰先鋒",
-      style: [
-        "他操控的不是魔力，而是一團真正的炎核；戰鬥時消耗的資源叫做烈焰。弓形態從遠處點火，每一箭都累積餘燼，在沒有出手的回合把餘燼燃回烈焰；烈焰充足時就切入劍形態，近身爆發。",
-        "火焰與焦地是他的主場：站在上面時恢復更快，對身陷其中的敵人也更致命。瀕死時他會化為鳳凰，燃盡烈焰重燃血肉。",
+      role: "南方暖光先鋒",
+      biography: [
+        "南方的天腳壓著一片永不熄滅的紅黃暖光，旁人敬畏地喊他「炎陽之子」，他自己卻從不當回事——什麼神裔名頭都太虛，他只知道體內這團火不是外借的戲法，而是實打實拿自己血肉接下來的分量。只要火還在胸口燒著，前方再凍再黑的路，總得有人先掄起劍開出一道口子。",
+        "他性子直得像一陣烈風，嗓門敞亮、好惡全寫在臉上，討厭拐彎抹角的試探與算計，更受不了身邊的人縮在陰影裡一聲不吭。平常看起來總是精力過剩、先動手再講道理，唯有燃盡力氣獨自坐著喘氣時，頭頂那截跳動的赤紅髮火會明顯矮下一截，才露出一絲不肯對外人說的疲態。",
       ],
-      passives: [
-        { name: "炎核共鳴", text: "火焰分為劍、弓兩種形態：劍形態的近戰傷害隨烈焰增加，弓形態每射出一箭都會累積餘燼。" },
-        { name: "浴火重燃", text: "沒有攻擊的回合把部分餘燼轉回烈焰，站在火焰或焦地上時效果加倍；以火焰擊殺敵人時立即恢復烈焰。" },
-        {
-          name: "浴火重生",
-          text: "受到致命傷害時，若烈焰足夠就保住一口氣，化作鳳凰並在周圍鋪下焦地；燃盡的烈焰化為屏障，烈焰重新積滿時重生。",
-        },
+      notes: [
+        { label: "去處", text: "常年駐守在南境暖光未熄之處，哪裡風寒最重、前線最缺亮光，便往哪裡搶著站頭陣。" },
+        { label: "性情與口癖", text: "嗓門大、脾氣來得快去得也快，說話向來大白話直衝到底，最怕屋裡或營地徹底安靜下來。" },
+        { label: "外貌特徵", text: "一頭怒張赤紅短髮的髮尾直接燃著真火，用過力時火苗會矮下一截；不愛穿厚重鐵甲，只披耐燒的皮背心。" },
+        { label: "喜好與忌諱", text: "喜歡熱湯、炙肉與大家圍著火堆吵吵嚷嚷的熱鬧；討厭陰濕死寂，更厭煩把同伴推去算計的冷冰冰盤算。" },
       ],
-      core: [
-        { level: 1, name: "炎核形變", text: "在弓與劍兩種形態之間切換。" },
-        { level: 1, name: "烈焰貫星", text: "朝一個方向射出巨大火矢，貫穿沿線敵人且傷害不衰減，並留下焦地。" },
+      episodes: [
         {
-          level: 3,
-          name: "炎劍降臨",
-          text: "凝聚火焰長劍並鎖定劍形態數回合，大幅強化近戰與暴擊；劍氣能延伸到第二格，點燃敵人與地面。",
+          title: "最怕營火邊安靜下來",
+          text: "白天打架衝在最前頭的他，到了歇腳時反倒閒不住，總要拉著旁人扯些有的沒的——從乾糧太硬嫌到火候不夠旺，誰若悶著頭不搭腔，他能端著碗一直湊過去搭話。熟悉他的人這才明白，他不是愛顯擺，只是實在受不了周圍冷清得像沒了活人一樣。",
         },
         {
-          level: 5,
-          name: "鳳焰天翔",
-          text: "放出貫穿全場的火鳳凰，飛得越遠消耗越多烈焰、威力越強；命中處燃起焦地並使最先命中的敵人暈眩，代價是暴露自己的位置。",
+          title: "矮了一截的髮火",
+          text: "旁人總以為他渾身是使不完的勁，卻很少留意每次苦戰收場後，他總會找個背風的角落獨自坐上一會兒。那時他不再大嗓門嚷嚷，只是伸出滿是舊燙痕的手掌烤著微弱餘溫，頭頂原本張揚跳動的髮梢火苗也悄悄矮了一截——等火氣緩回來，他又會拍拍褲腿笑著走回人群。",
         },
-      ],
-      cards: [
-        { name: "天焚流星", text: "在一片範圍召喚火流星並附加灼燒，同時累積餘燼。" },
-        { name: "炎雨", text: "一次射出多支火矢，平均分散到射程內的敵人；命中站在火焰或焦地上的敵人時，灼燒更久。" },
-        { name: "餘燼回收", text: "短暫蓄力後，把所有餘燼轉回烈焰；站在火焰或焦地上時立即完成。" },
       ],
     },
     aoiro: {
       title: "青蘿（噬星荊棘）",
       description:
-        "青蘿是《碎界》〈星痕紀元〉中同行一程的射手：以神經毒素逼近臨界、用藤蔓封鎖退路，再以連射引爆。她的故事、戰鬥風格與全部技能。",
+        "青蘿（噬星荊棘）的人物誌：被聚落連地切離後與劇毒荊棘共生的毒弓射手，她的經歷、帶刺性格與同行途中的小插曲。",
       titles: "噬星荊棘、苗床棄子、翠綠災厄",
       quote: "我曾是被獻祭的棄子。",
-      role: "持續輸出 · 劇毒神經控制射手",
-      style: [
-        "以「神經毒素」為核心的射手。毒箭在敵人身上堆疊神經毒素，每推進一個階段就施加更重的減益，逼近臨界時引爆〈神經崩潰〉。",
-        "她能催生藤蔓地形封鎖退路，也能進入連射模式，把整副手牌化作免費的普通攻擊一次傾瀉。",
+      role: "受僱帶路射手",
+      biography: [
+        "當年受蝕蔓延時，她原本棲身的聚落為了自保，乾脆俐落地把她連同那片劇毒廢土一併切斷拋入虛空。靠著與體內寄生的噬星荊棘硬撐下來之後，她徹底明白在這片碎界裡，空口白話的承諾連半塊發霉乾糧都換不到——唯有握在手裡的長弓、算清的價碼，以及退路是否暢通，才算數。",
+        "她嘴毒多疑，看人先看對方會不會在緊要關頭把身邊人推出去墊背。別人嘴裡越是掛著「為了大局」「大家是一家人」這類體面話，她就越覺得反胃。受僱同行時，她總先把酬金、停工價碼與界線一條條講死，絕不肯多欠半分人情，也不許僱主擅自替她做主。",
       ],
-      passives: [
+      notes: [
+        { label: "出身與烙印", text: "從被聚落切棄的劇毒苗床裡爬出，四肢纏繞著與自身共生的帶刺青藤，尋常草藥與劇毒都傷她不得。" },
+        { label: "說話方式", text: "帶刺、愛揭短，算帳極精；聽見冠冕堂皇的大道理便會冷笑打斷，從不替誰留面子。" },
+        { label: "隨身之物", text: "一張由活體荊棘與藤蔓絞成的長弓，以及淬過神經毒素的箭矢；從不讓任何人替她保管箭囊。" },
+        { label: "原則與忌諱", text: "談妥的酬金一文不能少，該撤的活人一個不許隨便劃掉；最痛恨有人拿「顧全大局」當藉口丟下棄子。" },
+      ],
+      episodes: [
         {
-          name: "連射",
-          text: "進入連射狀態時，手牌暫時化為免費的青棘射擊：丟出一張牌就是一次普通攻擊，回合結束時沒用完的手牌會復原。",
+          title: "先談停工價，再談上路",
+          text: "外鄉隊伍請她領路穿越焦林與星墟邊界時，領隊原以為會聽到幾句慷慨客套，她卻直接掰著指頭把路費、探路費、若臨時改道該怎麼折算逐條報清，末了還補上一句「真到了要扔人的時候，別指望我替你們殿後」。話說得最難聽，可真遇見險路，她的毒箭永遠比誰都先盯死退路上的伏兵。",
         },
-        { name: "毒性感知", text: "敵人的神經毒素每推進一個階段就回復 EP；每回合第一次有敵人神經崩潰時，下一個技能少花 AP。" },
-      ],
-      core: [
-        { level: 1, name: "神經超載", text: "強化下一次普通攻擊：必定命中、一次射出多支箭，附加的神經毒素也加倍。" },
-        { level: 3, name: "神經阻斷", text: "對單一目標造成毒素傷害並大量附加神經毒素；毒素夠深時，立即結算一次持續傷害。" },
-        { level: 5, name: "噬星過載", text: "以永久的代價換取爆發：立即進入連射模式並大幅延伸射程，直到回合結束。" },
-      ],
-      cards: [
-        { name: "寄生蔓延", text: "在一片範圍催生藤蔓地形，範圍內的敵人受到毒素傷害並被束縛在原地。" },
-        { name: "毒棘穿刺", text: "朝一個方向射出穿透荊棘彈，每穿過一格藤蔓就附加更多神經毒素。" },
         {
-          name: "荊棘共鳴",
-          text: "進入共鳴：攻擊藤蔓附近的目標會讓藤蔓蔓延；攻擊藤蔓中的敵人時，共鳴擴散到周圍同樣身陷藤蔓的敵人。",
+          title: "嘲笑那本破日誌",
+          text: "見灰燼無論歇腳還是趕路都捧著鎖鏈日誌沙沙寫個不停，她總忍不住翻個白眼冷笑，問他等這破世道爛空了，這本破書究竟要留給鬼翻。嘴上嘲得再狠，每回夜裡輪值遇見冷風吹散紙角，她卻從沒真的順手把那疊舊紙掃進火堆裡。",
         },
       ],
     },
     kaijin: {
       title: "灰燼（末頁記錄者）",
       description:
-        "灰燼是《碎界》〈星痕紀元〉同行的記錄者：召喚無面失形者佔位協戰、鋪開灰霧與褪色領域遮斷視線，並隨時與幻影換位脫身。他的故事、戰鬥風格與全部技能。",
+        "灰燼（末頁記錄者）的人物誌：失去雙手與前半生記憶、以灰霧執毛筆寫下瑣碎日常的無手學者，他的生平、癖好與小插曲。",
       titles: "末頁記錄者、無觸之手、灰史校勘人",
       quote: "筆尖的沙沙聲，是我仍存在的唯一證明。",
-      role: "功能控制 · 視覺干擾與召喚位移",
-      style: [
-        "以「失形者」與「存在值」為核心的控場記錄者。普通攻擊〈灰筆〉命中敵人時，會隨機為射程內存在值未滿的己方失形者補回存在值；他不靠正面強攻取勝，而是召喚無面幻影佔據關鍵格位，並以此作為遠端施法的起點。",
-        "他能在戰場上鋪開剝奪增益、遲滯腳步的褪色領域，或拉起大片灰霧遮斷敵方視線；一旦被近身逼迫，也能瞬間與場上的失形者交換位置、隱入霧中脫身。",
+      role: "鎖鏈日誌記錄者",
+      biography: [
+        "他已經記不起自己的本名、父母的模樣，以及走進裂縫之前究竟立過什麼誓言。雙肘以下的肉身徹底化作虛無，觸碰不到杯盞的溫度，也感受不到風雪的冷熱，只能憑著耳邊毛筆劃過粗糙紙頁的沙沙聲，反覆確認自己還留在這個世上。",
+        "他舉止始終保持著舊日學者般的溫和克制，語速平緩而有禮，卻藏著一種近乎偏執的遺忘焦慮。只要聽見旁人隨口拌嘴、抱怨乾糧發苦，或是記錯了哪條岔路，他就會立刻垂下灰霧凝成的指尖蘸墨落筆——他甚至清楚區分親眼所見、旁人轉述與自己的猜測，也接受別人拒絕被寫進書裡，只求別讓還活著的證據白白溜走。",
       ],
-      passives: [
-        {
-          name: "存在殘響",
-          text: "可在場上維持數名失形者。失形者沒有生命值，改由隨灰燼最大 EP 決定的「存在值」維繫，並繼承灰燼的戰鬥屬性；每次受擊或完成行動後都會損耗存在值，歸零即消散。",
-        },
+      notes: [
+        { label: "外貌與觸感", text: "兜帽壓低僅露蒼白下顎，水墨長袍邊緣不斷化作輕煙；肘下無肉身，全由翻滾灰霧凝指握筆翻頁。" },
+        { label: "口癖與習慣", text: "語氣禮貌克制，常說到一半停下來翻頁核對自己有沒有記岔；遇見微不足道的小事反而記得最仔細。" },
+        { label: "隨身之物", text: "腰間以粗黑鐵鏈捆縛的厚重皮質日誌與一支毛筆——頭兩頁被鎖死，他連確認自己的名字都得從第三頁翻起。" },
+        { label: "喜好與執念", text: "偏愛紙頁翻動的細響與舊墨氣味；不寫帝王興衰或宏大史詩，只執著於留下凡人活過的一句話與一道小習慣。" },
       ],
-      core: [
-        { level: 1, name: "失形摹寫", text: "在射程內的空格召喚失形者協同作戰；場上失形者已達上限時無法施放。" },
+      episodes: [
         {
-          level: 3,
-          name: "褪色邊緣",
-          text: "以自己或己方失形者為起點展開褪色領域：踏入其中的敵人移動受阻，並在回合開始時隨機失去正面增益；領域內的己方失形者傷害提高，重疊時效果可疊加。",
+          title: "請容我先翻開第三頁",
+          text: "初次同行的人問他該怎麼稱呼時，他總是先禮貌地點點頭，隨後不慌不忙地解開腰間鐵鏈，用灰霧凝成的修長手指將厚日誌翻到第三頁，低頭看上一眼才溫聲答道：「好了，走吧，在霧氣散去之前。」沒人問過那被鎖死的前兩頁裡，原本寫著誰的名字。",
         },
         {
-          level: 5,
-          name: "眾相歸卷",
-          text: "以自己或己方失形者為起點，將周圍敵人強制拉近並使其沉默，同時為場上所有己方失形者回復存在值，並將牠們集結至起點附近。",
+          title: "記下誰嫌松煙墨太苦",
+          text: "旁人以為學者記史總該寫些改天換地的大事，可翻開他的紙頁，上頭寫滿的卻是誰的靴帶總愛繫反死結、誰偷吃乾餅沾了一嘴松煙墨喊苦、誰在風口罵過一句髒話。他平靜地解釋，大人物自有石碑替他們留名，反倒是這些一轉頭就會被風吹散的瑣碎毛邊，不趁現在寫下來，就真的沒人記得了。",
         },
-      ],
-      cards: [
-        {
-          name: "移形散霧",
-          text: "與指定的己方失形者瞬間交換位置；灰燼進入隱匿直到自己下次回合開始，無法被敵方指定型技能選中，被交換的失形者則回復存在值。",
-        },
-        {
-          name: "灰幕註腳",
-          text: "以自己或己方失形者為起點鋪開大片灰霧，阻擋穿過霧區的單體攻擊與技能視線，並降低霧區邊緣目標被命中的機率。",
-        },
-        { name: "殘頁續寫", text: "依場上所有己方失形者目前的存在值總和為灰燼回復生命，再將指定失形者的存在值補滿。" },
       ],
     },
   },
   world: {
     title: "世界觀：碎裂與碎界樹",
     description:
-      "《碎界》的世界：常理與地溫退潮，先民打下界芯切離病重的大地拋入虛空。沒有誰站在世界的中心——認識斷脈封界的由來、碎界樹，以及〈風雪過境〉〈星痕紀元〉等篇章。",
+      "《碎界》的世界：常理與地溫退潮，先民打下界芯切離病重的大地拋入虛空。沒人是這片大地上的主角——認識斷脈封界的由來、碎界樹，以及〈風雪過境〉〈星痕紀元〉等篇章。",
     sections: [
       {
         id: "shattering",
@@ -353,7 +309,7 @@ const zhHant: PagesCopy = {
         id: "ensemble",
         heading: "在絕境裡交錯的腳步",
         body: [
-          "沒有天選的救世主站在世界中心，也沒有誰能替所有人做決定。二十年後，被封蓋的碎界孤島與斷裂的主大陸雙雙耗盡生機；為了讓身邊的人活過眼前的冬天，凡人探索隊不得不踏上虛空邊緣，試圖尋找界芯、重新接通失聯的道路。",
+          "沒人是這片大地上的主角，也沒有誰能替所有人做決定。二十年後，被封蓋的碎界孤島與斷裂的主大陸雙雙耗盡生機；為了讓身邊的人活過眼前的冬天，凡人探索隊不得不踏上虛空邊緣，試圖尋找界芯、重新接通失聯的道路。",
           "留守北山風口撿回活人的白衣女子、在暗處斬斷浮橋阻止拔芯的冷酷刺客、被聚落連地切走的毒弓射手、以血肉接下火種的南方先鋒，以及靠筆尖沙沙聲對抗遺忘的無手學者——當各自的路在碎界撞上，沒有人能置身事外。",
         ],
       },
@@ -562,16 +518,9 @@ const zhCN: PagesCopy = {
     home: "首页",
     explore: "深入了解",
     profile: "完整介绍",
-    story: "故事",
-    style: "战斗风格",
-    skills: "技能",
-    passives: "被动",
-    passivesNote: "出生即有，永久生效。",
-    core: "核心技能",
-    coreNote: "随局内等级解锁，固定在技能栏上。",
-    ultimate: "终极",
-    cards: "卡牌技能",
-    cardsNote: "抽到并打出对应的技能牌时施放。",
+    biography: "生平与经历",
+    notes: "性情与日常",
+    episodes: "旅途小插曲",
     chapter: "登场篇章",
     others: "其他角色",
     more: "延伸阅读：",
@@ -585,187 +534,154 @@ const zhCN: PagesCopy = {
   characters: {
     title: "角色介绍",
     description:
-      "认识《碎界》的五位角色——白棠、暗影、赤焰、青萝与灰烬：他们各自的处境与执念、在哪一段旅途登场，以及在战斗中擅长什么。",
+      "认识《碎界》的五位角色——白棠、暗影、赤焰、青萝与灰烬：他们的生平经历、性情与日常习惯，以及旅途中的小插曲。",
   },
   character: {
     hakuto: {
       title: "白棠（雪境之棠）",
       description:
-        "白棠是《碎界》〈风雪过境〉的同行者：独自在北山风口守着白花、总把没断气的活人捡回山坳的白衣女子，在后排以冰霜与冻结封锁敌人推进。她的故事、战斗风格与全部技能。",
+        "白棠（雪境之棠）的人物志：独守北山风口白花二十余年的白衣女子，她的生平经历、说话习惯与风雪中的日常小插曲。",
       titles: "雪境之棠、霜华圣女、白银庭园的守望者",
       quote: "雪骨冰姿，洁白无瑕。",
-      role: "控制 · 冰霜法系后排",
-      style: [
-        "以 EP 为核心资源的后排法系。普通攻击与技能都会在敌人身上叠加冰霜，冰霜叠满就转为冻结，让她能从后方封住对手的前进路线。",
-        "她同时带着治疗、净化与冰晶护盾：消耗的 EP 越多，回复与护盾就越厚，前线的队友因此撑得更久。",
+      role: "北山风口守花人",
+      biography: [
+        "二十余年的封山大雪把北境压得死寂，唯独她守着的那处北山风口圈出一小片无雪的晴空。霜槛村里的大人常把她说成雪里住着的「白花婆婆」，既敬畏又防备；可她从不在意旁人怎么称呼，也不与谁谈大道理，只是每逢风雪里有人倒在山梁上，她便赤足踩过冻冰走出去，把胸口还温热的活人一一抱回山坳。",
+        "冰雪本就是她最自在的地界，走过泥炭浓烟与齐膝积雪，雪白长裙依旧不沾半点尘泥。只是长年在无人的北山独居，让她对人情客套与拐弯抹角一窍不通——她只算得清眼前的死活账，也记不住自己究竟从何而来；唯独望向冰原深处时，偶尔会掠过几幅连自己都拼不齐的旧城残影。",
       ],
-      passives: [
-        { name: "霜刺", text: "普通攻击每次命中都会叠加冰霜，并定期附带按当前 EP 计算的真实伤害。" },
-        { name: "冰清玉洁", text: "生命首次跌入危险区时，立即获得冰晶护盾；护盾被击破时，向周围的敌人爆发冰霜。" },
+      notes: [
+        { label: "居处", text: "北山坳一处三丈宽的无雪晴空圈，黑冰中央长着一株终年不谢的白棠花。" },
+        { label: "口吻与性情", text: "说话干净直白，从不顺着旁人喊绰号，也听不懂客套话里的弯绕；遇事总头也不抬便先动手。" },
+        { label: "随身印象", text: "赤足佩银白冰晶脚饰，不持实体兵器；周身常伴细碎霜雾，所过之处寒意自然落下。" },
+        { label: "习惯与执拗", text: "不在乎谁拿她当神怪或异类，却改不掉看见没断气的人倒在雪地里就往回捡的脾气。" },
       ],
-      core: [
-        { level: 1, name: "风雪欲来", text: "对一片范围造成魔法伤害并附加冰霜，同时铺下暂时的冰雪地形。" },
-        { level: 3, name: "白棠花开", text: "净化范围内友方（含自己）的负面状态并回复生命；消耗的 EP 越多，回复越多。" },
+      episodes: [
         {
-          level: 5,
-          name: "霜华永眠",
-          text: "把一大片土地化为冰雪庭园，接下来数回合持续造成伤害并叠加冰霜；冰霜叠满的敌人会被冻结并承受重击。",
+          title: "不抬头就知道有人上山",
+          text: "外乡探索队踩着碎冰摸上北山梁时，她正蹲在黑冰边替冻僵的老人清理嘴角碎雪。脚步声响了许久，她连头也没抬、手下动作半分没顿，直到把人安顿妥当才拂净冰沫转身，冷静地问来人是不是派来盯他断气的——在风雪笼罩的北山里，没有哪道脚步能瞒过她的耳目。",
         },
-      ],
-      cards: [
-        { name: "冰晶守护", text: "为自己或一名友方加上冰晶护盾；选择友方时，两人同时上盾。" },
-        { name: "寒锋冰锥", text: "朝一个方向射出贯穿冰锥，对沿线每个敌人造成冰霜魔法伤害并附加冰霜。" },
-        { name: "白莲圣咏", text: "立即治疗一名友方或自己；剩余与消耗的 EP 越多，回复越多。" },
+        {
+          title: "白衣上的鼻涕与眼泪",
+          text: "她平素行走雪地一尘不染，连炭灰与雪泥都近不了衣摆。可霜槛村有个八岁孤儿在暴雪夜光脚撞门追出来，摔破下巴哭着扑进她怀里，把整脸清鼻涕和眼泪全蹭在雪白长裙上时，她半点没嫌弃，只半跪在雪窝里把孩子死死裹进宽袖，低声念了一句连自己都不明所以的「这一次，抱住了」。",
+        },
       ],
     },
     shadow: {
       title: "暗影（影之君主）",
       description:
-        "暗影是《碎界》中独自游走于风雪与星墟的刺客：曾自裂缝彼端生还，一次次在暗处挥刀斩断通路，在战场上以侵蚀与影子收割全场。他的故事、战斗风格与全部技能。",
+        "暗影（影之君主）的人物志：借影穿过封界、曾自裂缝彼端生还的独行刺客，他的行踪、行事作风与风雪中留下的诡异插曲。",
       titles: "影之君主、永夜行者、如影随行",
       quote: "光明的背面，皆是我的国度。",
-      role: "暗影主宰 · 黑暗操控刺客",
-      style: [
-        "以「侵蚀」与「影子」为核心的刺客。黑暗攻击会累积敌人的侵蚀度，侵蚀够深的敌人背后会长出紧随的影子；在自己的暗影领域里出手，侵蚀会加深得更快。",
-        "他的终结是〈万影归一〉：收割全场影子，一击处决。高机动、高暴击，但防御与生命偏低，讲究进场、收割、撤离的节奏。",
+      role: "裂缝彼端生还者",
+      biography: [
+        "没有人见过兜帽底下真正的神情，也没有聚落摸得清他的来路。传闻里，他曾孤身走进常人有去无回的碎界裂缝，却偏偏活着退了出来；从那以后，他便成了各片碎界最不愿撞见的阴影——哪里有人架起浮桥、打起界芯的主意，哪里的暗处就可能多出一道不属于任何人的影子。",
+        "他从不加入任何势力，也极少与活人多费唇舌。在他眼里，解释与争辩毫无用处——面对把命赌在眼前的探索队与村镇，说得再多也改变不了对方的选择，不如在动手时干脆利落。旁人骂他冷血、视他为断人活路的死敌，他既不辩解，也不回头。",
       ],
-      passives: [
-        { name: "如影随形", text: "朝附近的目标移动时，移动所需的 AP 大幅减少。" },
-        { name: "堕落于黑暗", text: "黑暗攻击把目标的侵蚀度推满时，立即造成大量侵蚀伤害；目标若幸存而生命偏低，直接处决。" },
+      notes: [
+        { label: "行踪", text: "不驻留任何城镇，常借着旅人或猎户的影子越过封界，悄无声息地穿行于北境雪原与荒芜星墟。" },
+        { label: "行事作风", text: "极度务实冷静，从不说多余的场面话，也绝不在该斩断退路时心软犹豫。" },
+        { label: "随身器物", text: "深黑兜帽长披风与一对反握弯刃短刀；身后常若隐若现浮着一道与本人慢半拍的影廓。" },
+        { label: "忌讳与距离", text: "避开刺目烈火与人群篝火，惯于贴着墙根与无光死角冷眼旁观，不让任何活人靠近三步之内。" },
       ],
-      core: [
-        { level: 1, name: "影刃", text: "朝一个方向掷出两把短刃，命中背负影子的目标时伤害更高。" },
+      episodes: [
         {
-          level: 3,
-          name: "永夜侵蚀",
-          text: "以自身为中心展开逐回合扩张的暗影领域：被触及的敌人遭到侵蚀并减速，侵蚀够深的敌人背后会出现影子；攻击领域内的目标时，会额外加深侵蚀。",
+          title: "火塘边的第九道影",
+          text: "北境猎户迷山两日后独自拖着冻鹿回村，夜里八个人围着泥炭火塘喝肉汤。有人往火里扔了一把碎鹿油，火苗骤然蹿高，满屋墙上却赫然拉出九道修长的黑影——旁人推着猎户俯身放碗，唯独那多出来的一道影直挺挺顿了半息，才慢半拍跟着矮下去。待天明红炭熄透，那道借路过风口的黑影已不知去向。",
         },
-        { level: 5, name: "万影归一", text: "在自己的领域内施放：收割领域中所有影子，将目标拖到领域中心，造成随影子数量增强的侵蚀重击。" },
-      ],
-      cards: [
-        { name: "归影", text: "在原地留下一道影子并大幅提升速度；持续期间再次施放，立即回到那个位置。" },
-        { name: "影蚀共鸣", text: "本回合大幅提高攻击与技能伤害，附加的侵蚀度加倍。" },
-        { name: "影袭", text: "遁到射程内目标的身后，以必定暴击的背刺重创对方并使其恐惧。" },
+        {
+          title: "从不留第二句话",
+          text: "在断崖边拦住探索队时，对方往往会质问他究竟在裂缝对面见过什么、为何偏要斩断活人的去路。他从不正面回答，也不跟将死之人争论对错；问到第二句之前，长披风已融入脚下阴影，只剩下横在咽喉与桥索之间的两道寒光。",
+        },
       ],
     },
     sekien: {
       title: "赤焰（炎阳之子）",
       description:
-        "赤焰是《碎界》中以真正炎核战斗的先锋：弓剑双形态、累积余烬，倒下也能化作凤凰重燃。他的故事、战斗风格与全部技能。",
+        "赤焰（炎阳之子）的人物志：驻守南方暖光之地的热血先锋，以血肉接下不熄火种的他，其性格、生活习惯与日常小插曲。",
       titles: "炎阳之子、赤天烈阳、永燃之焰",
       quote: "此火非术，乃我血肉。",
-      role: "输出 · 实体火焰先锋",
-      style: [
-        "他操控的不是魔力，而是一团真正的炎核；战斗时消耗的资源叫作烈焰。弓形态从远处点火，每一箭都累积余烬，在没有出手的回合把余烬燃回烈焰；烈焰充足时就切入剑形态，近身爆发。",
-        "火焰与焦地是他的主场：站在上面时恢复更快，对身陷其中的敌人也更致命。濒死时他会化为凤凰，燃尽烈焰重燃血肉。",
+      role: "南方暖光先锋",
+      biography: [
+        "南方的天脚压着一片永不熄灭的红黄暖光，旁人敬畏地喊他「炎阳之子」，他自己却从不当回事——什么神裔名头都太虚，他只知道体内这团火不是外借的戏法，而是实打实拿自己血肉接下来的分量。只要火还在胸口烧着，前方再冻再黑的路，总得有人先抡起剑开出一道口子。",
+        "他性子直得像一阵烈风，嗓门敞亮、好恶全写在脸上，讨厌拐弯抹角的试探与算计，更受不了身边的人缩在阴影里一声不吭。平常看起来总是精力过剩、先动手再讲道理，唯有燃尽力气独自坐着喘气时，头顶那截跳动的赤红发火会明显矮下一截，才露出一丝不肯对外人说的疲态。",
       ],
-      passives: [
-        { name: "炎核共鸣", text: "火焰分为剑、弓两种形态：剑形态的近战伤害随烈焰增加，弓形态每射出一箭都会累积余烬。" },
-        { name: "浴火重燃", text: "没有攻击的回合把部分余烬转回烈焰，站在火焰或焦地上时效果加倍；以火焰击杀敌人时立即恢复烈焰。" },
-        {
-          name: "浴火重生",
-          text: "受到致命伤害时，若烈焰足够就保住一口气，化作凤凰并在周围铺下焦地；燃尽的烈焰化为屏障，烈焰重新积满时重生。",
-        },
+      notes: [
+        { label: "去处", text: "常年驻守在南境暖光未熄之处，哪里风寒最重、前线最缺亮光，便往哪里抢着站头阵。" },
+        { label: "性情与口癖", text: "嗓门大、脾气来得快去得也快，说话向来大白话直冲到底，最怕屋里或营地彻底安静下来。" },
+        { label: "外貌特征", text: "一头怒张赤红短发的发尾直接燃着真火，用过力时火苗会矮下一截；不爱穿厚重铁甲，只披耐烧的皮背心。" },
+        { label: "喜好与忌讳", text: "喜欢热汤、炙肉与大家围着火堆吵吵嚷嚷的热闹；讨厌阴湿死寂，更厌烦把同伴推去算计的冷冰冰盘算。" },
       ],
-      core: [
-        { level: 1, name: "炎核形变", text: "在弓与剑两种形态之间切换。" },
-        { level: 1, name: "烈焰贯星", text: "朝一个方向射出巨大火矢，贯穿沿线敌人且伤害不衰减，并留下焦地。" },
+      episodes: [
         {
-          level: 3,
-          name: "炎剑降临",
-          text: "凝聚火焰长剑并锁定剑形态数回合，大幅强化近战与暴击；剑气能延伸到第二格，点燃敌人与地面。",
+          title: "最怕营火边安静下来",
+          text: "白天打架冲在最前头的他，到了歇脚时反倒闲不住，总要拉着旁人扯些有的没的——从干粮太硬嫌到火候不够旺，谁若闷着头不搭腔，他能端着碗一直凑过去搭话。熟悉他的人这才明白，他不是爱显摆，只是实在受不了周围冷清得像没了活人一样。",
         },
         {
-          level: 5,
-          name: "凤焰天翔",
-          text: "放出贯穿全场的火凤凰，飞得越远消耗越多烈焰、威力越强；命中处燃起焦地并使最先命中的敌人眩晕，代价是暴露自己的位置。",
+          title: "矮了一截的发火",
+          text: "旁人总以为他浑身是使不完的劲，却很少留意每次苦战收场后，他总会找个背风的角落独自坐上一会儿。那时他不再大嗓门嚷嚷，只是伸出满是旧烫痕的手掌烤着微弱余温，头顶原本张扬跳动的发梢火苗也悄悄矮了一截——等火气缓回来，他又会拍拍裤腿笑着走回人群。",
         },
-      ],
-      cards: [
-        { name: "天焚流星", text: "在一片范围召唤火流星并附加灼烧，同时累积余烬。" },
-        { name: "炎雨", text: "一次射出多支火矢，平均分散到射程内的敌人；命中站在火焰或焦地上的敌人时，灼烧更久。" },
-        { name: "余烬回收", text: "短暂蓄力后，把所有余烬转回烈焰；站在火焰或焦地上时立即完成。" },
       ],
     },
     aoiro: {
       title: "青萝（噬星荆棘）",
       description:
-        "青萝是《碎界》〈星痕纪元〉中同行一程的射手：以神经毒素逼近临界、用藤蔓封锁退路，再以连射引爆。她的故事、战斗风格与全部技能。",
+        "青萝（噬星荆棘）的人物志：被聚落连地切离后与剧毒荆棘共生的毒弓射手，她的经历、带刺性格与同行途中的小插曲。",
       titles: "噬星荆棘、苗床弃子、翠绿灾厄",
       quote: "我曾是被献祭的弃子。",
-      role: "持续输出 · 剧毒神经控制射手",
-      style: [
-        "以「神经毒素」为核心的射手。毒箭在敌人身上堆叠神经毒素，每推进一个阶段就施加更重的减益，逼近临界时引爆〈神经崩溃〉。",
-        "她能催生藤蔓地形封锁退路，也能进入连射模式，把整副手牌化作免费的普通攻击一次倾泻。",
+      role: "受雇带路射手",
+      biography: [
+        "当年受蚀蔓延时，她原本栖身的聚落为了自保，干脆利落地把她连同那片剧毒废土一并切断抛入虚空。靠着与体内寄生的噬星荆棘硬撑下来之后，她彻底明白在这片碎界里，空口白话的承诺连半块发霉干粮都换不到——唯有握在手里的长弓、算清的价码，以及退路是否畅通，才算数。",
+        "她嘴毒多疑，看人先看对方会不会在紧要关头把身边人推出去垫背。别人嘴里越是挂着「为了大局」「大家是一家人」这类体面话，她就越觉得反胃。受雇同行时，她总先把酬金、停工价码与界线一条条讲死，绝不肯多欠半分人情，也不许雇主擅自替她做主。",
       ],
-      passives: [
+      notes: [
+        { label: "出身与烙印", text: "从被聚落切弃的剧毒苗床里爬出，四肢缠绕着与自身共生的带刺青藤，寻常草药与剧毒都伤她不得。" },
+        { label: "说话方式", text: "带刺、爱揭短，算账极精；听见冠冕堂皇的大道理便会冷笑打断，从不替谁留面子。" },
+        { label: "随身之物", text: "一张由活体荆棘与藤蔓绞成的长弓，以及淬过神经毒素的箭矢；从不让任何人替她保管箭囊。" },
+        { label: "原则与忌讳", text: "谈妥的酬金一文不能少，该撤的活人一个不许随便划掉；最痛恨有人拿「顾全大局」当借口丢下弃子。" },
+      ],
+      episodes: [
         {
-          name: "连射",
-          text: "进入连射状态时，手牌暂时化为免费的青棘射击：丢出一张牌就是一次普通攻击，回合结束时没用完的手牌会复原。",
+          title: "先谈停工价，再谈上路",
+          text: "外乡队伍请她领路穿越焦林与星墟边界时，领队原以为会听到几句慷慨客套，她却直接掰着指头把路费、探路费、若临时改道该怎么折算逐条报清，末了还补上一句「真到了要扔人的时候，别指望我替你们殿后」。话说得最难听，可真遇见险路，她的毒箭永远比谁都先盯死退路上的伏兵。",
         },
-        { name: "毒性感知", text: "敌人的神经毒素每推进一个阶段就回复 EP；每回合第一次有敌人神经崩溃时，下一个技能少花 AP。" },
-      ],
-      core: [
-        { level: 1, name: "神经超载", text: "强化下一次普通攻击：必定命中、一次射出多支箭，附加的神经毒素也加倍。" },
-        { level: 3, name: "神经阻断", text: "对单一目标造成毒素伤害并大量附加神经毒素；毒素够深时，立即结算一次持续伤害。" },
-        { level: 5, name: "噬星过载", text: "以永久的代价换取爆发：立即进入连射模式并大幅延伸射程，直到回合结束。" },
-      ],
-      cards: [
-        { name: "寄生蔓延", text: "在一片范围催生藤蔓地形，范围内的敌人受到毒素伤害并被束缚在原地。" },
-        { name: "毒棘穿刺", text: "朝一个方向射出穿透荆棘弹，每穿过一格藤蔓就附加更多神经毒素。" },
         {
-          name: "荆棘共鸣",
-          text: "进入共鸣：攻击藤蔓附近的目标会让藤蔓蔓延；攻击藤蔓中的敌人时，共鸣扩散到周围同样身陷藤蔓的敌人。",
+          title: "嘲笑那本破日志",
+          text: "见灰烬无论歇脚还是赶路都捧着锁链日志沙沙写个不停，她总忍不住翻个白眼冷笑，问他等这破世道烂空了，这本破书究竟要留给鬼翻。嘴上嘲得再狠，每回夜里轮值遇见冷风吹散纸角，她却从没真的顺手把那叠旧纸扫进火堆里。",
         },
       ],
     },
     kaijin: {
       title: "灰烬（末页记录者）",
       description:
-        "灰烬是《碎界》〈星痕纪元〉同行的记录者：召唤无面失形者占位协战、铺开灰雾与褪色领域遮断视线，并随时与幻影换位脱身。他的故事、战斗风格与全部技能。",
+        "灰烬（末页记录者）的人物志：失去双手与前半生记忆、以灰雾执毛笔写下琐碎日常的无手学者，他的生平、癖好与小插曲。",
       titles: "末页记录者、无触之手、灰史校勘人",
       quote: "笔尖的沙沙声，是我仍存在的唯一证明。",
-      role: "功能控制 · 视觉干扰与召唤位移",
-      style: [
-        "以「失形者」与「存在值」为核心的控场记录者。普通攻击〈灰笔〉命中敌人时，会随机为射程内存在值未满的己方失形者补回存在值；他不靠正面强攻取胜，而是召唤无面幻影占据关键格位，并以此作为远端施法的起点。",
-        "他能在战场上铺开剥夺增益、迟滞脚步的褪色领域，或拉起大片灰雾遮断敌方视线；一旦被近身逼迫，也能瞬间与场上的失形者交换位置、隐入雾中脱身。",
+      role: "锁链日志记录者",
+      biography: [
+        "他已经记不起自己的本名、父母的模样，以及走进裂缝之前究竟立过什么誓言。双肘以下的肉身彻底化作虚无，触碰不到杯盏的温度，也感受不到风雪的冷热，只能凭着耳边毛笔划过粗糙纸页的沙沙声，反复确认自己还留在这个世上。",
+        "他举止始终保持着旧日学者般的温和克制，语速平缓而有礼，却藏着一种近乎偏执的遗忘焦虑。只要听见旁人随口拌嘴、抱怨干粮发苦，或是记错了哪条岔路，他就会立刻垂下灰雾凝成的指尖蘸墨落笔——他甚至清楚区分亲眼所见、旁人转述与自己的猜测，也接受别人拒绝被写进书里，只求别让还活着的证据白白溜走。",
       ],
-      passives: [
-        {
-          name: "存在残响",
-          text: "可在场上维持数名失形者。失形者没有生命值，改由随灰烬最大 EP 决定的「存在值」维系，并继承灰烬的战斗属性；每次受击或完成行动后都会损耗存在值，归零即消散。",
-        },
+      notes: [
+        { label: "外貌与触感", text: "兜帽压低仅露苍白下颚，水墨长袍边缘不断化作轻烟；肘下无肉身，全由翻滚灰雾凝指握笔翻页。" },
+        { label: "口癖与习惯", text: "语气礼貌克制，常说到一半停下来翻页核对自己有没有记岔；遇见微不足道的小事反而记得最仔细。" },
+        { label: "随身之物", text: "腰间以粗黑铁链捆缚的厚重皮质日志与一支毛笔——头两页被锁死，他连确认自己的名字都得从第三页翻起。" },
+        { label: "喜好与执念", text: "偏爱纸页翻动的细响与旧墨气味；不写帝王兴衰或宏大史诗，只执着于留下凡人活过的一句话与一道小习惯。" },
       ],
-      core: [
-        { level: 1, name: "失形摹写", text: "在射程内的空格召唤失形者协同作战；场上失形者已达上限时无法施放。" },
+      episodes: [
         {
-          level: 3,
-          name: "褪色边缘",
-          text: "以自己或己方失形者为起点展开褪色领域：踏入其中的敌人移动受阻，并在回合开始时随机失去正面增益；领域内的己方失形者伤害提高，重叠时效果可叠加。",
+          title: "请容我先翻开第三页",
+          text: "初次同行的人问他该怎么称呼时，他总是先礼貌地点点头，随后不慌不忙地解开腰间铁链，用灰雾凝成的修长手指将厚日志翻到第三页，低头看上一眼才温声答道：「好了，走吧，在雾气散去之前。」没人问过那被锁死的前两页里，原本写着谁的名字。",
         },
         {
-          level: 5,
-          name: "众相归卷",
-          text: "以自己或己方失形者为起点，将周围敌人强制拉近并使其沉默，同时为场上所有己方失形者回复存在值，并将它们集结至起点附近。",
+          title: "记下谁嫌松烟墨太苦",
+          text: "旁人以为学者记史总该写些改天换地的大事，可翻开他的纸页，上头写满的却是谁的靴带总爱系反死结、谁偷吃干饼沾了一嘴松烟墨喊苦、谁在风口骂过一句脏话。他平静地解释，大人物自有石碑替他们留名，反倒是这些一转头就会被风吹散的琐碎毛边，不趁现在写下来，就真的没人记得了。",
         },
-      ],
-      cards: [
-        {
-          name: "移形散雾",
-          text: "与指定的己方失形者瞬间交换位置；灰烬进入隐匿直到自己下次回合开始，无法被敌方指定型技能选中，被交换的失形者则回复存在值。",
-        },
-        {
-          name: "灰幕注脚",
-          text: "以自己或己方失形者为起点铺开大片灰雾，阻挡穿过雾区的单体攻击与技能视线，并降低雾区边缘目标被命中的概率。",
-        },
-        { name: "残页续写", text: "按场上所有己方失形者当前的存在值总和为灰烬回复生命，再将指定失形者的存在值补满。" },
       ],
     },
   },
   world: {
     title: "世界观：碎裂与碎界树",
     description:
-      "《碎界》的世界：常理与地温退潮，先民打下界芯切离病重的大地抛入虚空。没有谁站在世界的中心——认识断脉封界的由来、碎界树，以及〈风雪过境〉〈星痕纪元〉等篇章。",
+      "《碎界》的世界：常理与地温退潮，先民打下界芯切离病重的大地抛入虚空。没人是这片大地上的主角——认识断脉封界的由来、碎界树，以及〈风雪过境〉〈星痕纪元〉等篇章。",
     sections: [
       {
         id: "shattering",
@@ -779,7 +695,7 @@ const zhCN: PagesCopy = {
         id: "ensemble",
         heading: "在绝境里交错的脚步",
         body: [
-          "没有天选的救世主站在世界中心，也没有谁能替所有人做决定。二十年后，被封盖的碎界孤岛与断裂的主大陆双双耗尽生机；为了让身边的人活过眼前的冬天，凡人探索队不得不踏上虚空边缘，试图寻找界芯、重新接通失联的道路。",
+          "没人是这片大地上的主角，也没有谁能替所有人做决定。二十年后，被封盖的碎界孤岛与断裂的主大陆双双耗尽生机；为了让身边的人活过眼前的冬天，凡人探索队不得不踏上虚空边缘，试图寻找界芯、重新接通失联的道路。",
           "留守北山风口捡回活人的白衣女子、在暗处斩断浮桥阻止拔芯的冷酷刺客、被聚落连地切走的毒弓射手、以血肉接下火种的南方先锋，以及靠笔尖沙沙声对抗遗忘的无手学者——当各自的路在碎界撞上，没有人能置身事外。",
         ],
       },
@@ -988,16 +904,9 @@ const en: PagesCopy = {
     home: "Home",
     explore: "Explore",
     profile: "Full profile",
-    story: "Story",
-    style: "Combat style",
-    skills: "Skills",
-    passives: "Passives",
-    passivesNote: "Active from the start, all match long.",
-    core: "Core skills",
-    coreNote: "Unlock with in-match levels and stay on the skill bar.",
-    ultimate: "Ultimate",
-    cards: "Card skills",
-    cardsNote: "Cast by drawing and playing the matching skill card.",
+    biography: "Life & Journey",
+    notes: "Traits & Habits",
+    episodes: "Small Moments",
     chapter: "Appears in",
     others: "Other characters",
     more: "Read more: ",
@@ -1011,187 +920,154 @@ const en: PagesCopy = {
   characters: {
     title: "Characters",
     description:
-      "Meet the five characters of Shattered Realms — Hakuto, Dark Shadow, Sekien, Aoiro and Kaijin: their stories, where their roads cross, and how they fight.",
+      "Meet the five characters of Shattered Realms — Hakuto, Dark Shadow, Sekien, Aoiro and Kaijin: their lives, everyday habits, and small moments along the road.",
   },
   character: {
     hakuto: {
       title: "Hakuto, Bloom of the Snowbound Realm",
       description:
-        "Hakuto is a companion in Snowstorm's Passage: a woman in white guarding a mountain bloom and locking down foes with frost. Story, combat style and skills.",
+        "Hakuto, Bloom of the Snowbound Realm: the white-clad woman keeping vigil by a lone white flower on the northern pass — her story, habits, and quiet moments.",
       titles: "Bloom of the Snowbound Realm · Saint of Frostlight · Warden of the Silver Garden",
       quote: "Snow-boned, ice-graced — pure beyond blemish.",
-      role: "Control · Frost backline caster",
-      style: [
-        "A backline caster built on EP. Her basic attacks and skills stack frost on enemies, and a full stack turns into freeze — so from the back row she can shut down the routes the other side wants to take.",
-        "She also carries healing, cleansing and crystal shields. The more EP she spends, the stronger they get, keeping the front line standing longer.",
+      role: "Keeper of the Northern Pass",
+      biography: [
+        "More than twenty years of mountain-sealing blizzards have pressed the north into dead silence, yet the windswept hollow she tends keeps a small ring of snowless sky. Adults in Frostsill Village speak of her in hushed awe and wariness as the old woman of the white flower; she pays no mind to whatever name people give her, offers no grand speeches, and simply walks out barefoot across the black ice whenever someone collapses on the ridge — carrying anyone with warmth still in their chest back to her hollow.",
+        "Snow and ice have always been her element: even after crossing thick peat smoke and knee-deep drifts, her white hem never takes a speck of mud. Years of living alone in the uninhabited northern peaks, however, left her completely blind to social pleasantries and polite indirection — she reckons only the plain tally of life and death in front of her, cannot remember where she came from, and catches only scattered glimpses of an unfamiliar stone city whenever she looks toward the deep ice.",
       ],
-      passives: [
-        { name: "Frostbarb", text: "Every basic attack that lands stacks frost, and regularly adds true damage based on her current EP." },
-        { name: "Pure as Frost", text: "The first time her HP falls into danger, she gains an ice shield; when it breaks, frost bursts over the enemies around her." },
+      notes: [
+        { label: "Abode", text: "A narrow ring of clear sky in a northern mountain hollow, where an unfading white crabapple bloom grows out of black ice." },
+        { label: "Manner & Voice", text: "Clean and blunt in speech; she never plays along with nicknames, misses polite subtext entirely, and acts before bothering to look up." },
+        { label: "Presence", text: "Barefoot with silver-white frost ornaments and no physical weapon; fine frost-mist trails around her wherever she steps." },
+        { label: "Stubborn Habit", text: "Indifferent to being treated as a spirit or an outsider, yet unable to leave anyone still breathing out in the snow." },
       ],
-      core: [
-        { level: 1, name: "Blizzard Approaches", text: "Deals magic damage over an area, applies frost and lays down snow for a short while." },
-        { level: 3, name: "Crabapple Bloom", text: "Cleanses debuffs from allies in an area (herself included) and heals them; the more EP spent, the bigger the heal." },
+      episodes: [
         {
-          level: 5,
-          name: "Eternal Frost",
-          text: "Turns a wide field into a frozen garden that keeps dealing damage and stacking frost for several turns; enemies who reach a full stack freeze and take a heavy hit.",
+          title: "Knowing footsteps on the ridge without looking up",
+          text: "When an expedition from afar crunched up the northern ridge, she was crouching by the black ice wiping crusted snow from a half-frozen elder's mouth. Footsteps approached for a long stretch, yet she neither looked up nor paused her hands until the man was settled — only then brushing off ice dust to ask calmly whether they had come to watch him stop breathing. Nothing crosses the snowbound pass without her hearing it.",
         },
-      ],
-      cards: [
-        { name: "Crystal Guard", text: "Shields herself or an ally; choosing an ally shields both of them at once." },
-        { name: "Frostfang Lance", text: "Fires a piercing ice lance in one direction, dealing frost magic damage and frost to every enemy in its path." },
-        { name: "White Lotus Hymn", text: "Instantly heals an ally or herself; both her remaining EP and the EP spent make the heal bigger." },
+        {
+          title: "Tears and snot on an unstained hem",
+          text: "She walks through blizzards without soot or slush ever touching her robe. Yet on a storm night when an eight-year-old orphan from Frostsill Village bolted barefoot out the gate, scraped his chin, and threw himself sobbing into her arms — smearing tears and runny snot all across her white skirt — she did not flinch once, kneeling in the drift to wrap him tight inside her wide sleeve while murmuring, half to herself, \"This time, I held on.\"",
+        },
       ],
     },
     shadow: {
       title: "Dark Shadow, Lord of Shadows",
       description:
-        "Dark Shadow is a lone assassin roaming blizzards and star-ruins in Shattered Realms, severing realm crossings and harvesting foes with erosion and shadows.",
+        "Dark Shadow, Lord of Shadows: a solitary assassin who returned from beyond the rift and severs bridges from the dark — his habits, reputation, and sightings.",
       titles: "Lord of Shadows · Walker of the Eternal Night · The Ever-Following Shade",
       quote: "All that lies behind the light is my dominion.",
-      role: "Shadow sovereign · Dark-control assassin",
-      style: [
-        "An assassin built around erosion and shadows. His dark attacks build up an enemy's erosion, and once it runs deep enough a shadow clings to that enemy's back. Striking inside his own shadow domain deepens the erosion faster.",
-        "His finisher is All Shadows as One: he harvests every shadow on the field for a single executing blow. High mobility and crit, low defence and HP — he dives in, harvests and gets out.",
+      role: "Survivor of the Rift",
+      biography: [
+        "No one has seen the expression beneath his hood, and no settlement has ever traced where he came from. Rumor holds only that he walked alone into a rift from which no ordinary person returns — and walked back out alive. Since then he has become the last silhouette anyone across the fragments wants to meet: wherever a floating bridge goes up or hands reach toward a realm core, an extra shadow belonging to nobody may already be waiting.",
+        "He joins no faction and wastes almost no breath on the living. To him, explanation and argument change nothing: expeditions and villages gambling their lives on the winter ahead will not turn back for words, so a clean stroke is all that remains. Whether people curse him as cold-blooded or hunt him as a mortal enemy, he neither defends himself nor looks back.",
       ],
-      passives: [
-        { name: "Like a Shadow", text: "Moving toward a nearby target costs far less AP." },
-        { name: "Fall into Darkness", text: "When a dark attack fills a target's erosion, it takes heavy erosion damage at once; a survivor left on low HP is executed." },
+      notes: [
+        { label: "Whereabouts", text: "Stays in no town; slips past realm seals inside travelers' or hunters' shadows, moving silently between northern snowfields and star-ruins." },
+        { label: "Conduct", text: "Ruthlessly practical and unsentimental; never spares empty words or hesitates when a crossing has to be cut." },
+        { label: "Gear & Silhouette", text: "A pitch-dark hooded cloak and a pair of reverse-gripped curved daggers, trailed faintly by a second shadow half a beat behind his own." },
+        { label: "Distance Kept", text: "Shuns glaring bonfires and crowded hearths, watching from unlit corners and never letting the living within three paces." },
       ],
-      core: [
-        { level: 1, name: "Shadow Blade", text: "Throws two short blades in one direction; they hit harder against a target carrying a shadow." },
+      episodes: [
         {
-          level: 3,
-          name: "Eternal Erosion",
-          text: "Unfurls a shadow domain around him that grows every turn. Enemies it touches are eroded and slowed, deep erosion grows a shadow on their backs, and attacks on targets inside the domain erode them further.",
+          title: "The ninth shadow beside the peat hearth",
+          text: "After two days lost on the mountain, a northern hunter dragged a frozen deer home alone, and eight villagers gathered round the peat hearth that night for broth. When someone tossed deer tallow onto the coals and the flame leapt high, nine tall shadows stretched across the wall — and as the hunter leaned down to set his bowl aside, that extra shadow stood rigid for half a breath before sinking half a beat late. By dawn, when the embers went cold, the passenger who had borrowed his shadow past the wind-gap was gone.",
         },
-        { level: 5, name: "All Shadows as One", text: "Cast inside his domain: harvests every shadow in it, drags the target to the centre and lands an erosion strike that grows with each shadow taken." },
-      ],
-      cards: [
-        { name: "Return to Shadow", text: "Leaves a shadow where he stands and greatly raises his speed; casting again while it lasts brings him straight back." },
-        { name: "Shadow Resonance", text: "For this turn, sharply raises his attack and skill damage and doubles the erosion he applies." },
-        { name: "Shadow Strike", text: "Slips behind a target in range for a guaranteed critical backstab that leaves it afraid." },
+        {
+          title: "Never staying for a second question",
+          text: "Cornered expeditions at a cliff's edge often demand to know what he saw beyond the rift or why he insists on cutting off the living. He never answers straight and never debates right or wrong with people about to fall; before a second question leaves their throat, his cloak has already sunk into the dark underfoot, leaving only twin gleams of steel across bridge-ropes.",
+        },
       ],
     },
     sekien: {
       title: "Sekien, Son of the Blazing Sun",
       description:
-        "Sekien is the Shattered Realms vanguard who fights with a living flame core: bow and sword, banked Ember, a phoenix rebirth. His story, style and skills.",
+        "Sekien, Son of the Blazing Sun: the loud, fiery vanguard guarding the warm southern glow — his temperament, habits, and everyday moments beside the flames.",
       titles: "Son of the Blazing Sun · Fierce Sun of the Crimson Sky · The Everburning Flame",
       quote: "This fire is no spell — it is my flesh and blood.",
-      role: "Damage · Embodied-flame vanguard",
-      style: [
-        "He wields no mana but a literal flame core, and the resource he burns in a fight is Flame. In bow form he sets fires from afar and every arrow banks Ember, which he rekindles into Flame on turns he holds his fire; with Flame to spare he switches to sword form for close-range burst.",
-        "Fire and scorched ground are his home turf: he recovers faster standing on them, and enemies caught in them suffer more. On the brink of death he becomes a phoenix, burning all his Flame to reforge his flesh.",
+      role: "Vanguard of the Southern Glow",
+      biography: [
+        "Across the southern horizon hangs an unsetting red-gold glow, and though people call him the Son of the Blazing Sun in awe, he shrugs the title off — talk of divine lineage rings hollow when the fire inside him is no borrowed conjuring, only real weight taken into his own flesh and blood. For as long as that heat burns in his chest, someone has to swing a blade first and cut an opening through whatever dark or frost lies ahead.",
+        "Direct as a hot gale, loud-voiced, and wearing every like and dislike on his face, he has no patience for veiled probing or cold scheming, and even less for watching people huddle in silence. He looks endlessly brash — striking first and talking second — yet when a hard fight drains him and he sits alone catching his breath, the living flame flickering at the tips of his red hair drops noticeably low, betraying a fatigue he refuses to name aloud.",
       ],
-      passives: [
-        { name: "Flame Core Resonance", text: "His flame takes a sword or bow form: in sword form his melee damage grows with Flame; in bow form every shot banks Ember." },
-        { name: "Rekindle", text: "On turns he doesn't attack, part of his Ember turns back into Flame, doubled on fire or scorched ground; a fire kill restores Flame at once." },
-        {
-          name: "Phoenix Rebirth",
-          text: "A fatal blow with enough Flame leaves him clinging to life as a phoenix, scorching the ground around him; his Flame becomes a barrier, and once it fills again he is reborn.",
-        },
+      notes: [
+        { label: "Post", text: "Stationed along the south's undying warm glow, always pushing to take the vanguard wherever the cold bites hardest and light runs thin." },
+        { label: "Temper & Voice", text: "Booming voice, quick temper that clears just as fast, and plain-spoken to the end; nothing rattles him more than a room or camp falling dead silent." },
+        { label: "Appearance", text: "Spiky crimson hair whose tips burn with real flame that sinks lower when he is spent; shuns heavy plate in favor of a scorch-proof leather vest." },
+        { label: "Likes & Dislikes", text: "Loves hot broth, roasted meat, and noisy campfires; hates damp gloom and cold-blooded arithmetic that treats companions as expendable." },
       ],
-      core: [
-        { level: 1, name: "Flame Core Morph", text: "Switches between bow and sword form." },
-        { level: 1, name: "Blazing Starlance", text: "Fires a giant arrow in one direction that pierces every enemy in line without losing damage, leaving scorched ground behind." },
+      episodes: [
         {
-          level: 3,
-          name: "Flame Blade Descent",
-          text: "Forges a flame sword and locks him into sword form for a few turns, greatly boosting melee damage and crits; sword-qi reaches a second tile and sets enemies and ground alight.",
+          title: "Dreading a campfire that goes quiet",
+          text: "First to charge into battle by day, he turns restless whenever camp is pitched, dragging anyone nearby into idle chatter — complaining that the hardtack could crack a tooth or the fire needs more wood, and carrying his bowl right over to sit beside whoever stays quiet. Those who travel with him long enough realize he isn't showing off; he simply cannot bear a camp so still it feels devoid of the living.",
         },
         {
-          level: 5,
-          name: "Phoenix Ascension",
-          text: "Looses a phoenix that pierces the whole field, burning more Flame and hitting harder the farther it flies; it scorches the impact and stuns the first enemy hit — at the price of revealing where he stands.",
+          title: "When the hair-flame burns low",
+          text: "People assume his energy has no bottom, seldom noticing how after every grueling skirmish he slips behind a windbreak to sit by himself for a while. There the loud voice stops: he holds palms scarred with old burns over faint embers while the unruly fire at his hair-tips quietly sinks an inch — until his breath steadies, he slaps the dust off his trousers, and walks back into the crowd grinning.",
         },
-      ],
-      cards: [
-        { name: "Heaven's Meteors", text: "Calls meteors onto an area, adding burn and banking Ember." },
-        { name: "Flame Rain", text: "Looses a volley of fire arrows spread across the enemies in range; enemies standing on fire or scorched ground burn longer." },
-        { name: "Ember Reclaim", text: "After briefly charging, turns all his Ember into Flame — instantly if he stands on fire or scorched ground." },
       ],
     },
     aoiro: {
       title: "Aoiro, Star-Devouring Bramble",
       description:
-        "Aoiro is the archer of Shattered Realms who walks one stretch of the Age of Starmarks: neurotoxin to the brink, vines to cut off escape, then rapid fire.",
+        "Aoiro, Star-Devouring Briar: a sharp-tongued archer bound to toxic vines after her settlement cut her adrift — her background, habits, and hard edges.",
       titles: "Star-Devouring Bramble · Castaway of the Seedbed · The Verdant Calamity",
       quote: "I was the offering they cast away.",
-      role: "Sustained DPS · Venom neuro-control archer",
-      style: [
-        "An archer built around neurotoxin. Her venom arrows stack it on enemies; each stage it climbs adds a heavier debuff, and at the brink it detonates as Neural Collapse.",
-        "She grows vine fields to cut off escape routes, and can enter rapid-fire mode to pour out her whole hand as free basic attacks.",
+      role: "Hired Guide & Archer",
+      biography: [
+        "When the blight crept inward years ago, the settlement she called home saved itself without ceremony by severing her and the poisoned waste beneath her straight into the void. Surviving through symbiosis with the Star-Devouring Bramble rooted in her veins taught her everything she needed to know about the fragments: bare promises won't buy half a moldy ration, and only the longbow in her grip, a settled fee, and an open line of retreat count.",
+        "Sharp-tongued and quick to suspect, she sizes people up by whether they would shove the person beside them backward when trouble hits. The more someone preaches \"for the greater good\" or \"we're all family,\" the more her stomach turns. When hired to guide, she nails down pay, hazard stoppage rates, and boundaries word by word up front — owing nobody a favor and letting no employer decide on her behalf.",
       ],
-      passives: [
+      notes: [
+        { label: "Origin & Mark", text: "Crawled out of a blighted seedbed cast off by her own settlement; thorny green vines twine symbiotically round her limbs, leaving ordinary herbs and venoms powerless against her." },
+        { label: "Way of Speaking", text: "Barbed, unsparing, and razor-sharp with accounts; cuts through lofty speeches with a cold laugh and never saves anyone's face." },
+        { label: "Belongings", text: "A longbow braided from living brambles and vines, paired with arrows steeped in neurotoxin; nobody else is ever allowed to touch her quiver." },
+        { label: "Code & Taboo", text: "Not a copper short on the agreed fee, and not one living person casually written off on withdrawal; she despises anyone who dresses up abandonment as the greater good." },
+      ],
+      episodes: [
         {
-          name: "Rapid-fire",
-          text: "In rapid-fire, every card in her hand briefly becomes a free Green-Thorn Shot: each card she spends is one basic attack, and unused cards come back when the turn ends.",
+          title: "Settling the walk-away price before the first step",
+          text: "Hired to lead an outside party across the border of charred woods and star-ruins, she skipped every pleasantry and ticked off on her fingers the base fee, scouting surcharge, and exact rate for mid-route detours — adding flatly, \"If it comes to throwing people behind to buy time, don't expect me to cover your rear.\" Her words were the ugliest in camp, yet on every treacherous stretch her poisoned arrow was always the first pinned on ambushers along the retreat.",
         },
-        { name: "Toxic Perception", text: "She recovers EP each time an enemy's neurotoxin climbs a stage; the first Neural Collapse each turn makes her next skill cost less AP." },
-      ],
-      core: [
-        { level: 1, name: "Neural Overload", text: "Charges her next basic attack: it cannot miss, fires several arrows at once and applies double neurotoxin." },
-        { level: 3, name: "Neural Blockade", text: "Deals poison damage to one target and applies a heavy dose of neurotoxin; if the venom runs deep enough, its damage over time ticks at once." },
-        { level: 5, name: "Star-Devouring Overload", text: "Trades a permanent cost for a burst: she enters rapid-fire at once with greatly extended range until the turn ends." },
-      ],
-      cards: [
-        { name: "Parasitic Spread", text: "Grows a vine field over an area; enemies inside take poison damage and are rooted in place." },
-        { name: "Venom Pierce", text: "Fires a piercing thorn bolt in one direction; every vine tile it crosses adds more neurotoxin." },
         {
-          name: "Thorn Resonance",
-          text: "Enters resonance: hitting a target near vines makes the vines spread, and striking a vine-bound enemy resonates to the vine-bound enemies around it.",
+          title: "Mocking that battered journal",
+          text: "Watching Kaijin scratch away in his chain-bound journal at every halt and march, she never misses a chance to roll her eyes and ask which ghost he expects to read that wreck of a book once this rotten world empties out. For all her jeering, on night watches when cold gusts scatter his loose corners, she has never once swept those worn pages into the fire.",
         },
       ],
     },
     kaijin: {
       title: "Kaijin, Recorder of the Final Page",
       description:
-        "Kaijin is a traveling chronicler in Age of Starmarks: he summons faceless Remnants, spreads sight-blocking grey mist, and swaps places with phantoms.",
+        "Kaijin, Recorder of the Final Page: a handless scholar who lost his past to the rift and chronicles every small trace in grey mist — his life and quirks.",
       titles: "Recorder of the Final Page · The Untouching Hand · Proofreader of Ashen History",
       quote: "The scratch of a pen is my only proof that I still exist.",
-      role: "Utility control · Visual denial and summon repositioning",
-      style: [
-        "A control-oriented chronicler built around Remnants and Stability. His basic attack, Ashen Stroke, restores Stability to a random non-full allied Remnant in range whenever he strikes; rather than forcing head-on brawls, he summons faceless phantoms to claim key tiles and act as remote anchors for his skills.",
-        "He can unfurl Fading Domains that strip buffs and hinder enemy movement, or lay wide banks of grey fog that sever line of sight — and when pressured up close, instantly trade places with an active Remnant and slip unseen into the mist.",
+      role: "Chained-Journal Chronicler",
+      biography: [
+        "He can no longer recall his birth name, his parents' faces, or what vow he made before stepping into the rift. Everything below both elbows vanished into nothingness, leaving him unable to feel the warmth of a cup or the bite of blowing snow — relying solely on the dry scratch of an ink brush across coarse paper to verify, again and again, that he still remains in the world.",
+        "In bearing he keeps the gentle restraint of an old-world scholar, unhurried and courteous in speech, yet beneath it lies a near-obsessive dread of erasure. Whenever companions trade petty bickering, grumble over bitter rations, or misremember a fork in the trail, his mist-formed fingers dip into ink at once — carefully distinguishing eyewitness fact, secondhand hearsay, and his own conjecture, and respecting anyone's refusal to be written down, asking only that proof of living people not slip away unmarked.",
       ],
-      passives: [
-        {
-          name: "Resonant Echoes",
-          text: "Maintains several Remnants on the field. Remnants have no HP; instead they rely on Stability scaled from Kaijin's max EP and inherit his combat stats, losing Stability whenever hit or after acting and vanishing once it runs out.",
-        },
+      notes: [
+        { label: "Form & Sensation", text: "A low hood shading all but a pale jaw, an ink-wash robe fraying continually into smoke, and rolling grey mist shaping fingers below his absent elbows to hold brush and page." },
+        { label: "Mannerisms", text: "Polite and measured; often pauses mid-sentence to flip back and check whether he misrecorded a detail, remembering trivial things best of all." },
+        { label: "Belongings", text: "A heavy leather journal bound at his waist in thick black iron chains and an ink brush — its first two pages locked shut, forcing him to check the third even for his own name." },
+        { label: "Fixation", text: "Fond of the rustle of turning leaves and the scent of old pine-soot ink; ignores rise-and-fall epics in favor of preserving a single ordinary remark or habit." },
       ],
-      core: [
-        { level: 1, name: "Remnant Inscription", text: "Summons a Remnant onto an empty tile in range; cannot be cast while at the field limit." },
+      episodes: [
         {
-          level: 3,
-          name: "Fading Edge",
-          text: "Anchors on Kaijin or an allied Remnant to lay a Fading Domain: enemies inside face hindered movement and lose random buffs at turn start, while allied Remnants inside deal increased damage, stacking where domains overlap.",
+          title: "Allow me to check the third page first",
+          text: "Asked his name by someone traveling with him for the first time, he always gives a courteous nod, unfastens the iron chain at his waist without hurry, turns the heavy journal to its third page with long mist-formed fingers, and glances down before answering gently: \"There. Let us go, before the mist thins.\" Nobody asks whose name was originally written on the two locked pages in front.",
         },
         {
-          level: 5,
-          name: "Convergence of Echoes",
-          text: "Anchors on Kaijin or an allied Remnant to pull nearby enemies inward and silence them, restore Stability to all allied Remnants, and gather them onto open tiles around the anchor.",
+          title: "Recording who complained the pine-soot ink tasted bitter",
+          text: "People assume a chronicler ought to record world-shaking events, yet anyone peeking at his leaves finds them filled with whose bootlace always knots backward, who got pine-soot ink on their mouth sneaking hardtack and cursed the bitterness, or who swore into a mountain gust. Great figures have stone steles to remember them, he explains calmly; it is these small frayed edges, blown away the moment you turn your head, that vanish for good unless someone writes them down now.",
         },
-      ],
-      cards: [
-        {
-          name: "Shifted Smoke",
-          text: "Instantly swaps places with a chosen allied Remnant; Kaijin becomes Hidden until his next turn begins so enemy targeted skills cannot select him, while the swapped Remnant restores Stability.",
-        },
-        {
-          name: "Ashen Footnote",
-          text: "Anchors on Kaijin or an allied Remnant to lay wide grey fog that blocks single-target line of sight across its interior and makes targets along its edge harder to hit.",
-        },
-        { name: "Unfinished Continuance", text: "Heals Kaijin based on the combined Stability of all allied Remnants on the field, then restores a chosen Remnant to full Stability." },
       ],
     },
   },
   world: {
     title: "The World: the Shattering and the Shattered Realms Tree",
     description:
-      "The world of Shattered Realms: fading warmth, severed ley lines, and fragments cast into the void. Explore the Shattering and the Shattered Realms Tree.",
+      "The world of Shattered Realms: fading warmth, severed ley lines, and drifting void fragments where no one is the chosen hero — plus the Shattered Realms Tree.",
     sections: [
       {
         id: "shattering",
@@ -1205,7 +1081,7 @@ const en: PagesCopy = {
         id: "ensemble",
         heading: "Footsteps crossing at the brink",
         body: [
-          "No chosen savior stands at the center of this world, and nobody gets to decide for everyone else. Twenty years on, the sealed island fragments and the severed mainland have both spent the last of their strength; simply to get the people beside them through another winter, mortal expeditions step out onto the edge of the void in search of realm cores and lost roads.",
+          "No one is the chosen hero of this land, and nobody gets to decide for everyone else. Twenty years on, the sealed island fragments and the severed mainland have both spent the last of their strength; simply to get the people beside them through another winter, mortal expeditions step out onto the edge of the void in search of realm cores and lost roads.",
           "A woman in white hauling the living back to a windswept mountain hollow, a cold assassin cutting down floating bridges from the dark, a venom-bow archer severed away with her blighted land, a southern vanguard carrying fire in his own flesh, and a handless scholar fighting oblivion through the scratch of an ink brush — when their roads collide across the fragments, nobody stands aside.",
         ],
       },
@@ -1414,16 +1290,9 @@ const ja: PagesCopy = {
     home: "ホーム",
     explore: "もっと知る",
     profile: "詳しく見る",
-    story: "物語",
-    style: "戦い方",
-    skills: "スキル",
-    passives: "パッシブ",
-    passivesNote: "最初から常に効果を発揮します。",
-    core: "コアスキル",
-    coreNote: "対戦中のレベルで解放され、スキルバーに常駐します。",
-    ultimate: "アルティメット",
-    cards: "カードスキル",
-    cardsNote: "対応するスキルカードを引いて使うと発動します。",
+    biography: "生い立ちと歩み",
+    notes: "人となりと日常",
+    episodes: "ささやかな挿話",
     chapter: "登場する章",
     others: "ほかのキャラクター",
     more: "関連ページ：",
@@ -1437,187 +1306,154 @@ const ja: PagesCopy = {
   characters: {
     title: "キャラクター紹介",
     description:
-      "『砕界』の 5 人のキャラクター——白棠・暗影・赤焰・青蘿・灰燼。それぞれの境遇と執念、どの旅路で出会い、戦いで何を得意とするのかを紹介します。",
+      "『砕界』の 5 人のキャラクター——白棠・暗影・赤焰・青蘿・灰燼。それぞれの生い立ちと歩み、人となりや日常の癖、旅路のささやかな挿話を紹介します。",
   },
   character: {
     hakuto: {
       title: "白棠（雪境の棠）",
       description:
-        "白棠は『砕界』〈風雪の通り道〉の同行者。北山の風口で白い花を守り、雪に倒れた生者を拾い帰る白衣の女性で、氷霜と凍結で敵の進路を封じる後衛の術者。物語・戦い方・全スキルを紹介します。",
+        "白棠（雪境の棠）の人物誌。北山の風口で白い花を二十余年守り続ける白衣の女性——その歩み、飾り気のない話しぶり、風雪のなかのささやかな日常。",
       titles: "雪境の棠、霜華の聖女、白銀の庭園の守り手",
       quote: "雪の骨、氷の姿。白きこと、汚れひとつなく。",
-      role: "コントロール · 氷霜系の後衛",
-      style: [
-        "EP を土台に戦う後衛の術者。通常攻撃とスキルで敵に氷霜を重ね、重なりきると凍結に変わる。後方から相手の進路を封じられる。",
-        "治療・浄化・氷晶シールドも備える。EP を多く使うほど回復とシールドは厚くなり、前線の味方を長く支えられる。",
+      role: "北山の花守り",
+      biography: [
+        "二十余年にわたる封山の吹雪が北境を死のような静寂で覆い尽くすなか、彼女が守る北山の風口だけには、雪の落ちない小さな晴空がぽっかりと開いている。霜檻の村の大人たちは彼女を雪の奥に住む「白花婆さま」と呼んで畏れ、警戒もしているが、本人はどう呼ばれようと気にも留めず、大仰な道理を語ることもない。ただ吹雪の尾根で行き倒れた者がいれば、凍てついた黒氷を素足で踏みしめて出ていき、胸にまだ温もりの残る生者をひとりずつ山あいへ抱え帰るだけだ。",
+        "氷雪はもともと彼女にとって最も心地よい領分であり、泥炭の黒煙や膝まで埋まる雪原を歩いても、純白の裾には泥ひとつ付かない。ただ、人のいない北山で長く独り暮らしを続けてきたせいで、世間の社交辞令や遠回しな駆け引きにはまるで疎い——目の前の生き死にの勘定だけははっきりつけても、自分がどこから来たのかは思い出せず、氷原の奥を見つめたときにだけ、自分でも繋ぎ合わせられない古い石の街の残像がふとよぎる。",
       ],
-      passives: [
-        { name: "霜刺", text: "通常攻撃が当たるたびに氷霜を重ね、ときおり現在の EP に応じた確定ダメージを上乗せする。" },
-        { name: "氷清玉潔", text: "HP が初めて危険域に落ちたとき、氷晶シールドを得る。シールドが砕かれると、周囲の敵に氷霜が炸裂する。" },
+      notes: [
+        { label: "住まい", text: "北山の窪地に開けた三丈ほどの雪の降らない晴空の輪。黒氷の真ん中に、年中散らない一輪の白棠花が咲いている。" },
+        { label: "話しぶりと気質", text: "言葉は飾らず率直そのもの。あだ名で呼ばれても乗らず、世辞の裏も読めないまま、何かあれば顔も上げずにまず手を動かす。" },
+        { label: "佇まい", text: "素足に銀白の氷晶の足飾りをつけ、実体のある武器は持たない。身の回りにはいつも細かな霜霧が漂い、通り過ぎたあとに静かな冷気が降りる。" },
+        { label: "抜けない癖", text: "物の怪や異端扱いされても意に介さないくせに、息のある人間が雪に倒れていると放っておけず拾い帰ってしまう。" },
       ],
-      core: [
-        { level: 1, name: "風雪来たる", text: "範囲に魔法ダメージを与えて氷霜を付与し、しばらくのあいだ地面を雪氷に変える。" },
-        { level: 3, name: "白棠花開", text: "範囲内の味方（自分を含む）の弱体を浄化して HP を回復する。消費した EP が多いほど回復量も増える。" },
+      episodes: [
         {
-          level: 5,
-          name: "霜華永眠",
-          text: "広い大地を氷雪の庭園に変え、数ターンにわたってダメージと氷霜を重ねる。氷霜が重なりきった敵は凍結し、大きなダメージを受ける。",
+          title: "顔を上げずとも足音はわかる",
+          text: "よその探索隊が砕けた氷を踏んで北山の尾根へ登ってきたとき、彼女は黒氷のそばにしゃがみ、凍えかけた老人の口もとの雪を拭っていた。足音がずいぶん近づいても顔ひとつ上げず手も止めないまま、老人を寝かせてからようやく氷の粉を払って振り返り、「息が絶えるのを見届けに来たのか」と静かに尋ねた——吹雪に閉ざされた北山で、彼女の耳目を逃れられる足音はない。",
         },
-      ],
-      cards: [
-        { name: "氷晶守護", text: "自分か味方ひとりに氷晶シールドを付与する。味方を選ぶと、自分とその味方の両方にかかる。" },
-        { name: "寒鋒氷錐", text: "指定した方向へ貫通する氷錐を放ち、線上の敵すべてに氷霜魔法ダメージと氷霜を与える。" },
-        { name: "白蓮聖詠", text: "味方か自分を即座に治療する。残りの EP と消費した EP が多いほど回復量も増える。" },
+        {
+          title: "白い裾についた涙と鼻水",
+          text: "普段は雪原を歩いても煤ひとつ泥ひとつ裾に寄せつけない。けれど猛吹雪の夜、霜檻の村の八つになる孤児が裸足で戸を突き破って追いかけてきて、顎をすりむき泣きじゃくりながら胸に飛び込み、涙と鼻水を真っ白な長衣にこすりつけたときだけは少しも嫌がらず、雪窪に片膝をついて広い袖で子どもを固く包み込み、自分でも意味のわからないまま「今度は、抱きとめた」と小さく呟いた。",
+        },
       ],
     },
     shadow: {
       title: "暗影（影の君主）",
       description:
-        "暗影は『砕界』で風雪と星墟をひとり渡り歩くアサシン。裂け目の向こう側から生還し、闇から刃を振るって通り道を断つ。戦場では侵蝕と影で敵を刈り取る。物語・戦い方・全スキルを紹介します。",
+        "暗影（影の君主）の人物誌。影を借りて封界を抜け、裂け目の彼方から生還した独行のアサシン——その足取り、流儀、風雪に残る不気味な挿話。",
       titles: "影の君主、永夜の歩む者、影の如く付き従う者",
       quote: "光の裏側は、すべて我が国。",
-      role: "影の支配者 · 暗黒操作型アサシン",
-      style: [
-        "「侵蝕」と「影」を核とするアサシン。暗黒属性の攻撃で敵の侵蝕度を積み上げ、侵蝕が深まった敵の背後には影が貼りつく。自分の暗影領域の中で攻撃すると、侵蝕はさらに速く深まる。",
-        "とどめは〈万影帰一〉。戦場の影をすべて刈り取り、一撃で仕留める。機動力と会心は高いが、防御と HP は低い——飛び込み、刈り取り、退く戦い方だ。",
+      role: "裂け目の彼方からの生還者",
+      biography: [
+        "深くかぶったフードの下の素顔を見た者はなく、素性を掴めた集落もひとつとしてない。噂では、常人なら二度と戻れない砕界の裂け目へ単身で踏み込みながら、生きて引き返してきたのだという。それ以来、彼はどの砕界でも最も出くわしたくない影となった——浮橋が架けられ、界芯に手が伸びる場所には、いつの間にか誰のものでもない影がひとつ増えている。",
+        "どの勢力にも属さず、生きる者と言葉を交わすこともほとんどない。彼の目には、説明も言い争いも無意味に映っている——目の前の冬に命を賭けている探索隊や村人を言葉で引き留められるはずもなく、ならば刃を振るうときに迷わず断ち切るしかない。冷血と罵られ、生きる道を断つ宿敵と憎まれても、弁解ひとつせず振り返りもしない。",
       ],
-      passives: [
-        { name: "影の如く", text: "近くの対象へ向かって移動するとき、移動の AP 消費が大きく下がる。" },
-        { name: "闇への墜落", text: "暗黒属性の攻撃で対象の侵蝕度が満ちると、即座に大きな侵蝕ダメージを与える。生き残っても HP が少なければ、そのまま処刑する。" },
+      notes: [
+        { label: "足取り", text: "どの街にも留まらず、旅人や猟師の影を借りて封界を越え、北境の雪原と荒れ果てた星墟を音もなく渡り歩く。" },
+        { label: "流儀", text: "徹底して現実的かつ冷徹。余計な建前は口にせず、退路を断つべき局面で情に流されることもない。" },
+        { label: "携える物", text: "漆黒のフード付き長外套と、逆手に握る一対の湾刀。背後には本人より半拍遅れて動く影の輪郭がうっすらと浮かぶ。" },
+        { label: "距離と忌避", text: "眩しい烈火や人だかりの焚き火を避け、壁際や光の届かない死角から冷ややかに見据え、生者を三歩以内へ近づけない。" },
       ],
-      core: [
-        { level: 1, name: "影刃", text: "指定した方向へ短刃を二本放つ。影を背負った対象にはより大きなダメージを与える。" },
+      episodes: [
         {
-          level: 3,
-          name: "永夜侵蝕",
-          text: "自分を中心に、ターンごとに広がる暗影領域を展開する。触れた敵は侵蝕されて減速し、侵蝕が深まった敵の背後には影が生まれる。領域内の対象への攻撃は、さらに侵蝕を深める。",
+          title: "炉端の九つ目の影",
+          text: "北境の猟師が山で二日迷った末に凍った鹿をひとりで引きずって村へ戻り、その夜、八人が泥炭の炉を囲んで汁をすすっていた。誰かが鹿の脂を火へ投げ入れて炎が跳ね上がった瞬間、壁には細長い黒い影が九つ伸びていた——猟師が椀を置こうと身をかがめたとき、余分なひとつだけが一瞬まっすぐ立ち尽くし、半拍遅れて低く沈んだ。夜明けに熾火が冷えきったころ、風口を抜けるために影を借りていた客はもうどこにもいなかった。",
         },
-        { level: 5, name: "万影帰一", text: "自分の領域の中で使う。領域内の影をすべて刈り取って対象を中心へ引きずり込み、刈り取った影の数だけ強まる侵蝕の一撃を与える。" },
-      ],
-      cards: [
-        { name: "帰影", text: "その場に影を残し、速度を大きく上げる。持続中にもう一度使うと、その位置へ即座に戻る。" },
-        { name: "影蝕共鳴", text: "このターン、攻撃力とスキルダメージが大きく上がり、付与する侵蝕度が倍になる。" },
-        { name: "影襲", text: "射程内の対象の背後へ影で回り込み、確定会心の背刺しを与えて恐怖させる。" },
+        {
+          title: "二言目を待たない刃",
+          text: "断崖の縁で探索隊の行く手を塞ぐと、決まって「裂け目の向こうで何を見たのか」「なぜ生きている者の道を断つのか」と問い詰められる。彼はまともに答えず、死にゆく相手と正否を論じることもしない。二言目が口をつくより先に長外套は足もとの闇へ溶け、喉元と橋綱のあいだには二筋の冷たい刃光だけが残る。",
+        },
       ],
     },
     sekien: {
       title: "赤焰（炎陽の子）",
       description:
-        "赤焰は『砕界』で本物の炎核を操る先鋒。弓と剣の二形態で余燼をため、倒れても鳳凰となって燃え直る。物語・戦い方・全スキルを紹介します。",
+        "赤焰（炎陽の子）の人物誌。南方の暖光を守り、自らの血肉で消えぬ火種を引き受けた熱血の先鋒——その気質、暮らしの癖、野営でのささやかな挿話。",
       titles: "炎陽の子、赤天の烈日、永く燃ゆる焰",
       quote: "この火は術にあらず、我が血肉なり。",
-      role: "アタッカー · 実体を持つ炎の先鋒",
-      style: [
-        "彼が操るのは魔力ではなく、正真正銘の炎核。戦いで燃やす資源は烈焰だ。弓形態では遠くから火を放ち、射るたびに余燼をため、撃たなかったターンにそれを烈焰へ戻す。烈焰が十分にあれば剣形態に切り替え、近距離で一気に攻める。",
-        "火炎と焦土は彼の領分。その上に立てば回復が速まり、そこに囚われた敵はより大きな痛手を負う。死の淵では鳳凰と化し、烈焰を燃やし尽くして血肉を作り直す。",
+      role: "南方の暖光の先鋒",
+      biography: [
+        "南方の地平には、決して消えない紅と黄の暖光が低く垂れている。周囲は畏れを込めて彼を「炎陽の子」と呼ぶが、当人はそんな仰々しい肩書きを歯牙にもかけない——神の末裔などという呼び名は薄っぺらいし、胸に宿るこの火は外から借りた見世物ではなく、自らの血肉で引き受けた確かな重みだからだ。胸の火が燃えているかぎり、どれほど凍てつき暗くとも、まず剣を振るって道を開く役は誰かが買わねばならない。",
+        "気性は烈風のようにまっすぐで、声も大きく好き嫌いがそのまま顔に出る。遠回しな探り合いや駆け引きを嫌い、仲間が暗がりで黙り込んでいるのを見るのが何より耐えられない。普段はいつも力が有り余っているようにまず体から動くが、力を使い果たしてひとり座り込むときだけ、頭頂で跳ねる赤紅の髪の炎がふっと低く縮み、誰にもこぼさない疲労の色がほんの少しだけ覗く。",
       ],
-      passives: [
-        { name: "炎核共鳴", text: "炎は剣と弓、ふたつの形態をとる。剣形態では烈焰に応じて近接ダメージが上がり、弓形態では射るたびに余燼がたまる。" },
-        { name: "浴火再燃", text: "攻撃しなかったターンは余燼の一部が烈焰に戻る（火炎や焦土の上では倍）。火で敵を倒すと、即座に烈焰が回復する。" },
-        {
-          name: "浴火重生",
-          text: "烈焰が十分にあれば、致命傷を受けても踏みとどまり、鳳凰となって周囲を焦土に変える。燃え尽きた烈焰は障壁となり、烈焰が再び満ちると復活する。",
-        },
+      notes: [
+        { label: "持ち場", text: "南境の暖光が途切れない地に常駐し、寒風が最も厳しく明かりが足りない前線ほど真っ先に先陣へ立つ。" },
+        { label: "気質と口癖", text: "声は大きく、腹を立ててもすぐ晴れる。飾り気のない直球の物言いで、宿や野営がしんと静まり返るのを何より嫌がる。" },
+        { label: "佇まい", text: "逆立つ赤紅の短髪の毛先で本物の炎が揺らぎ、力を使い込むと火勢がひと回り小さくなる。重い鉄甲は着ず、火に強い革の胴衣を羽織るだけ。" },
+        { label: "好みと苦手", text: "熱い汁物と炙り肉、焚き火を囲む賑やかなざわめきが好き。湿った静けさや、仲間を勘定で駒にする冷たい計算が大嫌い。" },
       ],
-      core: [
-        { level: 1, name: "炎核変形", text: "弓形態と剣形態を切り替える。" },
-        { level: 1, name: "烈焰貫星", text: "指定した方向へ巨大な火矢を放ち、線上の敵を減衰なしで貫いて焦土を残す。" },
+      episodes: [
         {
-          level: 3,
-          name: "炎剣降臨",
-          text: "炎を長剣に凝らし、数ターンのあいだ剣形態に固定する。近接ダメージと会心が大きく上がり、剣気は二マス目まで届いて敵と地面を燃やす。",
+          title: "焚き火が静まるのが一番つらい",
+          text: "昼の戦いで真っ先に飛び出す彼も、ひと息つく時間になるとかえってじっとしていられない。干し飯が硬いだの火力が足りないだのと他愛もない話を次々に振り、誰かが黙って俯いていれば椀を手にしたまま隣へ詰め寄る。付き合いの長い者は知っている——目立ちたいのではなく、周囲に人の気配がないほど冷えきる静けさに耐えられないだけなのだと。",
         },
         {
-          level: 5,
-          name: "鳳焰天翔",
-          text: "戦場を端まで貫く火の鳳凰を放つ。遠くへ飛ぶほど烈焰を多く使い、威力も増す。着弾点は焦土となり、最初に当たった敵をスタンさせるが、引き換えに自分の位置も露見する。",
+          title: "ひと回り小さくなった髪の炎",
+          text: "誰もが彼を底なしの体力だと信じているが、苦しい戦いを終えるたびに風裏の隅でひとり腰を下ろす姿を気にかける者は少ない。そのあいだだけは大きな声も潜め、古い火傷跡だらけの手のひらをわずかな余熱にかざす。頭頂で勢いよく跳ねていた毛先の炎も静かに矮くなり——やがて火が戻ってくると、膝の灰を払って何事もなかったように笑いながら輪へ戻っていく。",
         },
-      ],
-      cards: [
-        { name: "天焚流星", text: "範囲に火の流星を呼び、火傷を与えて余燼をためる。" },
-        { name: "炎雨", text: "火矢を一度に何本も放ち、射程内の敵に振り分ける。火炎や焦土の上にいる敵は、火傷が長引く。" },
-        { name: "余燼回収", text: "短く力をためてから、すべての余燼を烈焰に変える。火炎や焦土の上ならその場で発動する。" },
       ],
     },
     aoiro: {
       title: "青蘿（星を喰らう荊）",
       description:
-        "青蘿は『砕界』〈星痕の紀元〉を一区間ともに往く射手。神経毒を臨界まで押し上げ、蔓で退路を塞ぎ、連射で爆ぜさせる。物語・戦い方・全スキルを紹介します。",
+        "青蘿（星を喰らう荊）の人物誌。集落に土地ごと切り離され、猛毒の荊棘と共生する毒弓の射手——その来歴、棘のある気質、道中のささやかな挿話。",
       titles: "星を喰らう荊棘、苗床の捨て子、翠緑の災厄",
       quote: "わたしは、捧げられて捨てられた子。",
-      role: "継続アタッカー · 猛毒と神経操作の射手",
-      style: [
-        "「神経毒」を核とする射手。毒矢で敵に神経毒を積み上げ、段階が上がるごとに重い弱体を重ね、臨界に達すると〈神経崩壊〉が炸裂する。",
-        "蔓の地形を育てて退路を塞ぎ、連射モードに入れば手札まるごとを無償の通常攻撃として撃ち込める。",
+      role: "雇われの道案内・射手",
+      biography: [
+        "かつて腐敗が広がったとき、彼女が暮らしていた集落は自分たちを守るため、迷いもなく彼女を毒に満ちた廃土ごと切り離し、虚空へ投げ捨てた。体に宿った星喰いの荊棘とともにどうにか生き延びて以来、彼女はこの砕界で口先だけの約束など黴びた干し飯ひとつにもならないことを骨身に刻んでいる——信じられるのは、手に握った長弓と、きちんと決めた報酬と、塞がれていない退路だけだ。",
+        "口は悪く猜疑心も強い。人を見るときは、いざという場面で誰を盾にして突き落とすかを最初に値踏みする。「大局のため」「みんな家族だ」といった体裁のいい言葉ほど吐き気がするという。雇われて同行するときは、報酬から途中で引き返すときの違約金、踏み込ませてはいけない線まで最初にすべて突きつけ、恩を借りることも誰かに勝手に決められることも決して許さない。",
       ],
-      passives: [
+      notes: [
+        { label: "出自と印", text: "集落に切り捨てられた猛毒の苗床から這い上がり、手足に共生する棘付きの青蔓を纏う。並の薬草や毒はまるで効かない。" },
+        { label: "話しぶり", text: "棘があり、人の痛いところを突く。勘定にはきわめて細かく、耳ざわりのいい正論を聞けば冷笑で遮り、誰にも花を持たせない。" },
+        { label: "携える物", text: "生きた荊棘と蔓を縒り合わせた長弓と、神経毒を染み込ませた矢。矢筒に触れさせる相手は誰ひとりいない。" },
+        { label: "流儀と禁忌", text: "約束した報酬は一銭たりとも欠かさせず、引き揚げる生者を勝手に勘定から消すことも許さない。「大局」を口実に捨て駒を作る者を最も憎む。" },
+      ],
+      episodes: [
         {
-          name: "連射",
-          text: "連射状態に入ると、手札が一時的に無償の青棘射撃になる。手札を一枚使うごとに通常攻撃一回となり、使わなかった手札はターン終了時に戻る。",
+          title: "出発の前にまず撤退料を決める",
+          text: "よその隊が焦林と星墟の境目を越える道案内を頼んだとき、隊長は気前のいい挨拶でも返ってくるつもりでいた。ところが彼女は指を折りながら案内料・偵察の手当て・予定外に迂回した場合の換算まで淀みなく並べ立て、最後に「本当に人を置いて逃げる段になったら、しんがりなんて当てにしないでよ」と言い放った。口は誰より悪かったが、危険な隘路に入るたび、退路の伏兵を最初に射抜いたのはいつも彼女の毒矢だった。",
         },
-        { name: "毒性感知", text: "敵の神経毒が段階を上げるたびに EP が回復する。毎ターン最初に敵が神経崩壊を起こすと、次のスキルの AP 消費が下がる。" },
-      ],
-      core: [
-        { level: 1, name: "神経過負荷", text: "次の通常攻撃を強化する。必ず命中し、一度に何本も矢を放ち、付与する神経毒も倍になる。" },
-        { level: 3, name: "神経遮断", text: "単体に毒ダメージを与え、神経毒を大量に付与する。毒が十分に深ければ、その場で継続ダメージが一回発生する。" },
-        { level: 5, name: "噬星過負荷", text: "永続の代償と引き換えに爆発力を得る。ターン終了まで、即座に連射モードに入り、射程も大きく伸びる。" },
-      ],
-      cards: [
-        { name: "寄生蔓延", text: "範囲に蔓の地形を育てる。範囲内の敵は毒ダメージを受け、その場に束縛される。" },
-        { name: "毒棘穿刺", text: "指定した方向へ貫通する荊棘の弾を放つ。蔓のマスを通り抜けるごとに、付与する神経毒が増える。" },
         {
-          name: "荊棘共鳴",
-          text: "共鳴状態に入る。蔓の近くの対象を攻撃すると蔓が広がり、蔓に囚われた敵を攻撃すると、周囲で同じく蔓に囚われた敵にも共鳴する。",
+          title: "ボロボロの日誌への冷やかし",
+          text: "灰燼が休む間も歩く間も鎖の日誌を広げてかさかさと書き続けているのを見て、彼女は決まって呆れたように笑い、「この腐った世の中が空っぽになったら、そのボロ帳面は幽霊にでも読ませるの」と憎まれ口を叩く。それでも夜番のときに冷たい風が紙の端をめくり散らすと、焚き火へ掃き入れてしまうような真似は一度もしたことがない。",
         },
       ],
     },
     kaijin: {
       title: "灰燼（末頁の記録者）",
       description:
-        "灰燼は『砕界』〈星痕の紀元〉に同行する記録者。顔のない失形者を召喚して要所を押さえ、視界を遮る灰霧と褪色領域を敷き、幻影と入れ替わって離脱する。物語・戦い方・全スキルを紹介します。",
+        "灰燼（末頁の記録者）の人物誌。両手と前半生の記憶を失い、灰霧で毛筆を執ってささやかな日常を書き留める学者——その歩み、癖、道中の挿話。",
       titles: "末頁の記録者、触れざる手、灰の史書の校訂者",
-      quote: "ペン先のかさかさという音だけが、私がまだ在ることの証だ。",
-      role: "機能型コントロール · 視界妨害と召喚による位置取り",
-      style: [
-        "「失形者」と「存在値」を軸に戦場を制する記録者。通常攻撃〈灰筆〉が敵に命中すると、射程内で存在値が満ちていない自陣の失形者から無作為に選ばれた個体の存在値を補う。正面からの力押しではなく、顔のない幻影を要所に立たせ、そこを遠隔スキルの起点として立ち回る。",
-        "強化を剥がし足取りを鈍らせる褪色領域や、視線を遮る広い灰霧を戦場に敷き詰めることができ、接近されても場の失形者と瞬時に位置を入れ替えて霧の中へ身を隠せる。",
+      quote: "筆先のかさかさという音だけが、私がまだ在ることの証だ。",
+      role: "鎖の日誌の記録者",
+      biography: [
+        "かつての本名も、両親の顔も、裂け目に足を踏み入れる前に立てた誓いも、もう思い出せない。両肘から先の肉体は跡形もなく失われ、杯の温もりも吹雪の冷たさも感じられない。粗い紙の上を毛筆が走るかさかさという音だけを耳に、自分がまだこの世にとどまっていることを幾度となく確かめている。",
+        "立ち居振る舞いは昔日の学者そのもので、語り口は穏やかで礼儀正しい。けれどその奥には、忘却への強迫観念にも似た焦りが潜んでいる。誰かが何気なく口喧嘩をしたり、干し飯の苦さに文句を言ったり、分かれ道を勘違いしたりするたび、灰霧で形づくった指先にすぐ墨を含ませて書き留める——自分の目で見たこと、人から聞いたこと、自らの推測をはっきりと書き分け、書かれたくないという相手の意向も受け入れたうえで、それでも生きた証がただこぼれ落ちてしまうのだけは食い止めようとしている。",
       ],
-      passives: [
-        {
-          name: "存在残響",
-          text: "場に複数の失形者を維持できる。失形者に HP はなく、灰燼の最大 EP に応じて決まる「存在値」で保たれ、灰燼の戦闘ステータスを受け継ぐ。被弾や行動のたびに存在値が減り、尽きると消散する。",
-        },
+      notes: [
+        { label: "佇まいと感触", text: "深くかぶったフードからのぞくのは蒼白い顎だけ。水墨の長衣の裾はたえず薄い煙になってほどけ、肘から先の欠けた肉体の代わりに、渦巻く灰霧が指を成して筆と紙を操る。" },
+        { label: "口癖と習慣", text: "物腰は丁寧で控えめ。話の途中でふと止まり、書き間違えていないか頁を戻って確かめることが多い。どうでもよい瑣末な出来事ほど細かく覚えている。" },
+        { label: "携える物", text: "腰に太い黒鉄の鎖で縛りつけた分厚い革表紙の日誌と、一本の毛筆——最初の二頁は固く鎖で封じられており、自分の名前を確かめるのにも三頁目から開かねばならない。" },
+        { label: "好みと執着", text: "頁をめくる微かな音と古い墨の匂いが好き。王朝の興亡や大仰な叙事詩には目をくれず、名もなき人が生きたひとことと小さな癖を残すことだけに執着している。" },
       ],
-      core: [
-        { level: 1, name: "失形模写", text: "射程内の空きマスに失形者を召喚して共に戦わせる。場の失形者が上限に達しているときは使えない。" },
+      episodes: [
         {
-          level: 3,
-          name: "褪色の縁",
-          text: "自分か自陣の失形者を起点に褪色領域を敷く。踏み入った敵は移動が重くなり、ターン開始時に有利な効果をランダムに失う。領域内の自陣の失形者は与えるダメージが増え、領域が重なると効果も重なる。",
+          title: "まず三頁目を開かせてほしい",
+          text: "初めて旅をともにする者から呼び名を尋ねられると、彼はいつも礼儀正しく頷き、慌てる素振りもなく腰の鉄鎖をほどく。灰霧で形づくった細い指で分厚い日誌を三頁目まで開き、そっと目を落としてから穏やかに答えるのだ。「よし、行こう。霧が薄れる前に」——固く封じられた最初の二頁に、もともと誰の名前が記されていたのかを尋ねた者はいない。",
         },
         {
-          level: 5,
-          name: "衆相帰巻",
-          text: "自分か自陣の失形者を起点に周囲の敵を引き寄せて沈黙させ、場にいる自陣の失形者すべての存在値を回復したうえで起点の近くへ集結させる。",
+          title: "松煙墨が苦いと言った記録",
+          text: "学者の記録なら天地を覆すような大事件ばかりだと思われがちだが、彼の紙面を開いてみると、並んでいるのは誰の靴紐がいつも裏返しの固結びになっているかとか、干し餅をこっそりつまみ食いして口元についた松煙墨を苦いとぼやいたのは誰かとか、風口で誰が悪態をついたかといったことばかりだ。偉い人には名を残す石碑がある、と彼は静かに言う。振り返った端から風にさらわれてしまうこうしたささやかな端切れこそ、今書き留めておかなければ、本当に誰も覚えていないままになるのだと。",
         },
-      ],
-      cards: [
-        {
-          name: "移形散霧",
-          text: "指定した自陣の失形者と瞬時に位置を入れ替える。灰燼は自分の次のターンが始まるまで隠密状態となって敵の対象指定スキルに選ばれなくなり、入れ替わった失形者は存在値を回復する。",
-        },
-        {
-          name: "灰幕脚注",
-          text: "自分か自陣の失形者を起点に広い灰霧を敷き、霧の内部を通る単体攻撃やスキルの視線を遮り、霧の端にいる対象への命中率を下げる。",
-        },
-        { name: "残頁続書", text: "場にいる自陣の失形者すべての存在値の合計に応じて灰燼の HP を回復し、指定した失形者の存在値を上限まで満たす。" },
       ],
     },
   },
   world: {
     title: "世界観：砕裂と砕界樹",
     description:
-      "『砕界』の世界。万物の地温と理が引き、先人は界芯を打ち込んで病んだ大地を虚空へ切り離した。中心に立つ者のいない世界——断脈と封界の由来、砕界樹、そして各章を紹介します。",
+      "『砕界』の世界。万物の地温と理が引き、先人は界芯を打ち込んで病んだ大地を虚空へ切り離した。この大地に選ばれた主人公などいない——断脈と封界の由来、砕界樹、そして各章を紹介します。",
     sections: [
       {
         id: "shattering",
@@ -1631,8 +1467,8 @@ const ja: PagesCopy = {
         id: "ensemble",
         heading: "極限で交差する足音",
         body: [
-          "選ばれた救世主が世界の中心に立つこともなければ、誰かひとりが全員の代わりに決断を下すこともない。二十年後、封じられた砕界の孤島も断ち切られた主大陸もともに生気を使い果たした。傍らにいる人を目の前の冬から生き延びさせるため、名もなき探索隊は虚空の縁へ踏み出し、界芯を探して途絶えた道を繋ぎ直そうとする。",
-          "北山の風口にとどまり生者を拾い帰る白衣の女性、闇から浮橋を斬り落として抜芯を阻む冷徹なアサシン、集落に土地ごと切り離された毒弓の射手、自らの血肉で火種を引き受けた南の先鋒、そして筆先のかさかさという音で忘却に抗う手なき学者——それぞれの道が砕界でぶつかるとき、誰も傍観者ではいられない。",
+          "この大地に選ばれた主人公などいない。誰かひとりが全員の代わりに決断を下すこともない。二十年後、封じられた砕界の孤島も断ち切られた主大陸もともに生気を使い果たした。傍らの人が目の前の冬を生き延びられるよう、名もなき探索隊は虚空の縁へ踏み出し、界芯を探して途絶えた道を繋ぎ直そうとする。",
+          "北山の風口にとどまり生者を拾い帰る白衣の女性、闇から浮橋を斬り落として抜芯を阻む冷徹なアサシン、集落に土地ごと切り離された毒弓の射手、自らの血肉で火種を引き受けた南方の先鋒、そして筆先のかさかさという音で忘却に抗う両手を失った学者——それぞれの道が砕界でぶつかるとき、誰も傍観者ではいられない。",
         ],
       },
       {
