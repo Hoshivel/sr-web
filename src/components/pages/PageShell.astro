@@ -142,7 +142,7 @@ const playHref = `${localizedPath(locale, "/")}#play`;
   .page__title--stagger[data-locale="en"] {
     font-size: clamp(
       0.75rem,
-      calc((min(100vw, var(--sr-maxw-narrow) + 2 * var(--sr-gutter)) - 2 * var(--sr-gutter)) / 20.8),
+      calc((min(100vw, var(--sr-maxw-narrow) + 2 * var(--sr-gutter)) - 2 * var(--sr-gutter)) / 25.2),
       2.35rem
     );
   }
@@ -155,6 +155,17 @@ const playHref = `${localizedPath(locale, "/")}#play`;
   }
   .page__title--stagger[data-locale="en"] .page__title-b {
     margin-inline-start: 1.25em;
+  }
+  @media (max-width: 679px) {
+    .page__title--stagger[data-locale="en"] {
+      font-size: clamp(1.35rem, 5.2vw, 1.95rem);
+    }
+    .page__title--stagger[data-locale="en"] .page__title-a,
+    .page__title--stagger[data-locale="en"] .page__title-b {
+      white-space: normal;
+      text-wrap: balance;
+      margin-inline-start: 0;
+    }
   }
   .page__lead {
     margin-top: var(--sr-space-6);

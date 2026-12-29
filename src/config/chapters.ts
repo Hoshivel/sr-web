@@ -9,7 +9,7 @@
   dictionary under `theme.<id>.*`.
 */
 
-export type ChapterStatus = "root" | "live" | "soon";
+export type ChapterStatus = "root" | "live" | "unlock" | "soon";
 
 export interface Chapter {
   id: "shattered" | "snowpass" | "starseal";
@@ -18,9 +18,9 @@ export interface Chapter {
   status: ChapterStatus;
 }
 
-// Three nodes: 碎界 ◈ (the origin and root) -> 風雪過境 ❄ (chapter one, live) -> 星痕紀元 ✶ (chapter two, coming).
+// Three nodes: 碎界 ◈ (the origin and root) -> 風雪過境 ❄ (chapter one, live) -> 星痕紀元 ✶ (chapter two, live after clearing Ch. 1 story).
 export const CHAPTERS: readonly Chapter[] = [
   { id: "shattered", glyph: "◈", accent: "#8fa9ff", status: "root" },
   { id: "snowpass", glyph: "❄", accent: "#7fd0ff", status: "live" },
-  { id: "starseal", glyph: "✶", accent: "#b48dff", status: "soon" },
+  { id: "starseal", glyph: "✶", accent: "#b48dff", status: "unlock" },
 ] as const;

@@ -17,6 +17,7 @@ const t = useTranslations(locale);
 const statusKey: Record<ChapterStatus, UIKey> = {
   root: "chapters.status.root",
   live: "chapters.status.live",
+  unlock: "chapters.status.unlock",
   soon: "chapters.status.soon",
 };
 const key = (field: "name" | "kicker" | "tagline" | "story") => `theme.${chapter.id}.${field}` as UIKey;

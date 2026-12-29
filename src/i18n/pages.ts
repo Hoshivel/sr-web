@@ -175,7 +175,7 @@ const zhHant: PagesCopy = {
         },
         {
           title: "白衣上的鼻涕與眼淚",
-          text: "她平素行走雪地一塵不染，連炭灰與雪泥都近不了衣擺。可霜檻村有個八歲孤兒在暴雪夜光腳撞門追出來，摔破下巴哭著撲進她懷裡，把整臉清鼻涕和眼淚全蹭在雪白長裙上時，她半點沒嫌棄，只半跪在雪窩裡把孩子死死裹進寬袖，低聲念了一句連自己都不明所以的「這一次，抱住了」。",
+          text: "她平素行走雪地一塵不染，連炭灰與雪泥都近不了衣擺。可霜檻村有個八歲孤兒在暴雪夜光腳撞門往柵欄外追人，摔破下巴仍死命要往風雪裡鑽，被她從後頭一把攔進懷裡後一邊哭喊著要她放開、一邊把整臉清鼻涕和眼淚全蹭在雪白衣襟上時，她半點沒嫌棄，只半跪在雪窩裡把孩子死死裹進寬袖，低聲念了一句連自己都不明所以的「這一次，抱住了」。",
         },
       ],
     },
@@ -317,7 +317,7 @@ const zhHant: PagesCopy = {
         id: "battlefield",
         heading: "戰場就是碎片",
         body: [
-          "在對局裡，碎裂的大地就是戰場本身。浮島之間隔著無法涉足的虛空深淵，想跨過去奇襲或撤離，就得在斷崖邊親手架起傳送門，或是就地築起高牆截斷退路。",
+          "在對局裡，碎裂的大地就是戰場本身。浮島之間隔著無法涉足的虛空深淵，想跨過去奇襲或撤離，可以借用場上既有的傳送門，或在斷崖邊親手架起新的傳送門；落腳到陸地後，也能就地築起高牆封路、截斷退路。",
           "冰雪、林草、河流與焦土都會隨技能即時改寫：烈焰能把林草燒成焦土、將冰雪融化為水；寒霜則能讓河面結冰成路、在敵人腳下凝結霜刺。",
         ],
       },
@@ -381,7 +381,7 @@ const zhHant: PagesCopy = {
         heading: "建造與傳送門",
         body: [
           "素材可以就地建造：橋、樓梯、牆、防禦工事、瞭望塔、路障、拒馬與篝火，各自改變通行、視野或攻防。篝火與拒馬不分敵我，放的位置要想清楚。",
-          "碎片之間隔著虛空。站在虛空邊緣，就能建起跨越虛空的傳送門，開出通往對岸的路。",
+          "碎片之間隔著虛空。除了場上原有的傳送門，站在虛空邊緣也能親手建起跨越虛空的傳送門，開出通往對岸的路。",
         ],
       },
       {
@@ -396,7 +396,7 @@ const zhHant: PagesCopy = {
         id: "victory",
         heading: "勝利條件",
         body: [
-          "多數對戰以消滅取勝；首領戰採用三人合作擊敗首領，自訂房間則可以自由選擇地圖與勝利條件。故事中的戰鬥一律採用消滅。",
+          "多數對戰以消滅取勝；自訂房間可自選地圖，並在消滅與佔領之間挑選勝利條件。生存僅適用於對戰 AI 的試煉，首領戰採用三人合作擊敗首領，故事中的戰鬥則一律採用消滅。",
           "3v3 中，生命歸零的角色會倒地待救治，相鄰的隊友可以把他救回來；全隊都倒下就落敗。",
         ],
         terms: [
@@ -504,7 +504,7 @@ const zhHant: PagesCopy = {
       {
         id: "chapters",
         q: "目前開放到哪一章？",
-        a: ["第一章〈風雪過境〉已經上線，第二章〈星痕紀元〉即將開放。"],
+        a: ["第一章〈風雪過境〉與第二章〈星痕紀元〉均已上線。新帳戶會先從第一章開始，完成第一章全部故事章節後即會解鎖第二章。"],
         link: "world",
       },
     ],
@@ -561,7 +561,7 @@ const zhCN: PagesCopy = {
         },
         {
           title: "白衣上的鼻涕与眼泪",
-          text: "她平素行走雪地一尘不染，连炭灰与雪泥都近不了衣摆。可霜槛村有个八岁孤儿在暴雪夜光脚撞门追出来，摔破下巴哭着扑进她怀里，把整脸清鼻涕和眼泪全蹭在雪白长裙上时，她半点没嫌弃，只半跪在雪窝里把孩子死死裹进宽袖，低声念了一句连自己都不明所以的「这一次，抱住了」。",
+          text: "她平素行走雪地一尘不染，连炭灰与雪泥都近不了衣摆。可霜槛村有个八岁孤儿在暴雪夜光脚撞门往栅栏外追人，摔破下巴仍死命要往风雪里钻，被她从后头一把拦进怀里后一边哭喊着要她放开、一边把整脸清鼻涕和眼泪全蹭在雪白衣襟上时，她半点没嫌弃，只半跪在雪窝里把孩子死死裹进宽袖，低声念了一句连自己都不明所以的「这一次，抱住了」。",
         },
       ],
     },
@@ -703,7 +703,7 @@ const zhCN: PagesCopy = {
         id: "battlefield",
         heading: "战场就是碎片",
         body: [
-          "在对局里，碎裂的大地就是战场本身。浮岛之间隔着无法涉足的虚空深渊，想跨过去奇袭或撤离，就得在断崖边亲手架起传送门，或是就地筑起高墙截断退路。",
+          "在对局里，碎裂的大地就是战场本身。浮岛之间隔着无法涉足的虚空深渊，想跨过去奇袭或撤离，可以借用场上既有的传送门，或在断崖边亲手架起新的传送门；落脚到陆地后，也能就地筑起高墙封路、截断退路。",
           "冰雪、林草、河流与焦土都会随技能即时改写：烈焰能把林草烧成焦土、将冰雪融化为水；寒霜则能让河面结冰成路、在敌人脚下凝结霜刺。",
         ],
       },
@@ -767,7 +767,7 @@ const zhCN: PagesCopy = {
         heading: "建造与传送门",
         body: [
           "素材可以就地建造：桥、楼梯、墙、防御工事、瞭望塔、路障、拒马与篝火，各自改变通行、视野或攻防。篝火与拒马不分敌我，放的位置要想清楚。",
-          "碎片之间隔着虚空。站在虚空边缘，就能建起跨越虚空的传送门，开出通往对岸的路。",
+          "碎片之间隔着虚空。除了场上原有的传送门，站在虚空边缘也能亲手建起跨越虚空的传送门，开出通往对岸的路。",
         ],
       },
       {
@@ -782,7 +782,7 @@ const zhCN: PagesCopy = {
         id: "victory",
         heading: "胜利条件",
         body: [
-          "多数对战以消灭取胜；首领战采用三人合作击败首领，自定义房间则可以自由选择地图与胜利条件。故事中的战斗一律采用消灭。",
+          "多数对战以消灭取胜；自定义房间可自选地图，并在消灭与占领之间挑选胜利条件。生存仅适用于对战 AI 的试炼，首领战采用三人合作击败首领，故事中的战斗则一律采用消灭。",
           "3v3 中，生命归零的角色会倒地待救治，相邻的队友可以把他救回来；全队都倒下就落败。",
         ],
         terms: [
@@ -890,7 +890,7 @@ const zhCN: PagesCopy = {
       {
         id: "chapters",
         q: "目前开放到哪一章？",
-        a: ["第一章〈风雪过境〉已经上线，第二章〈星痕纪元〉即将开放。"],
+        a: ["第一章〈风雪过境〉与第二章〈星痕纪元〉均已上线。新账户会先从第一章开始，通过第一章全部故事章节后即会解锁第二章。"],
         link: "world",
       },
     ],
@@ -947,7 +947,7 @@ const en: PagesCopy = {
         },
         {
           title: "Tears and snot on an unstained hem",
-          text: "She walks through blizzards without soot or slush ever touching her robe. Yet on a storm night when an eight-year-old orphan from Frostsill Village bolted barefoot out the gate, scraped his chin, and threw himself sobbing into her arms — smearing tears and runny snot all across her white skirt — she did not flinch once, kneeling in the drift to wrap him tight inside her wide sleeve while murmuring, half to herself, \"This time, I held on.\"",
+          text: "She walks through blizzards without soot or slush ever touching her robe. Yet on a storm night when an eight-year-old orphan from Frostsill Village bolted barefoot out the door, scraped his chin, and scrambled to chase someone past the palisade, she caught him from behind and pulled him into her arms; even as he thrashed, begged her to let go, and smeared scalding tears and snot all across her white lapels, she did not flinch once, kneeling in the drift to wrap him tight inside her wide robe while murmuring, half to herself, \"This time, I held on.\"",
         },
       ],
     },
@@ -1016,7 +1016,7 @@ const en: PagesCopy = {
       role: "Hired Guide & Archer",
       biography: [
         "When the blight crept inward years ago, the settlement she called home saved itself without ceremony by severing her and the poisoned waste beneath her straight into the void. Surviving through symbiosis with the Star-Devouring Bramble rooted in her veins taught her everything she needed to know about the fragments: bare promises won't buy half a moldy ration, and only the longbow in her grip, a settled fee, and an open line of retreat count.",
-        "Sharp-tongued and quick to suspect, she sizes people up by whether they would shove the person beside them backward when trouble hits. The more someone preaches \"for the greater good\" or \"we're all family,\" the more her stomach turns. When hired to guide, she nails down pay, hazard stoppage rates, and boundaries word by word up front — owing nobody a favor and letting no employer decide on her behalf.",
+        "Sharp-tongued and quick to suspect, she sizes people up by whether they would sacrifice the person beside them to save themselves when trouble hits. The more someone preaches \"for the greater good\" or \"we're all family,\" the more her stomach turns. When hired to guide, she nails down pay, hazard stoppage rates, and boundaries word by word up front — owing nobody a favor and letting no employer decide on her behalf.",
       ],
       notes: [
         { label: "Origin & Mark", text: "Crawled out of a blighted seedbed cast off by her own settlement; thorny green vines twine symbiotically round her limbs, leaving ordinary herbs and venoms powerless against her." },
@@ -1047,7 +1047,7 @@ const en: PagesCopy = {
         "In bearing he keeps the gentle restraint of an old-world scholar, unhurried and courteous in speech, yet beneath it lies a near-obsessive dread of erasure. Whenever companions trade petty bickering, grumble over bitter rations, or misremember a fork in the trail, his mist-formed fingers dip into ink at once — carefully distinguishing eyewitness fact, secondhand hearsay, and his own conjecture, and respecting anyone's refusal to be written down, asking only that proof of living people not slip away unmarked.",
       ],
       notes: [
-        { label: "Form & Sensation", text: "A low hood shading all but a pale jaw, an ink-wash robe fraying continually into smoke, and rolling grey mist shaping fingers below his absent elbows to hold brush and page." },
+        { label: "Form & Sensation", text: "A low hood shading all but a pale jaw, an ink-wash robe fraying continually into smoke, and rolling grey mist shaping fingers below his elbows where flesh is gone to hold brush and page." },
         { label: "Mannerisms", text: "Polite and measured; often pauses mid-sentence to flip back and check whether he misrecorded a detail, remembering trivial things best of all." },
         { label: "Belongings", text: "A heavy leather journal bound at his waist in thick black iron chains and an ink brush — its first two pages locked shut, forcing him to check the third even for his own name." },
         { label: "Fixation", text: "Fond of the rustle of turning leaves and the scent of old pine-soot ink; ignores rise-and-fall epics in favor of preserving a single ordinary remark or habit." },
@@ -1089,7 +1089,7 @@ const en: PagesCopy = {
         id: "battlefield",
         heading: "The battlefield is a fragment",
         body: [
-          "In a match, the shattered earth is the battlefield itself. Impassable void chasms divide floating islands; to cross for a raid or retreat, you build portals at the cliff's edge with your own hands or raise walls on the spot to cut off pursuit.",
+          "In a match, the shattered earth is the battlefield itself. Impassable void chasms divide floating islands: to cross for a raid or retreat, you can take existing portals on the field or build new ones at the cliff's edge, while on solid ground you can raise walls to block lanes and cut off pursuit.",
           "Snow, woods, rivers and scorched earth are rewritten in real time by skills: flame burns grassland into scorched ground and melts snow into water, while frost freezes rivers into roads and forms piercing frostbarbs underfoot.",
         ],
       },
@@ -1153,7 +1153,7 @@ const en: PagesCopy = {
         heading: "Building and portals",
         body: [
           "Materials let you build on the spot: bridges, stairs, walls, fortifications, watchtowers, barricades, spike barriers and campfires, each changing movement, vision or the fight. Campfires and spike barriers treat friend and foe alike, so place them with care.",
-          "The void separates the fragments. Stand at its edge and you can build a portal across it, opening a way to the far side.",
+          "The void separates the fragments. Alongside existing portals on the field, standing at the void's edge lets you build a portal across it, opening a way to the far side.",
         ],
       },
       {
@@ -1168,7 +1168,7 @@ const en: PagesCopy = {
         id: "victory",
         heading: "Victory conditions",
         body: [
-          "Most matches are won by elimination; Boss Raid teams three allies against a central boss, while custom rooms can pick any map and victory condition. Story battles always use elimination.",
+          "Most matches are won by elimination. Custom rooms let you pick a map and choose between Eliminate or Capture; Survive is exclusive to Trial battles against AI, Boss Raid teams three allies for Defeat Boss, and Story battles always use elimination.",
           "In 3v3, a character whose HP hits zero is downed, and an adjacent teammate can bring them back; when the whole team is down, the team loses.",
         ],
         terms: [
@@ -1276,7 +1276,7 @@ const en: PagesCopy = {
       {
         id: "chapters",
         q: "Which chapters are out?",
-        a: ["Chapter 1, Snowstorm's Passage, is live. Chapter 2, Age of Starmarks, is coming soon."],
+        a: ["Chapter 1, Snowstorm's Passage, and Chapter 2, Age of Starmarks, are both live. New accounts begin in Chapter 1 and unlock Chapter 2 after completing every story chapter of Chapter 1."],
         link: "world",
       },
     ],
@@ -1333,7 +1333,7 @@ const ja: PagesCopy = {
         },
         {
           title: "白い裾についた涙と鼻水",
-          text: "普段は雪原を歩いても煤ひとつ泥ひとつ裾に寄せつけない。けれど猛吹雪の夜、霜檻の村の八つになる孤児が裸足で戸を突き破って追いかけてきて、顎をすりむき泣きじゃくりながら胸に飛び込み、涙と鼻水を真っ白な長衣にこすりつけたときだけは少しも嫌がらず、雪窪に片膝をついて広い袖で子どもを固く包み込み、自分でも意味のわからないまま「今度は、抱きとめた」と小さく呟いた。",
+          text: "普段は雪原を歩いても煤ひとつ泥ひとつ裾に寄せつけない。けれど猛吹雪の夜、霜檻の村の八つになる孤児が裸足で戸を突き破って誰かを追い、顎をすりむいてもなお柵の外へ這い出ようとしたとき、彼女はその子を後ろから抱きとめた。腕の中で暴れて離してくれと泣き叫び、熱い涙と鼻水を真っ白な長衣の襟元にこすりつけても少しも嫌がらず、雪窪に片膝をついて広い衣で子どもを固く包み込み、自分でも意味のわからないまま「今度こそ、抱きとめた」と小さく呟いた。",
         },
       ],
     },
@@ -1402,7 +1402,7 @@ const ja: PagesCopy = {
       role: "雇われの道案内・射手",
       biography: [
         "かつて腐敗が広がったとき、彼女が暮らしていた集落は自分たちを守るため、迷いもなく彼女を毒に満ちた廃土ごと切り離し、虚空へ投げ捨てた。体に宿った星喰いの荊棘とともにどうにか生き延びて以来、彼女はこの砕界で口先だけの約束など黴びた干し飯ひとつにもならないことを骨身に刻んでいる——信じられるのは、手に握った長弓と、きちんと決めた報酬と、塞がれていない退路だけだ。",
-        "口は悪く猜疑心も強い。人を見るときは、いざという場面で誰を盾にして突き落とすかを最初に値踏みする。「大局のため」「みんな家族だ」といった体裁のいい言葉ほど吐き気がするという。雇われて同行するときは、報酬から途中で引き返すときの違約金、踏み込ませてはいけない線まで最初にすべて突きつけ、恩を借りることも誰かに勝手に決められることも決して許さない。",
+        "口は悪く猜疑心も強い。人を見るときは、相手がいざという場面で傍らの人間を盾にして突き落とすかどうかを最初に値踏みする。「大局のため」「みんな家族だ」といった体裁のいい言葉ほど吐き気がするという。雇われて同行するときは、報酬から途中で引き返すときの違約金、踏み込ませてはいけない線まで最初にすべて突きつけ、恩を借りることも誰かに勝手に決められることも決して許さない。",
       ],
       notes: [
         { label: "出自と印", text: "集落に切り捨てられた猛毒の苗床から這い上がり、手足に共生する棘付きの青蔓を纏う。並の薬草や毒はまるで効かない。" },
@@ -1426,7 +1426,7 @@ const ja: PagesCopy = {
       description:
         "灰燼（末頁の記録者）の人物誌。両手と前半生の記憶を失い、灰霧で毛筆を執ってささやかな日常を書き留める学者——その歩み、癖、道中の挿話。",
       titles: "末頁の記録者、触れざる手、灰の史書の校訂者",
-      quote: "筆先のかさかさという音だけが、私がまだ在ることの証だ。",
+      quote: "ペン先のかさかさという音だけが、私がまだ在ることの証だ。",
       role: "鎖の日誌の記録者",
       biography: [
         "かつての本名も、両親の顔も、裂け目に足を踏み入れる前に立てた誓いも、もう思い出せない。両肘から先の肉体は跡形もなく失われ、杯の温もりも吹雪の冷たさも感じられない。粗い紙の上を毛筆が走るかさかさという音だけを耳に、自分がまだこの世にとどまっていることを幾度となく確かめている。",
@@ -1475,7 +1475,7 @@ const ja: PagesCopy = {
         id: "battlefield",
         heading: "戦場は欠片そのもの",
         body: [
-          "対局では、砕けた大地そのものが戦場となる。浮島どうしのあいだには足を踏み入れられない虚空の深淵が広がり、奇襲や撤退で向こう岸へ渡るには、断崖の縁で自らの手で転送門を架けるか、その場に高い壁を築いて退路を断つしかない。",
+          "対局では、砕けた大地そのものが戦場となる。浮島どうしのあいだには足を踏み入れられない虚空の深淵が広がり、奇襲や撤退で向こう岸へ渡るには、戦場に元からある転送門を使うか、断崖の縁に自らの手で新たな転送門を架けることになる。足場のある陸地では、その場に高い壁を築いて進路や退路を断つこともできる。",
           "氷雪・草木・河・焦土は、どれもスキルによってその場で書き換わる。烈焰は草木を焼き払って焦土に変え、氷雪を水に溶かす。寒霜は河面を凍らせて通り道に変え、敵の足もとに霜の刺を凝結させる。",
         ],
       },
@@ -1539,7 +1539,7 @@ const ja: PagesCopy = {
         heading: "建築と転送門",
         body: [
           "素材があれば、その場で建築できる。橋・階段・壁・防御陣地・物見櫓・バリケード・拒馬・焚き火は、それぞれ通行や視界、攻防を変える。焚き火と拒馬は敵味方を区別しないので、置く場所はよく考えよう。",
-          "欠片と欠片のあいだには虚空がある。その縁に立てば、虚空を越える転送門を築き、対岸への道を開ける。",
+          "欠片と欠片のあいだには虚空がある。戦場に元からある転送門のほか、その縁に立てば虚空を越える転送門を築き、対岸への道を開ける。",
         ],
       },
       {
@@ -1554,7 +1554,7 @@ const ja: PagesCopy = {
         id: "victory",
         heading: "勝利条件",
         body: [
-          "多くの対戦は殲滅で決着する。ボス戦は 3 人協力でのボス撃破となり、カスタムルームではマップと勝利条件を自由に選べる。物語の戦闘はすべて殲滅で行われる。",
+          "多くの対戦は殲滅で決着する。カスタムルームではマップを選び、勝利条件を殲滅か占領から選択できる。生存は AI と戦う試練専用で、ボス戦は 3 人協力でのボス撃破、物語の戦闘はすべて殲滅で行われる。",
           "3v3 では、HP が尽きたキャラクターは要救護となって倒れ、隣接する味方が助け起こせる。チーム全員が倒れると敗北となる。",
         ],
         terms: [
@@ -1662,7 +1662,7 @@ const ja: PagesCopy = {
       {
         id: "chapters",
         q: "いまどの章まで遊べますか？",
-        a: ["第一章〈風雪の通り道〉が公開中で、第二章〈星痕の紀元〉は近日公開予定です。"],
+        a: ["第一章〈風雪の通り道〉と第二章〈星痕の紀元〉はいずれも公開中です。新しいアカウントは第一章から始まり、第一章の物語をすべて読み終えると第二章が解放されます。"],
         link: "world",
       },
     ],

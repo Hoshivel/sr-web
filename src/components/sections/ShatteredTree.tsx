@@ -270,7 +270,13 @@ export default function ShatteredTree({ locale, seed = 0x0ceed }: { locale: Loca
   // Chapter mood: the element color of the active node (selection outranks hover) drives the section's --wt-accent, transitioned smoothly by CSS.
   const active = CHAPTERS.find((c) => c.id === (sel ?? hover)) ?? null;
   const statusKey = (s: Status): UIKey =>
-    s === "root" ? "chapters.status.root" : s === "live" ? "chapters.status.live" : "chapters.status.soon";
+    s === "root"
+      ? "chapters.status.root"
+      : s === "live"
+        ? "chapters.status.live"
+        : s === "unlock"
+          ? "chapters.status.unlock"
+          : "chapters.status.soon";
 
   return (
     <div ref={stageRef} className="wt-stage" style={{ "--wt-accent": active?.accent ?? "#8fa9ff" } as React.CSSProperties}>
