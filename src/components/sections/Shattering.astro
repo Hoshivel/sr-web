@@ -145,15 +145,15 @@ const shards = Array.from({ length: COUNT }, () => {
     font-family: var(--sr-font-display);
     font-weight: 800;
     /* Keep both lines single-line across mobile and desktop while scaling up to 3rem. */
-    font-size: clamp(0.95rem, calc((min(100vw, 62rem) - 2 * var(--sr-gutter)) / 15.2), 3rem);
+    font-size: clamp(0.95rem, calc((min(100vw, 62rem) - 2 * var(--sr-gutter)) / 12.2), 3rem);
     line-height: var(--sr-leading-tight);
     letter-spacing: 0.02em;
   }
   .shatter__title[data-locale="ja"] {
-    font-size: clamp(0.9rem, calc((min(100vw, 62rem) - 2 * var(--sr-gutter)) / 16.4), 3rem);
+    font-size: clamp(0.9rem, calc((min(100vw, 62rem) - 2 * var(--sr-gutter)) / 14.0), 3rem);
   }
   .shatter__title[data-locale="en"] {
-    font-size: clamp(0.75rem, calc((min(100vw, 62rem) - 2 * var(--sr-gutter)) / 25.5), 2.5rem);
+    font-size: clamp(0.68rem, calc((min(100vw, 62rem) - 2 * var(--sr-gutter)) / 25.0), 2.5rem);
   }
   .shatter__title-a,
   .shatter__title-b {
@@ -162,27 +162,15 @@ const shards = Array.from({ length: COUNT }, () => {
   .shatter__title-a {
     color: var(--sr-text-bright);
   }
-  /* Shift the second line right via margin so gradient text keeps exact 0-100% bounds
-     and the em-dash starts where the previous line's em-dash ended. */
+  /* Shift the second line right subtly via margin so gradient text keeps exact 0-100% bounds. */
   .shatter__title-b {
-    margin-inline-start: 5.2em;
+    margin-inline-start: 2.0em;
   }
   .shatter__title[data-locale="ja"] .shatter__title-b {
-    margin-inline-start: 4.1em;
+    margin-inline-start: 1.8em;
   }
   .shatter__title[data-locale="en"] .shatter__title-b {
-    margin-inline-start: 2.2em;
-  }
-  @media (max-width: 679px) {
-    .shatter__title[data-locale="en"] {
-      font-size: clamp(1.35rem, 5.2vw, 1.95rem);
-    }
-    .shatter__title[data-locale="en"] .shatter__title-a,
-    .shatter__title[data-locale="en"] .shatter__title-b {
-      white-space: normal;
-      text-wrap: balance;
-      margin-inline-start: 0;
-    }
+    margin-inline-start: 1.4em;
   }
 
   /* All passages share a type size, measure and muted ink; the central claim
