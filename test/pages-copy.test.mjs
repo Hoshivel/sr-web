@@ -15,9 +15,9 @@ import { CHARACTERS } from "../src/config/characters.ts";
 
 const source = pages["zh-Hant"];
 
-// Fields whose value must be identical in every locale: they are anchors, link
-// targets and unlock levels, not prose.
-const STRUCTURAL = new Set(["id", "link", "level"]);
+// Fields whose value must be identical in every locale: they are anchors and
+// link targets, not prose.
+const STRUCTURAL = new Set(["id", "link"]);
 
 /** The copy with every translatable string blanked, keeping structure and ids. */
 const shape = (value, key = "") => {
@@ -36,7 +36,7 @@ const strings = (value, path = "") =>
     : Object.entries(value ?? {}).flatMap(([k, v]) => strings(v, path ? `${path}.${k}` : k));
 
 for (const [locale, copy] of Object.entries(pages)) {
-  test(`${locale}: same pages, sections, questions and skills as zh-Hant`, () => {
+  test(`${locale}: same pages, sections, questions and character dossiers as zh-Hant`, () => {
     assert.deepEqual(shape(copy), shape(source));
   });
 
@@ -59,12 +59,22 @@ test("the character list, the copy and the dictionary name the same characters",
   }
 });
 
-test("core skills unlock in level order and end with one ultimate", () => {
-  for (const [id, character] of Object.entries(source.character)) {
-    const levels = character.core.map((s) => s.level);
-    assert.deepEqual(levels, [...levels].sort((a, b) => a - b), `${id}: core skills out of level order`);
-    assert.equal(levels.filter((l) => l === 5).length, 1, `${id}: exactly one Lv.5 ultimate`);
-    assert.equal(levels.at(-1), 5, `${id}: the ultimate comes last`);
+test("every character dossier carries biography, traits and episodes with no skill tables", () => {
+  for (const [locale, copy] of Object.entries(pages)) {
+    for (const [id, character] of Object.entries(copy.character)) {
+      assert.ok(character.biography.length >= 2, `${locale}.${id}: expected at least 2 biography paragraphs`);
+      assert.ok(character.notes.length >= 3, `${locale}.${id}: expected at least 3 dossier notes`);
+      for (const note of character.notes) {
+        assert.ok(note.label.trim() && note.text.trim(), `${locale}.${id}: empty dossier note`);
+      }
+      assert.ok(character.episodes.length >= 2, `${locale}.${id}: expected at least 2 episodes`);
+      for (const ep of character.episodes) {
+        assert.ok(ep.title.trim() && ep.text.trim(), `${locale}.${id}: empty episode`);
+      }
+      for (const legacy of ["style", "passives", "core", "cards"]) {
+        assert.ok(!(legacy in character), `${locale}.${id}: legacy skill field "${legacy}" must not exist`);
+      }
+    }
   }
 });
 

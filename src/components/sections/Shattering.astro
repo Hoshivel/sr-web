@@ -66,7 +66,7 @@ const shards = Array.from({ length: COUNT }, () => {
 
   <div class="sr-container shatter__content">
     <p class="sr-eyebrow" data-reveal>{t("world.eyebrow")}</p>
-    <h2 class="shatter__title" data-reveal>
+    <h2 class="shatter__title" data-locale={locale} data-reveal>
       <span class="shatter__title-a">{t("world.titleA")}</span>
       <span class="shatter__title-b sr-gradient-text">{t("world.titleB")}</span>
     </h2>
@@ -87,6 +87,7 @@ const shards = Array.from({ length: COUNT }, () => {
     position: relative;
     min-height: 100svh;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
     overflow: hidden;
     background:
@@ -138,16 +139,38 @@ const shards = Array.from({ length: COUNT }, () => {
   .shatter__title {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 0.15em;
     margin-top: var(--sr-space-4);
     font-family: var(--sr-font-display);
     font-weight: 800;
-    font-size: var(--sr-text-2xl);
+    /* Keep both lines single-line across mobile and desktop while scaling up to 3rem. */
+    font-size: clamp(0.95rem, calc((min(100vw, 62rem) - 2 * var(--sr-gutter)) / 12.2), 3rem);
     line-height: var(--sr-leading-tight);
     letter-spacing: 0.02em;
   }
+  .shatter__title[data-locale="ja"] {
+    font-size: clamp(0.9rem, calc((min(100vw, 62rem) - 2 * var(--sr-gutter)) / 14.0), 3rem);
+  }
+  .shatter__title[data-locale="en"] {
+    font-size: clamp(0.68rem, calc((min(100vw, 62rem) - 2 * var(--sr-gutter)) / 25.0), 2.5rem);
+  }
+  .shatter__title-a,
+  .shatter__title-b {
+    white-space: nowrap;
+  }
   .shatter__title-a {
     color: var(--sr-text-bright);
+  }
+  /* Shift the second line right subtly via margin so gradient text keeps exact 0-100% bounds. */
+  .shatter__title-b {
+    margin-inline-start: 2.0em;
+  }
+  .shatter__title[data-locale="ja"] .shatter__title-b {
+    margin-inline-start: 1.8em;
+  }
+  .shatter__title[data-locale="en"] .shatter__title-b {
+    margin-inline-start: 1.4em;
   }
 
   /* All passages share a type size, measure and muted ink; the central claim
@@ -161,6 +184,10 @@ const shards = Array.from({ length: COUNT }, () => {
     color: var(--sr-text-muted);
     max-width: 46ch;
   }
+  .shatter__lead,
+  .shatter__ensemble {
+    text-wrap: pretty;
+  }
   .shatter__lead {
     margin-top: var(--sr-space-8);
   }
@@ -168,6 +195,7 @@ const shards = Array.from({ length: COUNT }, () => {
   .shatter__claim {
     font-weight: 700;
     font-style: italic;
+    text-wrap: balance;
   }
   .shatter__content :global(.shatter__more) {
     margin-top: var(--sr-space-8);

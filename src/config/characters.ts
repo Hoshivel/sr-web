@@ -1,5 +1,5 @@
 /*
-  The four characters' visual identity and where they appear -- shared by the home
+  The five characters' visual identity and where they appear -- shared by the home
   page's character section, the character index and each character page, so a
   portrait or accent colour changes in one place.
 
@@ -26,6 +26,7 @@ export const CHARACTERS: readonly CharacterVisual[] = [
   { id: "shadow", glyph: "☾", el: "var(--sr-violet-light)", art: "/art/portraits/shadow.webp", chapter: "starseal" },
   { id: "sekien", glyph: "❂", el: "var(--sr-gold)", art: "/art/portraits/sekien.webp", chapter: null },
   { id: "aoiro", glyph: "❦", el: "var(--sr-success)", art: "/art/portraits/aoiro.webp", chapter: "starseal" },
+  { id: "kaijin", glyph: "❖", el: "var(--sr-ash)", art: "/art/portraits/kaijin.webp", chapter: "starseal" },
 ];
 
 /**

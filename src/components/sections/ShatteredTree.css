@@ -99,7 +99,7 @@
   height: 3.9rem;
   font-size: 1.85rem;
 }
-/* Coming soon (星痕紀元 ✶): a dashed ring and a slightly dimmer treatment, signaling "not grown yet" */
+/* Coming soon (future chapters): a dashed ring and a slightly dimmer treatment, signaling "not grown yet" */
 .wt-node--soon .wt-node-glyph {
   border-style: dashed;
   color: color-mix(in srgb, var(--el) 82%, var(--sr-text-muted));

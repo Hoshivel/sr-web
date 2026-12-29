@@ -149,13 +149,14 @@ const zhHant = {
 
   // The Shattering (#world)
   "world.eyebrow": "世界觀",
-  "world.titleA": "碎裂不是天罰，",
-  "world.titleB": "是天地最後一次自救",
-  "world.lead": "當星痕斷裂，大地失去固定的形狀，世界碎成漂浮於虛空的殘片。",
-  // The work's central claim: with no protagonist there is no center. The whole site's narrative grows out of this sentence.
-  "world.claim": "沒有誰站在世界的中心。",
+  "world.titleA": "天地最後的一次自救，",
+  "world.titleB": "—— 碎裂並不是天罰",
+  "world.lead":
+    "二十多年前，維繫萬物地溫與記憶的常理無聲退潮；先民在腐壞蔓延整片大陸前打下巨型界芯、炸斷地脈，將病重的大地切離拋入虛空，化作漂浮在極端天象下的片片「碎界」。",
+  // The work's central claim: nobody is the chosen protagonist; everyone fights for a way through.
+  "world.claim": "沒人是這片大地上的主角，每個人都在替自己與身邊的人，掙一條活路。",
   "world.ensemble":
-    "每個人都懷著自己的理由前行；當道路交錯，失落的大地與碎裂的真相也逐漸顯形。",
+    "二十年後，孤島與大陸雙雙熬到絕境。有人踏過浮橋、尋找界芯試圖重新接通生路，也有人在暗處揮刀阻截；當各懷執念的腳步在碎界交會，被冰雪與死寂星痕掩埋的往事才一點一點顯形。",
 
   // Gameplay (#gameplay) -- only the heading and the focus of the four cards, with no explanation
   "gameplay.eyebrow": "核心玩法",
@@ -176,36 +177,44 @@ const zhHant = {
   "char.titleA": "各自前行，",
   "char.titleB": "終在碎界相逢",
   "char.lead":
-    "有人尋找失去的人，有人追逐仍有光的碎片；每一次相遇，都會在彼此的旅途中留下痕跡。",
+    "在常理退潮、孤島斷絕的碎界裡，沒有誰是天選的救世主。有人在封山大雪裡執拗地撿回活人，有人在暗處揮刀斬斷浮橋，也有人握著毛筆記下沿途未滅的痕跡。",
   "char.combat": "戰鬥",
   "char.slotNote": "角色形象即將公開",
   "char.hakuto.name": "白棠",
   "char.hakuto.epithet": "雪境之棠",
   "char.hakuto.element": "冰霜 · 純淨",
-  "char.hakuto.role": "〈風雪過境〉主要視角",
+  "char.hakuto.role": "〈風雪過境〉同行者",
   "char.hakuto.seeking":
-    "她在尋找一個她沒能護住的人。所有人都說那個人早已不在了——而她的傷口，比她的誕生更老。",
-  "char.hakuto.fantasy": "在後排累積冰霜、引發凍結，封住敵人的前進路線。",
+    "獨自在北山風口守著一株白花過了二十餘年的白衣女子。她說話乾淨直白、不通人情世故，記不清自己的來歷，只對冰層深處那座空無一人的陌生石城留著零星殘影；在這片連泥炭都快燒盡的封山大雪裡，她卻始終改不掉一個執拗的習慣——只要看見胸口還熱著的人倒在雪裡，就一定要把人撿回山坳。",
+  "char.hakuto.fantasy": "在後排鋪開冰霜、凝結霜刺並引發凍結，封住敵人的推進路線。",
   "char.shadow.name": "暗影",
   "char.shadow.epithet": "影之君主",
   "char.shadow.element": "暗影 · 侵蝕",
-  "char.shadow.role": "〈星痕紀元〉交錯而過",
-  "char.shadow.seeking": "他在尋找一把鑰匙。他沒說那把鑰匙開的是什麼。",
-  "char.shadow.fantasy": "穿梭陰影、累積侵蝕，再以〈萬影歸一〉完成收割。",
+  "char.shadow.role": "風雪與星墟的獨行者",
+  "char.shadow.seeking":
+    "借著他人的影子穿過封界、獨自遊走在風雪與星墟之間的刺客。他是極少數曾深入裂縫彼端又活著回來的人；當各地求生的人們拼命架起浮橋、試圖撬動界芯重接大地時，唯獨他反其道而行，一次次在暗處揮刀斬斷通路。他從不解釋自己在裂縫對面見過什麼，也不在乎被活人視作死敵——凡是企圖拔開界芯的手，都會先迎上他反握的雙刃。",
+  "char.shadow.fantasy": "穿梭陰影切入後排、展開領域累積侵蝕，再以〈萬影歸一〉完成收割。",
   "char.sekien.name": "赤焰",
   "char.sekien.epithet": "炎陽之子",
   "char.sekien.element": "烈焰 · 重生",
   "char.sekien.role": "篇章未啟 · 南方的暖光",
   "char.sekien.seeking":
-    "他在尋找還照得到太陽的那片碎界。當人們習慣了在殘骸上活著，他問的是：還記不記得天亮的樣子。",
-  "char.sekien.fantasy": "切換弓劍、累積餘燼；即使倒下，也能化作鳳凰重燃戰局。",
+    "駐守南方暖光之地的年輕先鋒，體內燃著的不是借來的法術，而是拿自身血肉與壽數接下的火種。他嗓門敞亮、打起架來大開大合，最受不了屋裡徹底安靜下來；只要還有人需要一簇不滅的火光取暖開路，他就會扛著流火巨劍站在隊伍最前面，哪怕燃盡倒下也能化作火鳳凰重燃戰局。",
+  "char.sekien.fantasy": "自由切換焰弓與巨劍雙形態、累積餘燼爆發；即使倒下也能浴火化鳳重燃戰局。",
   "char.aoiro.name": "青蘿",
   "char.aoiro.epithet": "噬星荊棘",
   "char.aoiro.element": "劇毒 · 藤蔓",
-  "char.aoiro.role": "〈星痕紀元〉同行一程",
+  "char.aoiro.role": "〈星痕紀元〉同行射手",
   "char.aoiro.seeking":
-    "她在尋找一個不必靠誰記得也活得下去的位置。聚落曾把她連著那塊地一起切走——所以她受僱同行，不說是同伴。",
-  "char.aoiro.fantasy": "以毒素逼近臨界、用藤蔓封鎖退路，再以連射引爆攻勢。",
+    "當年聚落為了自保，把她連同腳下那塊受蝕的苗床一併切進了虛空；靠著與體內劇毒荊棘共生才活下來的她從此帶刺多疑，最痛恨別人嘴裡「為了大局」的漂亮話。她只按價碼受僱帶路，從不把同行者稱作同伴——誰要是想拿身邊的人當棄子換路，最好先提防她搭在荊棘長弓上的毒箭。",
+  "char.aoiro.fantasy": "以毒箭將敵人逼近神經臨界、用寄生藤蔓封鎖走位，再以連射引爆攻勢。",
+  "char.kaijin.name": "灰燼",
+  "char.kaijin.epithet": "末頁記錄者",
+  "char.kaijin.element": "灰霧 · 殘響",
+  "char.kaijin.role": "〈星痕紀元〉同行記錄者",
+  "char.kaijin.seeking":
+    "碎裂初期自裂縫生還的學者，代價是失去雙肘以下的肉身與前半生全部記憶，只能以翻滾灰霧凝成指爪握住毛筆，靠紙頁上的沙沙聲確認自己還在。在這場連活人痕跡都會被無聲抹去的天災裡，他不寫宏大史詩，只用鐵鏈鎖緊的日誌記下沿途每一句話與每一道傷痕——哪怕哪天連他自己都忘了身旁的人是誰，紙上至少還留著一行墨跡。",
+  "char.kaijin.fantasy": "召喚無面失形者佔位協戰、鋪開遮斷視線的灰霧與褪色領域，並隨時與幻影換位脫身。",
 
   // Chapters (#chapters), the Shattered Realms Tree. Its proper name is 「碎界樹」
   // -- it belongs to 碎界 itself and is not a generic world tree. The one
@@ -217,23 +226,24 @@ const zhHant = {
   "chapters.hint": "拖曳瀏覽 · 點選查看篇章",
   "chapters.status.root": "世界之根",
   "chapters.status.live": "已上線",
+  "chapters.status.unlock": "已開放 · 通關第一章故事解鎖",
   "chapters.status.soon": "即將開放",
   "chapters.close": "關閉",
   "theme.shattered.name": "碎界",
   "theme.shattered.kicker": "起源",
   "theme.shattered.tagline": "破碎星空之下，萬章由此而生。",
   "theme.shattered.story":
-    "來自各片碎界的人們踏上各自的旅途，在漂浮於虛空的碎片間相遇，拼回失落的大地；後續篇章都由這些交會展開。",
+    "被切離主大陸、拋入虛空的各片碎界在絕境中重新摸索通路。人們帶著各自的傷口與盤算踏過斷崖，在交會的旅途中觸碰當年封界的往事。",
   "theme.snowpass.name": "風雪過境",
   "theme.snowpass.kicker": "第一章",
-  "theme.snowpass.tagline": "世界破碎後的第一場暴風雪，與冰原上僅存的善意。",
+  "theme.snowpass.tagline": "封山二十年的大雪不是在下，是在把整座北境死死蓋住。",
   "theme.snowpass.story":
-    "白棠誕生於冰原深處的一朵白棠花，在暴風雪吞沒大地後，守著世界最後的善意與希望。",
+    "北境大雪連封二十餘年，霜檻村的泥炭與口糧已見了底。探索隊踏過結冰的虛空浮橋深入北山，在山坳白花旁遇見總把沒斷氣的活人撿回來的白棠，一步步走向冰層下封存的界芯與空城。",
   "theme.starseal.name": "星痕紀元",
   "theme.starseal.kicker": "第二章",
-  "theme.starseal.tagline": "星辰已經消失，只剩下痕跡。",
+  "theme.starseal.tagline": "星辰早已熄滅，夜空只剩死寂不動的灰白裂痕。",
   "theme.starseal.story":
-    "星痕曾把河流、山脈、森林與命運刻在天空。當它碎裂，觀星者踏上重塑世界法則的旅程。",
+    "離開雪原的旅人踏入焦林與荒蕪星墟。天幕上既不閃爍也不挪動的灰白星痕無聲俯瞰大地，各方勢力在殘存的觀星遺址間交鋒，追索失溫蔓延與星痕背後的記載。",
 
   // Play (#play)
   "play.eyebrow": "開始遊戲",
@@ -312,12 +322,13 @@ const zhCN: Record<UIKey, string> = {
   "teaser.exitFullscreen": "退出全屏",
 
   "world.eyebrow": "世界观",
-  "world.titleA": "碎裂不是天罚，",
-  "world.titleB": "是天地最后一次自救",
-  "world.lead": "当星痕断裂，大地失去固定的形状，世界碎成漂浮于虚空的残片。",
-  "world.claim": "没有谁站在世界的中心。",
+  "world.titleA": "天地最后的一次自救，",
+  "world.titleB": "—— 碎裂并不是天罚",
+  "world.lead":
+    "二十多年前，维系万物地温与记忆的常理无声退潮；先民在腐坏蔓延整片大陆前打下巨型界芯、炸断地脉，将病重的大地切离抛入虚空，化作漂浮在极端天象下的片片「碎界」。",
+  "world.claim": "没人是这片大地上的主角，每个人都在替自己与身边的人，挣一条活路。",
   "world.ensemble":
-    "每个人都怀着自己的理由前行；当道路交错，失落的大地与碎裂的真相也逐渐显形。",
+    "二十年后，孤岛与大陆双双熬到绝境。有人踏过浮桥、寻找界芯试图重新接通生路，也有人在暗处挥刀阻截；当各怀执念的脚步在碎界交会，被冰雪与死寂星痕掩埋的往事才一点一点显形。",
 
   "gameplay.eyebrow": "核心玩法",
   "gameplay.titleA": "手牌、走位与技能，",
@@ -335,36 +346,44 @@ const zhCN: Record<UIKey, string> = {
   "char.titleA": "各自前行，",
   "char.titleB": "终在碎界相逢",
   "char.lead":
-    "有人寻找失去的人，有人追逐仍有光的碎片；每一次相遇，都会在彼此的旅途中留下痕迹。",
+    "在常理退潮、孤岛断绝的碎界里，没有谁是天选的救世主。有人在封山大雪里执拗地捡回活人，有人在暗处挥刀斩断浮桥，也有人握着毛笔记下沿途未灭的痕迹。",
   "char.combat": "战斗",
   "char.slotNote": "角色形象即将公开",
   "char.hakuto.name": "白棠",
   "char.hakuto.epithet": "雪境之棠",
   "char.hakuto.element": "冰霜 · 纯净",
-  "char.hakuto.role": "〈风雪过境〉主要视角",
+  "char.hakuto.role": "〈风雪过境〉同行者",
   "char.hakuto.seeking":
-    "她在寻找一个她没能护住的人。所有人都说那个人早已不在了——而她的伤口，比她的诞生更老。",
-  "char.hakuto.fantasy": "在后排累积冰霜、引发冻结，封住敌人的前进路线。",
+    "独自在北山风口守着一株白花过了二十余年的白衣女子。她说话干净直白、不通人情世故，记不清自己的来历，只对冰层深处那座空无一人的陌生石城留着零星残影；在这片连泥炭都快烧尽的封山大雪里，她却始终改不掉一个执拗的习惯——只要看见胸口还热着的人倒在雪里，就一定要把人捡回山坳。",
+  "char.hakuto.fantasy": "在后排铺开冰霜、凝结霜刺并引发冻结，封住敌人的推进路线。",
   "char.shadow.name": "暗影",
   "char.shadow.epithet": "影之君主",
   "char.shadow.element": "暗影 · 侵蚀",
-  "char.shadow.role": "〈星痕纪元〉交错而过",
-  "char.shadow.seeking": "他在寻找一把钥匙。他没说那把钥匙开的是什么。",
-  "char.shadow.fantasy": "穿梭阴影、累积侵蚀，再以〈万影归一〉完成收割。",
+  "char.shadow.role": "风雪与星墟的独行者",
+  "char.shadow.seeking":
+    "借着他人的影子穿过封界、独自游走在风雪与星墟之间的刺客。他是极少数曾深入裂缝彼端又活着回来的人；当各地求生的人们拼命架起浮桥、试图撬动界芯重接大地时，唯独他反其道而行，一次次在暗处挥刀斩断通路。他从不解释自己在裂缝对面见过什么，也不在乎被活人视作死敌——凡是企图拔开界芯的手，都会先迎上他反握的双刃。",
+  "char.shadow.fantasy": "穿梭阴影切入后排、展开领域累积侵蚀，再以〈万影归一〉完成收割。",
   "char.sekien.name": "赤焰",
   "char.sekien.epithet": "炎阳之子",
   "char.sekien.element": "烈焰 · 重生",
   "char.sekien.role": "篇章未启 · 南方的暖光",
   "char.sekien.seeking":
-    "他在寻找还照得到太阳的那片碎界。当人们习惯了在残骸上活着，他问的是：还记不记得天亮的样子。",
-  "char.sekien.fantasy": "切换弓剑、累积余烬；即使倒下，也能化作凤凰重燃战局。",
+    "驻守南方暖光之地的年轻先锋，体内燃着的不是借来的法术，而是拿自身血肉与寿数接下的火种。他嗓门敞亮、打起架来大开大合，最受不了屋里彻底安静下来；只要还有人需要一簇不灭的火光取暖开路，他就会扛着流火巨剑站在队伍最前面，哪怕燃尽倒下也能化作火凤凰重燃战局。",
+  "char.sekien.fantasy": "自由切换焰弓与巨剑双形态、累积余烬爆发；即使倒下也能浴火化凤重燃战局。",
   "char.aoiro.name": "青萝",
   "char.aoiro.epithet": "噬星荆棘",
   "char.aoiro.element": "剧毒 · 藤蔓",
-  "char.aoiro.role": "〈星痕纪元〉同行一程",
+  "char.aoiro.role": "〈星痕纪元〉同行射手",
   "char.aoiro.seeking":
-    "她在寻找一个不必靠谁记得也活得下去的位置。聚落曾把她连着那块地一起切走——所以她受雇同行，不说是同伴。",
-  "char.aoiro.fantasy": "以毒素逼近临界、用藤蔓封锁退路，再以连射引爆攻势。",
+    "当年聚落为了自保，把她连同脚下那块受蚀的苗床一并切进了虚空；靠着与体内剧毒荆棘共生才活下来的她从此带刺多疑，最痛恨别人嘴里「为了大局」的漂亮话。她只按价码受雇带路，从不把同行者称作同伴——谁要是想拿身边的人当弃子换路，最好先提防她搭在荆棘长弓上的毒箭。",
+  "char.aoiro.fantasy": "以毒箭将敌人逼近神经临界、用寄生藤蔓封锁走位，再以连射引爆攻势。",
+  "char.kaijin.name": "灰烬",
+  "char.kaijin.epithet": "末页记录者",
+  "char.kaijin.element": "灰雾 · 残响",
+  "char.kaijin.role": "〈星痕纪元〉同行记录者",
+  "char.kaijin.seeking":
+    "碎裂初期自裂缝生还的学者，代价是失去双肘以下的肉身与前半生全部记忆，只能以翻滚灰雾凝成指爪握住毛笔，靠纸页上的沙沙声确认自己还在。在这场连活人痕迹都会被无声抹去的天灾里，他不写宏大史诗，只用铁链锁紧的日志记下沿途每一句话与每一道伤痕——哪怕哪天连他自己都忘了身旁的人是谁，纸上至少还留着一行墨迹。",
+  "char.kaijin.fantasy": "召唤无面失形者占位协战、铺开遮断视线的灰雾与褪色领域，并随时与幻影换位脱身。",
 
   "chapters.eyebrow": "篇章",
   "chapters.titleA": "沿着碎界之树，",
@@ -372,23 +391,24 @@ const zhCN: Record<UIKey, string> = {
   "chapters.hint": "拖动浏览 · 点击查看篇章",
   "chapters.status.root": "世界之根",
   "chapters.status.live": "已上线",
+  "chapters.status.unlock": "已开放 · 通过第一章故事解锁",
   "chapters.status.soon": "即将开放",
   "chapters.close": "关闭",
   "theme.shattered.name": "碎界",
   "theme.shattered.kicker": "起源",
   "theme.shattered.tagline": "破碎星空之下，万章由此而生。",
   "theme.shattered.story":
-    "来自各片碎界的人们踏上各自的旅途，在漂浮于虚空的碎片间相遇，拼回失落的大地；后续篇章都由这些交会展开。",
+    "被切离主大陆、抛入虚空的各片碎界在绝境中重新摸索通路。人们带着各自的伤口与盘算踏过断崖，在交会的旅途中触碰当年封界的往事。",
   "theme.snowpass.name": "风雪过境",
   "theme.snowpass.kicker": "第一章",
-  "theme.snowpass.tagline": "世界破碎后的第一场暴风雪，与冰原上仅存的善意。",
+  "theme.snowpass.tagline": "封山二十年的大雪不是在下，是在把整座北境死死盖住。",
   "theme.snowpass.story":
-    "白棠诞生于冰原深处的一朵白棠花，在暴风雪吞没大地后，守着世界最后的善意与希望。",
+    "北境大雪连封二十余年，霜槛村的泥炭与口粮已见了底。探索队踏过结冰的虚空浮桥深入北山，在山坳白花旁遇见总把没断气的活人捡回来的白棠，一步步走向冰层下封存的界芯与空城。",
   "theme.starseal.name": "星痕纪元",
   "theme.starseal.kicker": "第二章",
-  "theme.starseal.tagline": "星辰已经消失，只剩下痕迹。",
+  "theme.starseal.tagline": "星辰早已熄灭，夜空只剩死寂不动的灰白裂痕。",
   "theme.starseal.story":
-    "星痕曾把河流、山脉、森林与命运刻在天空。当它碎裂，观星者踏上重塑世界法则的旅程。",
+    "离开雪原的旅人踏入焦林与荒芜星墟。天幕上既不闪烁也不挪动的灰白星痕无声俯瞰大地，各方势力在残存的观星遗址间交锋，追索失温蔓延与星痕背后的记载。",
 
   "play.eyebrow": "开始游戏",
   "play.titleA": "星图已展，",
@@ -464,13 +484,14 @@ const en: Record<UIKey, string> = {
   "teaser.exitFullscreen": "Exit fullscreen",
 
   "world.eyebrow": "The World",
-  "world.titleA": "The Shattering was not a punishment — ",
-  "world.titleB": "it was the world's final attempt to save itself",
+  "world.titleA": "The world's last act of self-preservation,",
+  "world.titleB": "— the Shattering was no punishment",
   "world.lead":
-    "When the starmarks broke, the land lost its fixed shape and the world scattered into fragments adrift in the void.",
-  "world.claim": "Nobody stands at the center of this world.",
+    "Over twenty years ago, the underlying order sustaining warmth and memory quietly ebbed away. Before the rot could overrun the continent, the ancients drove colossal realm cores into the earth to sever its ley lines, casting afflicted lands into the void as drifting fragments of the Shattered Realms.",
+  "world.claim":
+    "No one is the chosen hero of this land — everyone is simply fighting for a way through for themselves and those beside them.",
   "world.ensemble":
-    "Everyone travels for a reason of their own. As their roads cross, lost lands — and the truth of the Shattering — come into view.",
+    "Twenty years on, isolated fragments and the mainland alike have run out of time. Some cross floating bridges in search of realm cores to reopen a path to survival, while another strikes from the dark to cut them off; as driven footsteps cross, the history buried beneath ice and dead starmarks comes to light.",
 
   "gameplay.eyebrow": "Core Gameplay",
   "gameplay.titleA": "Cards, position and skills — ",
@@ -488,41 +509,49 @@ const en: Record<UIKey, string> = {
   "char.titleA": "Each walks their own road, ",
   "char.titleB": "bound to meet in the Realms",
   "char.lead":
-    "Some search for people they lost; others chase fragments that still hold light. Every meeting leaves a mark on the journeys that follow.",
+    "In a shattered world of receding warmth and isolated islands, there is no chosen savior. One stubbornly hauls the living out of mountain blizzards, another cuts down floating bridges from the dark, and another grips an ink brush to record every trace before it fades.",
   "char.combat": "In combat",
   "char.slotNote": "Character reveal coming soon",
   "char.hakuto.name": "Hakuto",
   "char.hakuto.epithet": "Bloom of the Snowbound Realm",
   "char.hakuto.element": "Frost · Purity",
-  "char.hakuto.role": "Viewpoint of Snowstorm's Passage",
+  "char.hakuto.role": "Snowstorm's Passage · Companion",
   "char.hakuto.seeking":
-    "She is looking for someone she failed to protect. Everyone tells her that person is long gone — and her wound is older than her own birth.",
+    "A woman in white who has guarded a lone white blossom in a windswept northern hollow for over twenty years. Blunt, plain-spoken and unfamiliar with worldly tact, she cannot recall where she came from — only faint fragments of an empty stone city sealed deep beneath the ice. Yet in a twenty-year blizzard where even peat is running out, she refuses to break one stubborn habit: anyone who collapses in the snow with warmth still in their chest gets carried back to her hollow.",
   "char.hakuto.fantasy":
-    "A backline frost caster who builds toward Freeze and locks down enemy routes.",
+    "Spreads frost from the back row, forms piercing frostbarbs and triggers Freeze to lock down enemy advances.",
   "char.shadow.name": "Dark Shadow",
   "char.shadow.epithet": "Lord of Shadows",
   "char.shadow.element": "Shadow · Erosion",
-  "char.shadow.role": "Crossing through the Age of Starmarks",
+  "char.shadow.role": "Lone walker of snow and star-ruins",
   "char.shadow.seeking":
-    "He is looking for a key. He won't say what it opens.",
+    "An assassin who slips past realm seals through other people's shadows, roaming alone between blizzards and star-ruins. One of the very few to venture beyond the rift and return alive, he moves against everyone fighting to survive: while expeditions throw floating bridges across the void and try to pry loose realm cores to rejoin the land, he strikes from the dark again and again to sever every crossing. He never explains what he saw on the far side, nor cares that the living treat him as a mortal enemy — any hand reaching to pull a realm core meets his reverse-gripped twin blades first.",
   "char.shadow.fantasy":
-    "Moves through shadow, builds Erosion, then finishes the fight with All Shadows as One.",
+    "Slips through shadow into the backline, unfurls his domain to stack Erosion, and reaps the field with All Shadows as One.",
   "char.sekien.name": "Sekien",
   "char.sekien.epithet": "Son of the Blazing Sun",
   "char.sekien.element": "Flame · Rebirth",
   "char.sekien.role": "Chapter unopened · a warm light to the south",
   "char.sekien.seeking":
-    "He is looking for the fragment the sun still reaches. Where people have grown used to living on wreckage, his question is whether they remember what daybreak looked like.",
+    "A young vanguard stationed in the warm light of the south, burning not borrowed magic, but a living ember taken into his own flesh and lifespan. Loud, wide-swinging in a brawl and unable to stand a room going completely quiet, he shoulders his molten greatsword at the very front for as long as anyone still needs an undying fire for warmth and an open road — ready to rise as a fire phoenix and reignite the fight even if he burns out and falls.",
   "char.sekien.fantasy":
-    "Switches between bow and sword, banks Ember and can rise as a phoenix to reignite the fight.",
+    "Freely switches between flame bow and greatsword, banks Ember for burst damage, and rises as a phoenix to reignite the fight.",
   "char.aoiro.name": "Aoiro",
   "char.aoiro.epithet": "Star-Devouring Bramble",
   "char.aoiro.element": "Venom · Vines",
-  "char.aoiro.role": "Walking one stretch of the Age of Starmarks",
+  "char.aoiro.role": "Age of Starmarks · Traveling archer",
   "char.aoiro.seeking":
-    "She is looking for a place to live that depends on nobody remembering her. A settlement once cut her away along with the ground she stood on — so she travels for hire, and won't call it company.",
+    "To save itself years ago, her settlement severed her into the void along with the blighted seedbed beneath her feet. Surviving only through symbiosis with the venomous brambles inside her body, she grew thorny, suspicious, and allergic to fine speeches about the greater good. She guides strictly for a fee and never calls fellow travelers companions — and anyone plotting to spend the person beside them as a pawn for an open road had better watch the poisoned arrow nocked on her bramble longbow.",
   "char.aoiro.fantasy":
-    "Pushes venom to its limit, seals escape routes with vines and detonates the pressure with rapid fire.",
+    "Drives enemies to neural collapse with venom arrows, locks movement with parasitic vines, and unleashes rapid-fire volleys.",
+  "char.kaijin.name": "Kaijin",
+  "char.kaijin.epithet": "Recorder of the Final Page",
+  "char.kaijin.element": "Grey Mist · Remnants",
+  "char.kaijin.role": "Age of Starmarks · Traveling chronicler",
+  "char.kaijin.seeking":
+    "A scholar who survived a rift in the early days of the Shattering at the cost of every memory from his former life and both arms below the elbow. Rolling grey mist forms claws that grip an ink brush, its scratch against paper his only proof that he is still here. In a calamity that quietly erases every trace of the living, he writes no grand epics — only an iron-chained journal recording every passing remark and every scar along the road, so that even if he one day forgets who stands beside him, a line of ink still remains.",
+  "char.kaijin.fantasy":
+    "Summons faceless Remnants to hold ground, spreads sight-blocking grey mist and Fading Domains, and swaps places with phantoms to slip away.",
 
   "chapters.eyebrow": "Chapters",
   "chapters.titleA": "Follow the Shattered Realms Tree, ",
@@ -530,24 +559,25 @@ const en: Record<UIKey, string> = {
   "chapters.hint": "Drag to explore · Select a chapter",
   "chapters.status.root": "World Root",
   "chapters.status.live": "Live",
+  "chapters.status.unlock": "Live · Clear Ch. 1 Story",
   "chapters.status.soon": "Coming soon",
   "chapters.close": "Close",
   "theme.shattered.name": "Shattered Realms",
   "theme.shattered.kicker": "Origin",
   "theme.shattered.tagline": "Beneath a shattered sky, every chapter is born.",
   "theme.shattered.story":
-    "Across fragments adrift in the void, many journeys meet and piece the lost lands back together; every later chapter grows from these crossings.",
+    "Cut loose into the void, the scattered fragments grope for paths back from the brink. Travelers carry their own wounds and calculations across sheer cliffs, brushing against the buried history of how the realms were sealed.",
   "theme.snowpass.name": "Snowstorm's Passage",
   "theme.snowpass.kicker": "Chapter 1",
   "theme.snowpass.tagline":
-    "The first blizzard after the world shattered — and the last kindness left on the ice.",
+    "Twenty years of mountain-sealing snow is not merely falling — it is burying the entire north shut.",
   "theme.snowpass.story":
-    "Born from a lone snow-plum blossom deep in the ice, Hakuto guards the world's last kindness after the blizzard swallows the land.",
+    "After more than two decades under unbroken blizzards, peat and rations in Frostsill Village have hit bottom. An expedition crosses frozen void-bridges deep into the northern mountains, meets Hakuto beside a white blossom where she stubbornly hauls back anyone still breathing, and presses toward the realm core and empty city sealed beneath the ice.",
   "theme.starseal.name": "Age of Starmarks",
   "theme.starseal.kicker": "Chapter 2",
-  "theme.starseal.tagline": "The stars are gone; only their marks remain.",
+  "theme.starseal.tagline": "The stars died out long ago; only motionless grey-white fissures scar the night sky.",
   "theme.starseal.story":
-    "Starmarks once inscribed rivers, mountains, forests and fate across the sky. When they shatter, a Stargazer sets out to reshape the world's laws.",
+    "Travelers leaving the snowfields step into charred woods and barren star-ruins. Neither twinkling nor shifting, pale starmarks look down in silence as rival factions clash among ruined observatories, tracing the spread of fading warmth and the records left behind.",
 
   "play.eyebrow": "Play",
   "play.titleA": "The chart is open, ",
@@ -626,13 +656,14 @@ const ja: Record<UIKey, string> = {
   "teaser.exitFullscreen": "全画面を終了",
 
   "world.eyebrow": "世界観",
-  "world.titleA": "砕けたのは天罰ではなく、",
-  "world.titleB": "天地が自らを救う最後の手だった",
+  "world.titleA": "天地が自らを救う最後の手、",
+  "world.titleB": "—— 砕裂は天罰ではない",
   "world.lead":
-    "星痕が断たれ、大地は定まった形を失い、世界は虚空に漂う欠片へと砕けた。",
-  "world.claim": "この世界の中心に立つ者は、誰もいない。",
+    "二十余年前、万物の地温と記憶をつなぎ留めていた理が音もなく引き始めた。腐敗が大陸全土へ広がる前に、先人は巨大な界芯を打ち込んで地脈を断ち切り、病んだ大地を虚空へ切り離して、極限の天象の下に漂う「砕界」へと変えた。",
+  "world.claim":
+    "この大地に選ばれた主人公などいない。誰もが自分と傍らの者のために、生き延びる道をもがいている。",
   "world.ensemble":
-    "誰もが自分の理由を抱いて進む。道が交わるとき、失われた大地と砕けた真実が、少しずつ姿を現す。",
+    "二十年後、孤島も大陸もともに限界を迎えた。浮橋を渡り、界芯を探して生きる道を繋ぎ直そうとする者もいれば、闇から刃を振るって行く手を断つ者もいる。それぞれの執念が砕界で交差するとき、氷雪と動かぬ星痕に埋もれていた過去が少しずつ姿を現す。",
 
   "gameplay.eyebrow": "コアゲームプレイ",
   "gameplay.titleA": "手札、立ち回り、そして技能。",
@@ -650,37 +681,45 @@ const ja: Record<UIKey, string> = {
   "char.titleA": "それぞれの道を往き、",
   "char.titleB": "やがて砕界で出会う",
   "char.lead":
-    "失った人を探す者、まだ光の残る欠片を追う者。出会いのひとつひとつが、互いの旅路に痕を残していく。",
+    "理が退き、孤島が隔絶された砕界に、選ばれた救世主はいない。山を封じる吹雪のなかで執拗に生きている者を拾い帰る者、闇から浮橋を斬り落とす者、そして消えゆく痕跡を毛筆で書き留め続ける者がいるだけだ。",
   "char.combat": "戦闘では",
   "char.slotNote": "キャラクタービジュアルは近日公開",
   "char.hakuto.name": "白棠",
   "char.hakuto.epithet": "雪境の棠",
   "char.hakuto.element": "氷霜 · 純潔",
-  "char.hakuto.role": "〈風雪の通り道〉主視点",
+  "char.hakuto.role": "〈風雪の通り道〉同行者",
   "char.hakuto.seeking":
-    "彼女は、守りきれなかった一人を探している。その人はとうにいないと誰もが言う——そして彼女の傷は、彼女の誕生より古い。",
-  "char.hakuto.fantasy": "後衛で氷霜を重ねて凍結を起こし、敵の進路を封じる。",
+    "北山の風口で一輪の白い花を二十余年にわたりひとりで守り続けてきた白衣の女性。飾り気のない率直な物言いで世間の機微に疎く、自らの来歴も思い出せないまま、氷層の奥に眠る無人の石造りの街の断片だけを記憶に残している。泥炭すら尽きかけた封山の吹雪のなかで、彼女にはどうしても改められない癖がある——胸にまだ温もりのある者が雪に倒れていれば、必ず山あいへ拾い帰ってしまうことだ。",
+  "char.hakuto.fantasy": "後衛から氷霜を広げ、霜の刺を凝結させて凍結を起こし、敵の進路を封じる。",
   "char.shadow.name": "暗影",
   "char.shadow.epithet": "影の君主",
   "char.shadow.element": "暗影 · 侵蝕",
-  "char.shadow.role": "〈星痕の紀元〉で交差する",
-  "char.shadow.seeking": "彼は一本の鍵を探している。それが何を開けるのかは、語らない。",
-  "char.shadow.fantasy": "影を渡り、侵蝕を重ね、〈万影帰一〉で刈り取る。",
+  "char.shadow.role": "風雪と星墟を往く独行者",
+  "char.shadow.seeking":
+    "他人の影を借りて封界を抜け、風雪と星墟のあいだをひとり渡り歩くアサシン。裂け目の向こう側へ踏み込みながら生きて戻ったごくわずかなひとりであり、各地の人々が生き延びるために浮橋を架け、界芯を動かして大地を繋ぎ直そうとするなか、ただひとり逆らうように闇から刃を振るって通り道を断ち続けている。裂け目の先で何を見たのかを語ることはなく、生きる者に宿敵と憎まれることも厭わない——界芯を抜こうと伸ばされた手は、まず逆手に構えた彼の双刃と向き合うことになる。",
+  "char.shadow.fantasy": "影を渡って後衛へ斬り込み、領域を広げて侵蝕を重ね、〈万影帰一〉で刈り取る。",
   "char.sekien.name": "赤焰",
   "char.sekien.epithet": "炎陽の子",
   "char.sekien.element": "烈焰 · 再生",
   "char.sekien.role": "章は未だ開かれず · 南の暖かな光",
   "char.sekien.seeking":
-    "彼は、まだ陽の届く砕界を探している。人々が残骸の上で生きることに慣れてしまった今、彼が問うのは——夜明けの姿を、まだ覚えているか。",
+    "南の暖かな光の地に駐屯する若き先鋒。その身に燃えているのは借り物の術ではなく、自らの血肉と寿命を代償に引き受けた火種だ。声は大きく戦い方も豪快で、部屋が完全に静まり返るのを何より嫌う。暖を取り道を切り開く不滅の灯火を必要とする者がいる限り、彼は流火の大剣を担いで隊列の先頭に立ち、たとえ燃え尽きて倒れても火の鳳凰となって戦局を再び燃え立たせる。",
   "char.sekien.fantasy":
-    "弓と剣を切り替えて余燼を溜め、倒れてもなお鳳凰となって戦局を燃え直す。",
+    "炎の弓と大剣を自在に切り替え、余燼を溜めて爆発させる。倒れてもなお火の鳳凰となって戦局を再び燃え立たせる。",
   "char.aoiro.name": "青蘿",
   "char.aoiro.epithet": "星を喰らう荊",
   "char.aoiro.element": "劇毒 · 蔓",
-  "char.aoiro.role": "〈星痕の紀元〉を一区間ともに往く",
+  "char.aoiro.role": "〈星痕の紀元〉同行する射手",
   "char.aoiro.seeking":
-    "彼女は、誰かに覚えていてもらわなくても生きていける居場所を探している。集落はかつて、彼女を足もとの土地ごと切り離した——だから雇われて同行し、仲間とは言わない。",
-  "char.aoiro.fantasy": "毒を臨界まで押し上げ、蔓で退路を塞ぎ、連射で一気に爆ぜさせる。",
+    "かつて集落が生き残るため、足もとの蝕まれた苗床ごと虚空へ切り離された少女。体内の猛毒の荊棘と共生することでのみ生き延びた彼女は、それ以来とげとげしく疑り深くなり、「大局のため」という綺麗事を何よりも憎んでいる。報酬の分だけ道案内を請け負い、同行者を決して仲間とは呼ばない——もし傍らの人間を捨て石にして道を買おうとする者がいれば、まず荊棘の長弓につがえられた毒矢を警戒すべきだろう。",
+  "char.aoiro.fantasy": "毒矢で敵を神経崩壊の寸前まで追い詰め、寄生する蔓で足場を封じ、連射で一気に攻勢を爆ぜさせる。",
+  "char.kaijin.name": "灰燼",
+  "char.kaijin.epithet": "末頁の記録者",
+  "char.kaijin.element": "灰霧 · 残響",
+  "char.kaijin.role": "〈星痕の紀元〉同行する記録者",
+  "char.kaijin.seeking":
+    "砕裂の初期に裂け目から生還した学者。その代償として両肘から先の肉体と前半生の記憶をすべて失い、渦巻く灰霧で指を形づくって毛筆を握り、紙を走るかさかさという音だけで自分がまだ在ることを確かめている。生きた痕跡さえ音もなく消されていく天災のなかで、彼は壮大な叙事詩を書かず、鎖で固く閉ざした日誌に道すがらの言葉と傷痕をひとつ残らず書き留める——いつか傍らにいる人が誰かさえ忘れてしまっても、紙の上にひと筋の墨跡だけは残るように。",
+  "char.kaijin.fantasy": "顔のない失形者を召喚して要所を押さえ、視界を遮る灰霧と褪色領域を敷き、幻影と瞬時に入れ替わって離脱する。",
 
   "chapters.eyebrow": "章",
   "chapters.titleA": "砕界の樹をたどり、",
@@ -688,24 +727,25 @@ const ja: Record<UIKey, string> = {
   "chapters.hint": "ドラッグで移動 · 章を選択して詳細を見る",
   "chapters.status.root": "世界の根",
   "chapters.status.live": "公開中",
+  "chapters.status.unlock": "公開中 · 第一章の物語読了で解放",
   "chapters.status.soon": "近日公開",
   "chapters.close": "閉じる",
   "theme.shattered.name": "砕界",
   "theme.shattered.kicker": "起源",
   "theme.shattered.tagline": "砕けた星空の下、すべての章がここから生まれる。",
   "theme.shattered.story":
-    "虚空に漂う欠片を越えて、それぞれの旅路が交わり、失われた大地を繋ぎ直していく。以降のすべての章は、こうした出会いから広がっていく。",
+    "虚空へ切り離された各砕界は、極限のなかで再び通り道を手探りし始める。人々はそれぞれの傷と算段を抱えて断崖を渡り、交差する旅路のなかでかつて封界が施された過去に触れていく。",
   "theme.snowpass.name": "風雪の通り道",
   "theme.snowpass.kicker": "第一章",
   "theme.snowpass.tagline":
-    "世界が砕けたのちの、最初の吹雪。そして氷原に残された、最後の優しさ。",
+    "山を二十年封じてきた大雪は、降っているのではない——北境そのものを覆い閉じているのだ。",
   "theme.snowpass.story":
-    "氷原の奥に咲いた一輪の白棠花から生まれた白棠は、吹雪が大地を呑み込んだのちも、世界最後の善意と希望を守り続けている。",
+    "北境を封じる大雪が二十余年続き、霜檻の村では泥炭も食糧も底をついた。凍りついた虚空の浮橋を渡って北山へ踏み入った探索隊は、山あいの白い花のそばで息のある者を拾い帰る白棠と出会い、氷の下に封じられた界芯と無人の街へと歩みを進める。",
   "theme.starseal.name": "星痕の紀元",
   "theme.starseal.kicker": "第二章",
-  "theme.starseal.tagline": "星はもう消えた。残されたのは、その痕だけ。",
+  "theme.starseal.tagline": "星々はとうに消え果て、夜空には動かぬ灰白の裂け目だけが残った。",
   "theme.starseal.story":
-    "星痕はかつて、河も山も森も運命も、すべて空に刻んでいた。それが砕けたとき、観星者は世界の理を編み直す旅に出る。",
+    "雪原を抜けた旅人は、焼け焦げた森と荒涼たる星墟へ足を踏み入れる。瞬きも動きもしない灰白の星痕が天幕から無言で見下ろすなか、残された観星遺跡のあいだで諸勢力が交錯し、広がる失温と星痕の裏に眠る記録を追う。",
 
   "play.eyebrow": "ゲームを始める",
   "play.titleA": "星図は開かれた、",
