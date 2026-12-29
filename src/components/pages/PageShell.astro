@@ -32,9 +32,22 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   /** The hero spans the whole container instead of the reading column. */
   wide?: boolean;
+  /** Offset the second heading line right and keep both lines single-line. */
+  staggerHeading?: boolean;
 }
 
-const { locale, title, description, crumbs, eyebrow, heading, lead, jsonLd, wide = false } = Astro.props;
+const {
+  locale,
+  title,
+  description,
+  crumbs,
+  eyebrow,
+  heading,
+  lead,
+  jsonLd,
+  wide = false,
+  staggerHeading = false,
+} = Astro.props;
 const t = useTranslations(locale);
 const { labels } = pages[locale];
 const lines = typeof heading === "string" ? [heading] : heading ? [...heading] : [];
@@ -57,7 +70,10 @@ const playHref = `${localizedPath(locale, "/")}#play`;
         ) : (
           <div class="page__intro">
             {eyebrow && <p class="sr-eyebrow">{eyebrow}</p>}
-            <h1 class="page__title">
+            <h1
+              class:list={["page__title", { "page__title--stagger": staggerHeading }]}
+              data-locale={staggerHeading ? locale : undefined}
+            >
               {lines.map((line, index) => (
                 <span class={index ? "page__title-b sr-gradient-text" : "page__title-a"}>{line}</span>
               ))}
@@ -107,6 +123,38 @@ const playHref = `${localizedPath(locale, "/")}#play`;
   }
   .page__title-a {
     color: var(--sr-text-bright);
+  }
+  .page__title--stagger {
+    align-items: flex-start;
+    font-size: clamp(
+      0.95rem,
+      calc((min(100vw, var(--sr-maxw-narrow) + 2 * var(--sr-gutter)) - 2 * var(--sr-gutter)) / 12.4),
+      3rem
+    );
+  }
+  .page__title--stagger[data-locale="ja"] {
+    font-size: clamp(
+      0.9rem,
+      calc((min(100vw, var(--sr-maxw-narrow) + 2 * var(--sr-gutter)) - 2 * var(--sr-gutter)) / 14.6),
+      3rem
+    );
+  }
+  .page__title--stagger[data-locale="en"] {
+    font-size: clamp(
+      0.75rem,
+      calc((min(100vw, var(--sr-maxw-narrow) + 2 * var(--sr-gutter)) - 2 * var(--sr-gutter)) / 20.8),
+      2.35rem
+    );
+  }
+  .page__title--stagger .page__title-a,
+  .page__title--stagger .page__title-b {
+    white-space: nowrap;
+  }
+  .page__title--stagger .page__title-b {
+    margin-inline-start: 2.2em;
+  }
+  .page__title--stagger[data-locale="en"] .page__title-b {
+    margin-inline-start: 1.25em;
   }
   .page__lead {
     margin-top: var(--sr-space-6);

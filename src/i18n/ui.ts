@@ -150,7 +150,7 @@ const zhHant = {
   // The Shattering (#world)
   "world.eyebrow": "世界觀",
   "world.titleA": "天地最後的一次自救，",
-  "world.titleB": "—— 碎裂不是天罰",
+  "world.titleB": "—— 碎裂並不是天罰",
   "world.lead":
     "二十多年前，維繫萬物地溫與記憶的常理無聲退潮；先民在腐壞蔓延整片大陸前打下巨型界芯、炸斷地脈，將病重的大地切離拋入虛空，化作漂浮在極端天象下的片片「碎界」。",
   // The work's central claim: nobody is the chosen protagonist; everyone fights for a way through.
@@ -322,7 +322,7 @@ const zhCN: Record<UIKey, string> = {
 
   "world.eyebrow": "世界观",
   "world.titleA": "天地最后的一次自救，",
-  "world.titleB": "—— 碎裂不是天罚",
+  "world.titleB": "—— 碎裂并不是天罚",
   "world.lead":
     "二十多年前，维系万物地温与记忆的常理无声退潮；先民在腐坏蔓延整片大陆前打下巨型界芯、炸断地脉，将病重的大地切离抛入虚空，化作漂浮在极端天象下的片片「碎界」。",
   "world.claim": "没人是这片大地上的主角，每个人都在替自己与身边的人，挣一条活路。",

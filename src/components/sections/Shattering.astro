@@ -66,7 +66,7 @@ const shards = Array.from({ length: COUNT }, () => {
 
   <div class="sr-container shatter__content">
     <p class="sr-eyebrow" data-reveal>{t("world.eyebrow")}</p>
-    <h2 class="shatter__title" data-reveal>
+    <h2 class="shatter__title" data-locale={locale} data-reveal>
       <span class="shatter__title-a">{t("world.titleA")}</span>
       <span class="shatter__title-b sr-gradient-text">{t("world.titleB")}</span>
     </h2>
@@ -138,16 +138,39 @@ const shards = Array.from({ length: COUNT }, () => {
   .shatter__title {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 0.15em;
     margin-top: var(--sr-space-4);
     font-family: var(--sr-font-display);
     font-weight: 800;
-    font-size: var(--sr-text-2xl);
+    /* Keep both lines single-line across mobile and desktop while scaling up to 3rem. */
+    font-size: clamp(0.95rem, calc((min(100vw, 62rem) - 2 * var(--sr-gutter)) / 15.2), 3rem);
     line-height: var(--sr-leading-tight);
     letter-spacing: 0.02em;
   }
+  .shatter__title[data-locale="ja"] {
+    font-size: clamp(0.9rem, calc((min(100vw, 62rem) - 2 * var(--sr-gutter)) / 16.4), 3rem);
+  }
+  .shatter__title[data-locale="en"] {
+    font-size: clamp(0.75rem, calc((min(100vw, 62rem) - 2 * var(--sr-gutter)) / 21.2), 2.5rem);
+  }
+  .shatter__title-a,
+  .shatter__title-b {
+    white-space: nowrap;
+  }
   .shatter__title-a {
     color: var(--sr-text-bright);
+  }
+  /* Shift the second line right via margin so gradient text keeps exact 0-100% bounds
+     and the em-dash starts where the previous line's em-dash ended. */
+  .shatter__title-b {
+    margin-inline-start: 5.2em;
+  }
+  .shatter__title[data-locale="ja"] .shatter__title-b {
+    margin-inline-start: 4.1em;
+  }
+  .shatter__title[data-locale="en"] .shatter__title-b {
+    margin-inline-start: 2.8em;
   }
 
   /* All passages share a type size, measure and muted ink; the central claim
