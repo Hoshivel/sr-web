@@ -329,7 +329,7 @@ const zhHant: PagesCopy = {
   gameplay: {
     title: "玩法說明",
     description:
-      "《碎界》怎麼玩：用行動點移動、出牌與施放技能，在可即時改寫的立體地形上搶佔先機；局內升級解鎖技能，以消滅、生存或佔領取勝。另有故事、匹配、試煉與娛樂模式。",
+      "《碎界》怎麼玩：用行動點移動、出牌與施放技能，在可即時改寫的立體地形上搶佔先機；局內升級解鎖技能，以消滅、佔領或擊敗首領取勝。另有故事、匹配、試煉與娛樂模式。",
     lead: "《碎界》是回合制策略遊戲。每一局，你帶著角色踏上由碎片拼成的立體戰場，用行動點、手牌與技能搶下位置、改寫地形，直到一方取勝。",
     sections: [
       {
@@ -396,12 +396,11 @@ const zhHant: PagesCopy = {
         id: "victory",
         heading: "勝利條件",
         body: [
-          "多數對戰以消滅取勝；自訂房間可自選地圖，並在消滅與佔領之間挑選勝利條件。生存僅適用於對戰 AI 的試煉，首領戰採用三人合作擊敗首領，故事中的戰鬥則一律採用消滅。",
+          "匹配、試煉、休閒對戰與故事中的戰鬥一律以消滅取勝；佔領戰以佔領要衝點分勝負，首領戰採用三人合作擊敗首領，自訂房間則可自選地圖並在消滅與佔領之間挑選勝利條件。",
           "3v3 中，生命歸零的角色會倒地待救治，相鄰的隊友可以把他救回來；全隊都倒下就落敗。",
         ],
         terms: [
           { term: "消滅", text: "擊敗對方所有角色。" },
-          { term: "生存", text: "在指定的回合數內存活。" },
           { term: "佔領", text: "搶下並持續控制場上的要衝點，先滿足條件的一方獲勝。" },
           { term: "擊敗首領", text: "三人同隊合作，攻下中央主城的首領。" },
         ],
@@ -492,7 +491,7 @@ const zhHant: PagesCopy = {
         id: "victory",
         q: "怎麼取勝？",
         a: [
-          "多數對戰以消滅取勝：擊敗對方所有角色。另有在指定回合數內存活的生存、搶下並守住要衝點的佔領，以及三人合作攻下中央主城首領的擊敗首領；故事中的戰鬥一律採用消滅。",
+          "匹配、試煉、休閒對戰與故事中的戰鬥以消滅取勝：擊敗對方所有角色。佔領戰與自訂房間也支援搶下並守住要衝點的佔領；首領戰則由三人合作攻下中央主城的首領，達成擊敗首領。",
         ],
         link: "gameplay",
       },
@@ -715,7 +714,7 @@ const zhCN: PagesCopy = {
   gameplay: {
     title: "玩法说明",
     description:
-      "《碎界》怎么玩：用行动点移动、出牌与施放技能，在可即时改写的立体地形上抢占先机；局内升级解锁技能，以消灭、生存或占领取胜。另有故事、匹配、试炼与娱乐模式。",
+      "《碎界》怎么玩：用行动点移动、出牌与施放技能，在可即时改写的立体地形上抢占先机；局内升级解锁技能，以消灭、占领或击败首领取胜。另有故事、匹配、试炼与娱乐模式。",
     lead: "《碎界》是回合制策略游戏。每一局，你带着角色踏上由碎片拼成的立体战场，用行动点、手牌与技能抢下位置、改写地形，直到一方取胜。",
     sections: [
       {
@@ -782,12 +781,11 @@ const zhCN: PagesCopy = {
         id: "victory",
         heading: "胜利条件",
         body: [
-          "多数对战以消灭取胜；自定义房间可自选地图，并在消灭与占领之间挑选胜利条件。生存仅适用于对战 AI 的试炼，首领战采用三人合作击败首领，故事中的战斗则一律采用消灭。",
+          "匹配、试炼、休闲对战与故事中的战斗一律以消灭取胜；占领战以占领要冲点分胜负，首领战采用三人合作击败首领，自定义房间则可自选地图并在消灭与占领之间挑选胜利条件。",
           "3v3 中，生命归零的角色会倒地待救治，相邻的队友可以把他救回来；全队都倒下就落败。",
         ],
         terms: [
           { term: "消灭", text: "击败对方所有角色。" },
-          { term: "生存", text: "在指定的回合数内存活。" },
           { term: "占领", text: "抢下并持续控制场上的要冲点，先满足条件的一方获胜。" },
           { term: "击败首领", text: "三人同队合作，攻下中央主城的首领。" },
         ],
@@ -878,7 +876,7 @@ const zhCN: PagesCopy = {
         id: "victory",
         q: "怎么取胜？",
         a: [
-          "多数对战以消灭取胜：击败对方所有角色。另有在指定回合数内存活的生存、抢下并守住要冲点的占领，以及三人合作攻下中央主城首领的击败首领；故事中的战斗一律采用消灭。",
+          "匹配、试炼、休闲对战与故事中的战斗以消灭取胜：击败对方所有角色。占领战与自定义房间也支持抢下并守住要冲点的占领；首领战则由三人合作攻下中央主城的首领，达成击败首领。",
         ],
         link: "gameplay",
       },
@@ -1101,7 +1099,7 @@ const en: PagesCopy = {
   gameplay: {
     title: "How to Play",
     description:
-      "How Shattered Realms plays: spend AP to move, play cards and cast skills on shifting terrain, level up mid-match, and eliminate, survive or capture.",
+      "How Shattered Realms plays: spend AP to move, play cards and cast skills on shifting terrain, level up, and win by Eliminate, Capture or Defeat Boss.",
     lead: "Shattered Realms is a turn-based strategy game. Each match, you lead your characters onto a battlefield pieced together from drifting fragments and use action points, cards and skills to claim ground and reshape the terrain until one side wins.",
     sections: [
       {
@@ -1168,12 +1166,11 @@ const en: PagesCopy = {
         id: "victory",
         heading: "Victory conditions",
         body: [
-          "Most matches are won by elimination. Custom rooms let you pick a map and choose between Eliminate or Capture; Survive is exclusive to Trial battles against AI, Boss Raid teams three allies for Defeat Boss, and Story battles always use elimination.",
+          "Matchmaking, Trial, casual battles and Story battles are won by Eliminate. Capture matches are decided by strongpoints, Boss Raid teams three allies for Defeat Boss, and custom rooms let you pick a map and choose between Eliminate or Capture.",
           "In 3v3, a character whose HP hits zero is downed, and an adjacent teammate can bring them back; when the whole team is down, the team loses.",
         ],
         terms: [
           { term: "Eliminate", text: "Defeat all of the enemy's characters." },
-          { term: "Survive", text: "Stay alive for a set number of turns." },
           { term: "Capture", text: "Seize and hold the strongpoints on the field; the first side to meet the condition wins." },
           { term: "Defeat Boss", text: "Three allies team up to bring down the Boss in the central citadel." },
         ],
@@ -1264,7 +1261,7 @@ const en: PagesCopy = {
         id: "victory",
         q: "How do I win?",
         a: [
-          "Most matches are won by elimination: defeat all of the enemy's characters. Other modes use Survive (last a set number of turns), Capture (seize and hold strongpoints) or Defeat Boss (three allies team up against the central citadel's Boss). Story battles always use elimination.",
+          "Matchmaking, Trial, casual battles and Story battles are won by Eliminate: defeat all of the enemy's characters. Capture matches and custom rooms also offer Capture (seize and hold strongpoints), while Boss Raid teams three allies against the central citadel's Boss for Defeat Boss.",
         ],
         link: "gameplay",
       },
@@ -1487,7 +1484,7 @@ const ja: PagesCopy = {
   gameplay: {
     title: "遊び方",
     description:
-      "『砕界』の遊び方。行動力で移動・カード・スキルを使い分け、スキルで書き換わる戦場で位置を奪い合う。対戦中にレベルを上げ、殲滅・生存・占領で勝利を目指す。",
+      "『砕界』の遊び方。行動力で移動・カード・スキルを使い分け、スキルで書き換わる戦場で位置を奪い合う。対戦中にレベルを上げ、殲滅・占領・ボス撃破で勝利を目指す。",
     lead: "『砕界』はターン制ストラテジー。対戦ごとにキャラクターを連れて欠片でできた戦場に降り立ち、行動力・手札・スキルで位置を奪い、地形を書き換えながら、どちらかが勝つまで戦う。",
     sections: [
       {
@@ -1554,12 +1551,11 @@ const ja: PagesCopy = {
         id: "victory",
         heading: "勝利条件",
         body: [
-          "多くの対戦は殲滅で決着する。カスタムルームではマップを選び、勝利条件を殲滅か占領から選択できる。生存は AI と戦う試練専用で、ボス戦は 3 人協力でのボス撃破、物語の戦闘はすべて殲滅で行われる。",
+          "マッチング・試練・カジュアル・物語の戦闘はいずれも殲滅で決着する。占領戦は要衝の保持で勝敗を決め、ボス戦は 3 人協力でのボス撃破、カスタムルームではマップを選び、勝利条件を殲滅か占領から選択できる。",
           "3v3 では、HP が尽きたキャラクターは要救護となって倒れ、隣接する味方が助け起こせる。チーム全員が倒れると敗北となる。",
         ],
         terms: [
           { term: "殲滅", text: "相手のキャラクターをすべて倒す。" },
-          { term: "生存", text: "指定ターン数を生き延びる。" },
           { term: "占領", text: "戦場の要衝を奪って保持し、条件を先に満たしたほうが勝つ。" },
           { term: "ボス撃破", text: "3 人で同じチームを組み、中央の主城にいるボスを打ち倒す。" },
         ],
@@ -1650,7 +1646,7 @@ const ja: PagesCopy = {
         id: "victory",
         q: "どうすれば勝てますか？",
         a: [
-          "多くの対戦は殲滅、つまり相手のキャラクターをすべて倒すと勝ちです。ほかに指定ターン数を生き延びる生存、要衝を奪って保持する占領、3 人で協力して中央の主城のボスを討つボス撃破があります。物語の戦闘はすべて殲滅です。",
+          "マッチング・試練・カジュアル・物語の戦闘は殲滅、つまり相手のキャラクターをすべて倒すと勝ちです。占領戦やカスタムルームでは要衝を奪って保持する占領も選べ、ボス戦では 3 人で協力して中央の主城のボスを討つボス撃破を目指します。",
         ],
         link: "gameplay",
       },
