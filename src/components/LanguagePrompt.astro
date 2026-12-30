@@ -1,6 +1,6 @@
 ---
 /*
-  First-visit device language prompt -- Shattered Realms frosted floating card.
+  First-visit device language prompt -- Shattered Realms frosted card.
   Mounted empty and hidden in static HTML so crawlers and single-locale pages
   never carry visible foreign copy. Only the four prompt strings are forwarded
   to the client so the full i18n dictionary stays server-only.
@@ -37,6 +37,7 @@ const targets = Object.fromEntries(
     <aside
       class="sr-lang-prompt"
       data-lang-prompt
+      data-home={path === "/" ? "" : undefined}
       data-current={currentLanguage}
       data-targets={JSON.stringify(targets)}
       hidden
@@ -46,15 +47,15 @@ const targets = Object.fromEntries(
 
 <style>
   .sr-lang-prompt {
-    position: fixed;
-    top: calc(62px + 0.85rem);
-    right: max(var(--sr-gutter), calc((100% - var(--sr-maxw)) / 2 + var(--sr-gutter)));
-    z-index: calc(var(--sr-z-header) - 10);
+    position: relative;
+    z-index: var(--sr-z-content);
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
     gap: 0.75rem 0.7rem;
-    width: min(26rem, calc(100vw - 2 * var(--sr-gutter)));
+    /* Use 100% rather than 100vw so classic scrollbars cannot cause horizontal overflow. */
+    width: min(26rem, calc(100% - 2 * var(--sr-gutter)));
+    margin: 0.85rem max(var(--sr-gutter), calc((100% - var(--sr-maxw)) / 2 + var(--sr-gutter))) 0 auto;
     padding: 0.95rem 1.05rem;
     border: 1px solid color-mix(in srgb, var(--sr-accent) 52%, var(--sr-border));
     border-radius: var(--sr-radius-lg);
@@ -71,6 +72,70 @@ const targets = Object.fromEntries(
   .sr-lang-prompt[hidden] {
     display: none;
   }
+  /* On desktop home landings, float a compact single-row bar over the
+     upper-right starfield so it neither adds a solid strip above the cosmic
+     hero nor touches the hero heading on shorter 1093x535 laptops. Subpages
+     and narrow viewports stay in flow so headings and mobile hero buttons
+     remain unobstructed. */
+  @media (min-width: 981px) {
+    .sr-lang-prompt[data-home]:not(.is-floating):not([hidden]) {
+      position: fixed;
+      top: calc(var(--sr-lang-header-h, 63px) + 0.35rem);
+      right: max(var(--sr-gutter), calc((100% - var(--sr-maxw)) / 2 + var(--sr-gutter)));
+      z-index: calc(var(--sr-z-header) - 10);
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.6rem;
+      width: auto;
+      max-width: min(calc(var(--sr-maxw) - 2 * var(--sr-gutter)), calc(100% - 2 * var(--sr-gutter)));
+      margin: 0;
+      padding: 0.28rem 0.5rem 0.28rem 0.8rem;
+      font-size: 0.8125rem;
+      line-height: 1.3;
+    }
+    .sr-lang-prompt[data-home]:not(.is-floating) :global(.sr-lang-prompt__icon) {
+      width: 15px;
+      height: 15px;
+      margin-top: 0;
+    }
+    .sr-lang-prompt[data-home]:not(.is-floating) :global(.sr-lang-prompt__actions) {
+      grid-column: auto;
+      flex: none;
+      flex-wrap: nowrap;
+      margin-left: 0.12rem;
+      gap: 0.35rem;
+    }
+    .sr-lang-prompt[data-home]:not(.is-floating) :global(.sr-lang-prompt__switch),
+    .sr-lang-prompt[data-home]:not(.is-floating) :global(.sr-lang-prompt__dismiss) {
+      min-height: 1.72rem;
+      padding: 0.16rem 0.68rem;
+      font-size: 0.78rem;
+    }
+  }
+  /*
+    Keep normal top-of-page subpage and mobile landings in flow so headings are
+    never covered. Float only on deep-linked hash or scrolled landings before
+    unhiding so the card is neither scrolled above the viewport nor shifting
+    anchored sections. Qualify with :not([hidden]) so .is-floating never
+    overrides [hidden].
+  */
+  .sr-lang-prompt.is-floating:not([hidden]) {
+    position: fixed;
+    top: calc(var(--sr-lang-header-h, 63px) + 0.35rem);
+    right: max(var(--sr-gutter), calc((100% - var(--sr-maxw)) / 2 + var(--sr-gutter)));
+    z-index: calc(var(--sr-z-header) - 10);
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.6rem;
+    width: auto;
+    max-width: min(calc(var(--sr-maxw) - 2 * var(--sr-gutter)), calc(100% - 2 * var(--sr-gutter)));
+    margin: 0;
+    padding: 0.28rem 0.5rem 0.28rem 0.8rem;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
   .sr-lang-prompt:lang(ja) {
     font-family: var(--sr-font-sans-ja);
   }
@@ -85,6 +150,11 @@ const targets = Object.fromEntries(
     margin-top: 0.15rem;
     color: var(--sr-accent-ice);
   }
+  .sr-lang-prompt.is-floating :global(.sr-lang-prompt__icon) {
+    width: 15px;
+    height: 15px;
+    margin-top: 0;
+  }
   .sr-lang-prompt :global(.sr-lang-prompt__text) {
     margin: 0;
     color: var(--sr-text-bright);
@@ -98,12 +168,21 @@ const targets = Object.fromEntries(
     align-items: center;
     gap: 0.5rem;
   }
+  .sr-lang-prompt.is-floating :global(.sr-lang-prompt__actions) {
+    grid-column: auto;
+    flex: none;
+    flex-wrap: nowrap;
+    margin-left: 0.12rem;
+    gap: 0.35rem;
+  }
   .sr-lang-prompt :global(.sr-lang-prompt__switch) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 2.15rem;
     padding: 0.38rem 0.95rem;
+    /* Keep the primary action boundary visible in Windows forced-colors mode. */
+    border: 1px solid transparent;
     border-radius: var(--sr-radius-pill);
     background: var(--sr-accent-grad);
     color: #0a0c12;
@@ -142,6 +221,12 @@ const targets = Object.fromEntries(
     border-color: var(--sr-accent);
     background: rgba(255, 255, 255, 0.06);
   }
+  .sr-lang-prompt.is-floating :global(.sr-lang-prompt__switch),
+  .sr-lang-prompt.is-floating :global(.sr-lang-prompt__dismiss) {
+    min-height: 1.72rem;
+    padding: 0.16rem 0.68rem;
+    font-size: 0.78rem;
+  }
 
   @keyframes sr-lang-prompt-in {
     from {
@@ -154,26 +239,83 @@ const targets = Object.fromEntries(
     }
   }
 
+  /* Centered section headings such as /ja/#play approach the top-right bar at
+     <=1080px; docking above CookiePreferences keeps headings and eyebrows clear. */
+  @media (max-width: 1080px) {
+    .sr-lang-prompt.is-floating:not([hidden]) {
+      top: auto;
+      bottom: calc(3.85rem + env(safe-area-inset-bottom));
+      animation-name: sr-lang-prompt-up;
+    }
+  }
+
+  @keyframes sr-lang-prompt-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   @media (max-width: 640px) {
     .sr-lang-prompt {
+      width: calc(100% - 2 * var(--sr-gutter));
+      margin: 0.75rem auto 0;
+      padding: 0.85rem 0.9rem;
+    }
+    .sr-lang-prompt.is-floating:not([hidden]) {
       left: var(--sr-gutter);
       right: var(--sr-gutter);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 0.34rem 0.5rem;
       width: auto;
-      padding: 0.85rem 0.9rem;
+      max-width: none;
+      margin: 0;
+      padding: 0.44rem 0.65rem;
+      font-size: 0.78rem;
+      line-height: 1.25;
     }
     .sr-lang-prompt :global(.sr-lang-prompt__actions) {
       grid-column: 1 / -1;
       width: 100%;
+    }
+    .sr-lang-prompt.is-floating :global(.sr-lang-prompt__actions) {
+      grid-column: 1 / -1;
+      width: 100%;
+      margin-left: 0;
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
     .sr-lang-prompt :global(.sr-lang-prompt__switch),
     .sr-lang-prompt :global(.sr-lang-prompt__dismiss) {
       flex: 1 1 auto;
       min-height: 2.35rem;
     }
+    .sr-lang-prompt.is-floating :global(.sr-lang-prompt__switch),
+    .sr-lang-prompt.is-floating :global(.sr-lang-prompt__dismiss) {
+      flex: 1 1 auto;
+      min-height: 1.85rem;
+      padding: 0.18rem 0.65rem;
+      font-size: 0.76rem;
+    }
+  }
+
+  /* Match CookiePreferences.astro's <=520px compact offset (0.6rem inset + 2.4rem height). */
+  @media (max-width: 520px) {
+    .sr-lang-prompt.is-floating:not([hidden]) {
+      bottom: calc(3.6rem + env(safe-area-inset-bottom));
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .sr-lang-prompt {
+    .sr-lang-prompt,
+    .sr-lang-prompt[data-home]:not([hidden]),
+    .sr-lang-prompt.is-floating:not([hidden]) {
       animation: none;
     }
     .sr-lang-prompt :global(.sr-lang-prompt__switch:hover) {
@@ -203,6 +345,36 @@ const targets = Object.fromEntries(
     dismissLabel: string;
   }
 
+  function decodedHashId(): string {
+    if (location.hash.length <= 1) return "";
+    const raw = location.hash.slice(1);
+    try {
+      return decodeURIComponent(raw);
+    } catch {
+      return raw;
+    }
+  }
+
+  function isTopAnchorHash(): boolean {
+    const id = decodedHashId();
+    return id === "main" || id === "top";
+  }
+
+  function hasScrolledHashTarget(): boolean {
+    const id = decodedHashId();
+    if (!id || id === "main" || id === "top") return false;
+    const target = document.getElementById(id);
+    if (!target) return false;
+    return target.getBoundingClientRect().top + window.scrollY > 120;
+  }
+
+  function currentHeaderBottom(): number {
+    const header = document.querySelector<HTMLElement>(".sr-header");
+    if (!header) return 63;
+    const rect = header.getBoundingClientRect();
+    return rect.height > 0 ? Math.ceil(rect.height) : 63;
+  }
+
   const prompt = document.querySelector<HTMLElement>("[data-lang-prompt]");
   if (prompt) {
     const current = normalizeGlobalLanguage(prompt.dataset.current ?? null);
@@ -224,7 +396,14 @@ const targets = Object.fromEntries(
         })
       : null;
 
-    const entry = target && Object.hasOwn(targets, target) ? targets[target] : undefined;
+    const entry =
+      target &&
+      targets &&
+      typeof targets === "object" &&
+      !Array.isArray(targets) &&
+      Object.prototype.hasOwnProperty.call(targets, target)
+        ? targets[target]
+        : undefined;
     if (target && entry) {
       const targetUrl = new URL(entry.href, location.href);
       const href = targetUrl.pathname + location.search + location.hash;
@@ -277,19 +456,112 @@ const targets = Object.fromEntries(
       dismissBtn.dataset.langPromptDismiss = "";
       dismissBtn.textContent = entry.dismissLabel;
 
+      const isHome = prompt.hasAttribute("data-home");
+      const isNearTopAnchor = () => {
+        if (!isTopAnchorHash()) return false;
+        const main = document.querySelector<HTMLElement>("main");
+        const mainTop = main ? main.getBoundingClientRect().top + window.scrollY : 200;
+        return window.scrollY <= mainTop + 40;
+      };
+      const isScrolledDesktopHome = () =>
+        isHome &&
+        window.matchMedia("(min-width: 981px)").matches &&
+        !isNearTopAnchor() &&
+        (window.scrollY > 40 || hasScrolledHashTarget());
+
+      const syncDesktopHome = () => {
+        if (prompt.hidden || !window.matchMedia("(min-width: 981px)").matches) return;
+        // On 981px-1080px home landings, scrolling or clicking #play must
+        // promote to .is-floating so @media (max-width: 1080px) docks above
+        // CookiePreferences instead of leaving the top-right bar over #play.
+        prompt.style.setProperty("--sr-lang-header-h", `${currentHeaderBottom()}px`);
+        prompt.classList.toggle("is-floating", isScrolledDesktopHome());
+      };
+
+      const syncPlacement = () => {
+        if (prompt.hidden) return;
+        if (isHome && window.matchMedia("(min-width: 981px)").matches) {
+          syncDesktopHome();
+          return;
+        }
+        const headerBottom = currentHeaderBottom();
+        prompt.style.setProperty("--sr-lang-header-h", `${headerBottom}px`);
+        if (
+          !isNearTopAnchor() &&
+          (hasScrolledHashTarget() || window.scrollY > 40) &&
+          prompt.getBoundingClientRect().bottom <= headerBottom
+        ) {
+          prompt.classList.add("is-floating");
+        }
+      };
+
+      let scrollTick = 0;
+      const onScrollOrHash = () => {
+        if (scrollTick) return;
+        scrollTick = requestAnimationFrame(() => {
+          scrollTick = 0;
+          syncDesktopHome();
+        });
+      };
+
       const hide = () => {
+        const hadFocus = prompt.contains(document.activeElement);
+        if (scrollTick) {
+          cancelAnimationFrame(scrollTick);
+          scrollTick = 0;
+        }
+        window.removeEventListener("scroll", onScrollOrHash);
+        window.removeEventListener("hashchange", onScrollOrHash);
+        window.removeEventListener("load", syncPlacement);
         dismissLanguagePrompt();
         prompt.hidden = true;
+        prompt.classList.remove("is-floating");
         prompt.replaceChildren();
+        if (hadFocus) {
+          const main = document.querySelector<HTMLElement>("main");
+          if (main) {
+            if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+            main.focus({ preventScroll: true });
+          }
+        }
       };
       dismissBtn.addEventListener("click", hide);
       prompt.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") hide();
+        if (event.key === "Escape") {
+          event.stopPropagation();
+          hide();
+        }
       });
+
+      // Decide floating placement before unhiding so deep-linked sections never shift.
+      // Only suppress promotion for #main/#top while actually near the top so
+      // scrolled reloads still surface the prompt and fresh short-screen jumps
+      // do not touch hero CTA buttons.
+      const headerHeight = currentHeaderBottom();
+      prompt.style.setProperty("--sr-lang-header-h", `${headerHeight}px`);
+      const shouldFloat =
+        !isNearTopAnchor() && (window.scrollY > 40 || hasScrolledHashTarget());
+      if (shouldFloat) {
+        prompt.classList.add("is-floating");
+      }
 
       actions.append(switchLink, dismissBtn);
       prompt.replaceChildren(globe, text, actions);
       prompt.hidden = false;
+
+      // Sync on late hash jumps / scroll restoration, and on home scroll/hash
+      // transitions so 981px-1080px home pages dock cleanly once scrolled.
+      if (!shouldFloat) {
+        requestAnimationFrame(() => {
+          syncPlacement();
+          requestAnimationFrame(syncPlacement);
+        });
+        window.addEventListener("load", syncPlacement, { once: true });
+      }
+      if (isHome) {
+        window.addEventListener("scroll", onScrollOrHash, { passive: true });
+        window.addEventListener("hashchange", onScrollOrHash);
+      }
     }
   }
 </script>
