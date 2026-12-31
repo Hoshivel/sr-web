@@ -396,12 +396,12 @@ const zhHant: PagesCopy = {
         id: "victory",
         heading: "勝利條件",
         body: [
-          "匹配、試煉、休閒對戰與故事中的戰鬥一律以消滅取勝；佔領戰以佔領要衝點分勝負，首領戰採用三人合作擊敗首領，自訂房間則可自選地圖並在消滅與佔領之間挑選勝利條件。",
+          "匹配、試煉、休閒對戰與故事中的戰鬥一律以消滅取勝；佔領戰以搶下並持續控制要衝點分勝負（全滅對方角色同樣獲勝），首領戰採用三人合作擊敗首領，自訂房間則可自選地圖並在消滅與佔領之間挑選勝利條件。",
           "3v3 中，生命歸零的角色會倒地待救治，相鄰的隊友可以把他救回來；全隊都倒下就落敗。",
         ],
         terms: [
           { term: "消滅", text: "擊敗對方所有角色。" },
-          { term: "佔領", text: "搶下並持續控制場上的要衝點，先滿足條件的一方獲勝。" },
+          { term: "佔領", text: "搶下並持續控制場上的要衝點，先滿足條件的一方獲勝；全滅對方所有角色同樣取勝。" },
           { term: "擊敗首領", text: "三人同隊合作，攻下中央主城的首領。" },
         ],
       },
@@ -491,7 +491,7 @@ const zhHant: PagesCopy = {
         id: "victory",
         q: "怎麼取勝？",
         a: [
-          "匹配、試煉、休閒對戰與故事中的戰鬥以消滅取勝：擊敗對方所有角色。佔領戰與自訂房間也支援搶下並守住要衝點的佔領；首領戰則由三人合作攻下中央主城的首領，達成擊敗首領。",
+          "匹配、試煉、休閒對戰與故事中的戰鬥以消滅取勝：擊敗對方所有角色。佔領戰以搶下並守住要衝點的佔領取勝（全滅對方同樣獲勝）；自訂房間則可在消滅與佔領之間選擇。首領戰由三人合作攻下中央主城的首領，達成擊敗首領。",
         ],
         link: "gameplay",
       },
@@ -781,12 +781,12 @@ const zhCN: PagesCopy = {
         id: "victory",
         heading: "胜利条件",
         body: [
-          "匹配、试炼、休闲对战与故事中的战斗一律以消灭取胜；占领战以占领要冲点分胜负，首领战采用三人合作击败首领，自定义房间则可自选地图并在消灭与占领之间挑选胜利条件。",
+          "匹配、试炼、休闲对战与故事中的战斗一律以消灭取胜；占领战以抢下并持续控制要冲点分胜负（全灭对方角色同样获胜），首领战采用三人合作击败首领，自定义房间则可自选地图并在消灭与占领之间挑选胜利条件。",
           "3v3 中，生命归零的角色会倒地待救治，相邻的队友可以把他救回来；全队都倒下就落败。",
         ],
         terms: [
           { term: "消灭", text: "击败对方所有角色。" },
-          { term: "占领", text: "抢下并持续控制场上的要冲点，先满足条件的一方获胜。" },
+          { term: "占领", text: "抢下并持续控制场上的要冲点，先满足条件的一方获胜；全灭对方所有角色同样取胜。" },
           { term: "击败首领", text: "三人同队合作，攻下中央主城的首领。" },
         ],
       },
@@ -876,7 +876,7 @@ const zhCN: PagesCopy = {
         id: "victory",
         q: "怎么取胜？",
         a: [
-          "匹配、试炼、休闲对战与故事中的战斗以消灭取胜：击败对方所有角色。占领战与自定义房间也支持抢下并守住要冲点的占领；首领战则由三人合作攻下中央主城的首领，达成击败首领。",
+          "匹配、试炼、休闲对战与故事中的战斗以消灭取胜：击败对方所有角色。占领战以抢下并守住要冲点的占领取胜（全灭对方同样获胜）；自定义房间则可在消灭与占领之间选择。首领战由三人合作攻下中央主城的首领，达成击败首领。",
         ],
         link: "gameplay",
       },
@@ -1166,12 +1166,12 @@ const en: PagesCopy = {
         id: "victory",
         heading: "Victory conditions",
         body: [
-          "Matchmaking, Trial, casual battles and Story battles are won by Eliminate. Capture matches are decided by strongpoints, Boss Raid teams three allies for Defeat Boss, and custom rooms let you pick a map and choose between Eliminate or Capture.",
+          "Matchmaking, Trial, casual battles and Story battles are won by Eliminate. Capture matches are decided by seizing and holding strongpoints (eliminating all enemy characters also wins), Boss Raid teams three allies for Defeat Boss, and custom rooms let you pick a map and choose between Eliminate or Capture.",
           "In 3v3, a character whose HP hits zero is downed, and an adjacent teammate can bring them back; when the whole team is down, the team loses.",
         ],
         terms: [
           { term: "Eliminate", text: "Defeat all of the enemy's characters." },
-          { term: "Capture", text: "Seize and hold the strongpoints on the field; the first side to meet the condition wins." },
+          { term: "Capture", text: "Seize and hold the strongpoints on the field; the first side to meet the condition wins, and eliminating every enemy character also wins the match." },
           { term: "Defeat Boss", text: "Three allies team up to bring down the Boss in the central citadel." },
         ],
       },
@@ -1261,7 +1261,7 @@ const en: PagesCopy = {
         id: "victory",
         q: "How do I win?",
         a: [
-          "Matchmaking, Trial, casual battles and Story battles are won by Eliminate: defeat all of the enemy's characters. Capture matches and custom rooms also offer Capture (seize and hold strongpoints), while Boss Raid teams three allies against the central citadel's Boss for Defeat Boss.",
+          "Matchmaking, Trial, casual battles and Story battles are won by Eliminate: defeat all of the enemy's characters. Capture matches are won by seizing and holding strongpoints (eliminating every enemy character also wins), while custom rooms let you choose between Eliminate and Capture. Boss Raid teams three allies against the central citadel's Boss for Defeat Boss.",
         ],
         link: "gameplay",
       },
@@ -1551,12 +1551,12 @@ const ja: PagesCopy = {
         id: "victory",
         heading: "勝利条件",
         body: [
-          "マッチング・試練・カジュアル・物語の戦闘はいずれも殲滅で決着する。占領戦は要衝の保持で勝敗を決め、ボス戦は 3 人協力でのボス撃破、カスタムルームではマップを選び、勝利条件を殲滅か占領から選択できる。",
+          "マッチング・試練・カジュアル・物語の戦闘はいずれも殲滅で決着する。占領戦は要衝の保持で勝敗を決め（相手のキャラクターをすべて倒しても勝利となる）、ボス戦は 3 人協力でのボス撃破、カスタムルームではマップを選び、勝利条件を殲滅か占領から選択できる。",
           "3v3 では、HP が尽きたキャラクターは要救護となって倒れ、隣接する味方が助け起こせる。チーム全員が倒れると敗北となる。",
         ],
         terms: [
           { term: "殲滅", text: "相手のキャラクターをすべて倒す。" },
-          { term: "占領", text: "戦場の要衝を奪って保持し、条件を先に満たしたほうが勝つ。" },
+          { term: "占領", text: "戦場の要衝を奪って保持し、条件を先に満たしたほうが勝つ。相手のキャラクターをすべて倒しても勝利となる。" },
           { term: "ボス撃破", text: "3 人で同じチームを組み、中央の主城にいるボスを打ち倒す。" },
         ],
       },
@@ -1646,7 +1646,7 @@ const ja: PagesCopy = {
         id: "victory",
         q: "どうすれば勝てますか？",
         a: [
-          "マッチング・試練・カジュアル・物語の戦闘は殲滅、つまり相手のキャラクターをすべて倒すと勝ちです。占領戦やカスタムルームでは要衝を奪って保持する占領も選べ、ボス戦では 3 人で協力して中央の主城のボスを討つボス撃破を目指します。",
+          "マッチング・試練・カジュアル・物語の戦闘は殲滅、つまり相手のキャラクターをすべて倒すと勝ちです。占領戦では要衝を奪って保持する占領（相手の全滅でも勝利）で決着し、カスタムルームでは殲滅と占領のどちらかを選べます。ボス戦では 3 人で協力して中央の主城のボスを討つボス撃破を目指します。",
         ],
         link: "gameplay",
       },
