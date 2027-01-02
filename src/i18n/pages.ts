@@ -468,7 +468,7 @@ const zhHant: PagesCopy = {
         id: "modes",
         q: "有哪些遊戲模式？",
         a: [
-          "大廳分成故事與對戰。對戰有三個入口：匹配是依星燼排位的玩家對戰（官方不會主動在 PVP 配對中偷塞假 AI 陪打或暗箱控勝率）；試煉是標示清楚的 AI 挑戰，分簡單、困難與煉獄；娛樂包含休閒對戰、佔領戰、三人同隊攻打中央主城的首領戰與自訂房間，都不計入星燼。",
+          "大廳分成故事與對戰。對戰有三個入口：匹配是依星燼排位的玩家對戰（官方不會在 PVP 配對中偷塞假 AI 陪打或暗箱控勝率）；試煉是標示清楚的 AI 挑戰，分簡單、困難與煉獄；娛樂包含休閒對戰、佔領戰、三人同隊攻打中央主城的首領戰與自訂房間，都不計入星燼。",
           "對戰形式有 1v1（經典單挑）、每人操控三名角色的 1v1+（三角接力），以及三人一隊的 3v3（三人協同）。",
         ],
         link: "gameplay",
@@ -853,7 +853,7 @@ const zhCN: PagesCopy = {
         id: "modes",
         q: "有哪些游戏模式？",
         a: [
-          "大厅分成故事与对战。对战有三个入口：匹配是按星烬排位的玩家对战（官方不会主动在 PVP 匹配中偷塞假人机陪打或暗箱控胜率）；试炼是标示清楚的 AI 挑战，分简单、困难与炼狱；娱乐包含休闲对战、占领战、三人同队攻打中央主城的首领战与自定义房间，都不计入星烬。",
+          "大厅分成故事与对战。对战有三个入口：匹配是按星烬排位的玩家对战（官方不会在 PVP 匹配中偷塞假人机陪打或暗箱控胜率）；试炼是标示清楚的 AI 挑战，分简单、困难与炼狱；娱乐包含休闲对战、占领战、三人同队攻打中央主城的首领战与自定义房间，都不计入星烬。",
           "对战形式有 1v1（经典单挑）、每人操控三名角色的 1v1+（三角接力），以及三人一队的 3v3（三人协同）。",
         ],
         link: "gameplay",
@@ -1099,8 +1099,8 @@ const en: PagesCopy = {
   gameplay: {
     title: "How to Play",
     description:
-      "How Shattered Realms plays: spend AP to move, play cards and cast skills on shifting terrain, level up, and win by Eliminate, Capture or Defeat Boss.",
-    lead: "Shattered Realms is a turn-based strategy game. Each match, you lead your characters onto a battlefield pieced together from drifting fragments and use action points, cards and skills to claim ground and reshape the terrain until one side wins.",
+      "How Shattered Realms plays: spend AP to move, play cards and cast skills across shifting 3D terrain, level up, and win by Eliminate, Capture or Defeat Boss.",
+    lead: "Shattered Realms is a turn-based strategy game. Each match, you lead your characters onto a 3D battlefield pieced together from drifting fragments, using action points, cards and skills to claim high ground or key positions and reshape the terrain until one side wins.",
     sections: [
       {
         id: "turns",
@@ -1484,8 +1484,8 @@ const ja: PagesCopy = {
   gameplay: {
     title: "遊び方",
     description:
-      "『砕界』の遊び方。行動力で移動・カード・スキルを使い分け、スキルで書き換わる戦場で位置を奪い合う。対戦中にレベルを上げ、殲滅・占領・ボス撃破で勝利を目指す。",
-    lead: "『砕界』はターン制ストラテジー。対戦ごとにキャラクターを連れて欠片でできた戦場に降り立ち、行動力・手札・スキルで位置を奪い、地形を書き換えながら、どちらかが勝つまで戦う。",
+      "『砕界』の遊び方。行動力で移動・カード・スキルを使い分け、スキルで書き換わる高低差のある立体戦場で位置を奪い合う。対戦中にレベルを上げ、殲滅・占領・ボス撃破で勝利を目指す。",
+    lead: "『砕界』はターン制ストラテジー。対戦ごとにキャラクターを連れて欠片でできた立体戦場に降り立ち、行動力・手札・スキルで高所や有利な位置を奪い、地形を書き換えながら、どちらかが勝つまで戦う。",
     sections: [
       {
         id: "turns",

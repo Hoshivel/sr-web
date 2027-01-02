@@ -90,3 +90,22 @@ test("section and question ids are unique within their page", () => {
     if (page === "world") assert.ok(!ids.includes("chapters"), "world: #chapters is the chapter list");
   }
 });
+
+test("PVP promise stays unconditional across Chinese locales", () => {
+  const zhHantModes = pages["zh-Hant"].faq.entries.find((e) => e.id === "modes")?.a.join("\n") ?? "";
+  const zhCNModes = pages["zh-CN"].faq.entries.find((e) => e.id === "modes")?.a.join("\n") ?? "";
+  assert.ok(zhHantModes.length > 0, "zh-Hant faq modes entry missing");
+  assert.ok(zhCNModes.length > 0, "zh-CN faq modes entry missing");
+  assert.doesNotMatch(zhHantModes, /主動/);
+  assert.doesNotMatch(zhCNModes, /主动/);
+});
+
+test("en and ja gameplay copy align with 3D elevation selling points", () => {
+  assert.match(pages.en.gameplay.description, /\b3D\b/);
+  assert.match(pages.en.gameplay.lead, /\b3D\b/);
+  assert.match(pages.en.gameplay.lead, /\b(?:elevated|high ground)\b/i);
+  assert.match(pages.ja.gameplay.description, /高低差/);
+  assert.match(pages.ja.gameplay.description, /立体/);
+  assert.match(pages.ja.gameplay.lead, /立体/);
+  assert.match(pages.ja.gameplay.lead, /高所/);
+});
